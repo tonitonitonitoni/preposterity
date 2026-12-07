@@ -1,0 +1,18 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import PieceLayout from '../../layouts/PieceLayout.astro';
+
+export async function getStaticPaths() {
+  const pieces = await getCollection('pieces');
+  return pieces.map((piece) => ({
+    params: { slug: piece.data.slug },
+    props: { piece },
+  }));
+}
+
+const { piece } = Astro.props as { piece: CollectionEntry<'pieces'> };
+const { Content } = await render(piece);
+---
+<PieceLayout piece={piece.data}>
+  <Content />
+</PieceLayout>

@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../site';
+---
+<SiteLayout title="Page not found">
+  <header class="page-heading">
+    <h1>Page not found</h1>
+    <a class="back-link" href={sitePath()}><span aria-hidden="true">←</span> Back to the Kids’ Table</a>
+  </header>
+</SiteLayout>

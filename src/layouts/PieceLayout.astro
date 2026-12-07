@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import SiteLayout from './SiteLayout.astro';
+import { pieceLabels, rooms, sitePath } from '../site';
+
+interface Props {
+  piece: CollectionEntry<'pieces'>['data'];
+}
+
+const { piece } = Astro.props;
+---
+<SiteLayout title={piece.title} description={piece.description} active={piece.room}>
+  <article class:list={['piece', piece.type]}>
+    <header class="piece-heading">
+      <a class="back-link" href={sitePath(piece.room)}>
+        <span aria-hidden="true">←</span> {rooms[piece.room].name}
+      </a>
+      <p class="eyebrow">{pieceLabels[piece.type]}</p>
+      <h1>{piece.title}</h1>
+      <p class="piece-description">{piece.description}</p>
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</SiteLayout>

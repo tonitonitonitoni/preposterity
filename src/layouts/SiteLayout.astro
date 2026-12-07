@@ -1,0 +1,63 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/source-sans-3';
+import '../styles/site.css';
+import { roomKeys, rooms, sitePath, type Room } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: Room | 'portfolio';
+}
+
+const {
+  title,
+  description = 'A respectable establishment for unreasonable questions.',
+  active,
+} = Astro.props;
+const siteTitle = 'Preposterity — The Kids’ Table';
+const pageTitle = title ? `${title} | Preposterity` : siteTitle;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={`${sitePath()}favicon.png`} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="frame masthead-inner">
+        <a class="wordmark" href={sitePath()} aria-label="Preposterity home">
+          <span class="monogram" aria-hidden="true">P</span>
+          Preposterity
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          {roomKeys.map((key) => (
+            <a href={sitePath(key)} aria-current={Astro.url.pathname === sitePath(key) ? 'page' : active === key ? 'location' : undefined}>
+              {rooms[key].name}
+            </a>
+          ))}
+          <a href={sitePath('portfolio')} aria-current={active === 'portfolio' ? 'page' : undefined}>
+            Portfolio
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="frame">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="frame footer-inner">
+        <a class="footer-title" href={sitePath()}>Preposterity <span>·</span> The Kids’ Table</a>
+        <a href={sitePath('portfolio')}>Portfolio &amp; contact <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { piecePath, roomKeys, rooms, sitePath } from '../site';
+---
+<SiteLayout>
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow">The Kids’ Table</p>
+      <h1>Preposterity</h1>
+      <p class="tagline">A respectable establishment for unreasonable questions.</p>
+      <a class="button" href="#rooms">Find your table <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <a class="feature" href={piecePath('four-factorial')}>
+      <span class="eyebrow">From the Playground</span>
+      <div class="feature-art" aria-hidden="true">
+        <span class="tile tile-one">1</span>
+        <span class="tile tile-two">2</span>
+        <span class="tile tile-three">3</span>
+        <span class="tile tile-four">4</span>
+      </div>
+      <div class="feature-caption">
+        <div>
+          <span class="feature-title">Four objects, twenty-four orders</span>
+          <span class="feature-subtitle">An exhibit on four factorial</span>
+        </div>
+        <span class="feature-arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+  </div>
+
+  <section id="rooms" class="rooms-section" aria-labelledby="rooms-title">
+    <h2 id="rooms-title">Explore the rooms</h2>
+    <div class="room-grid">
+      {roomKeys.map((key) => (
+        <a class="room-card" href={sitePath(key)}>
+          <div class="room-card-title">
+            <h3>{rooms[key].name}</h3>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <p>{rooms[key].description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="portfolio-band" aria-labelledby="portfolio-title">
+    <h2 id="portfolio-title">Have Audrey, Will Travel <span>· TANSTAAFL.</span></h2>
+    <a href={sitePath('portfolio')}>Portfolio &amp; contact <span aria-hidden="true">↗</span></a>
+  </section>
+</SiteLayout>

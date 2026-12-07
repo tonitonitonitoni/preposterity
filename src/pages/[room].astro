@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { pieceLabels, piecePath, roomKeys, rooms, sitePath, type Room } from '../site';
+
+export function getStaticPaths() {
+  return roomKeys.map((room) => ({ params: { room }, props: { room } }));
+}
+
+const { room } = Astro.props as { room: Room };
+const { name, description, topics } = rooms[room];
+const pieces = (await getCollection('pieces', ({ data }) => data.room === room))
+  .sort((left, right) => right.data.published.getTime() - left.data.published.getTime());
+---
+<SiteLayout title={name} description={description} active={room}>
+  <header class="page-heading">
+    <a class="back-link" href={sitePath()}> <span aria-hidden="true">←</span> The Kids’ Table</a>
+    <h1>{name}</h1>
+    <p>{description}</p>
+  </header>
+
+  <div class="room-interior">
+    <section aria-labelledby="room-topics">
+      <h2 id="room-topics">On the menu</h2>
+      <ul class="topic-list">
+        {topics.map((topic) => <li>{topic}</li>)}
+      </ul>
+    </section>
+    <section aria-labelledby="room-publications">
+      <h2 id="room-publications">Published here</h2>
+      {pieces.length ? (
+        <ul class="pieces">
+          {pieces.map(({ data }) => (
+            <li>
+              <a class="listed-piece" href={piecePath(data.slug)}>
+                <span class="eyebrow">{pieceLabels[data.type]}</span>
+                <strong>{data.title}</strong>
+                <span>{data.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-room">The first pieces are forthcoming.</p>
+      )}
+    </section>
+  </div>
+</SiteLayout>
