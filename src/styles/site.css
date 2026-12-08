@@ -1,3 +1,99 @@
+@font-face {
+  font-family: 'Liberation Serif';
+  src: url('./fonts/LiberationSerif-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Serif';
+  src: url('./fonts/LiberationSerif-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Serif';
+  src: url('./fonts/LiberationSerif-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Serif';
+  src: url('./fonts/LiberationSerif-BoldItalic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Sans';
+  src: url('./fonts/LiberationSans-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Sans';
+  src: url('./fonts/LiberationSans-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Sans';
+  src: url('./fonts/LiberationSans-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Sans';
+  src: url('./fonts/LiberationSans-BoldItalic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Mono';
+  src: url('./fonts/LiberationMono-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Mono';
+  src: url('./fonts/LiberationMono-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Mono';
+  src: url('./fonts/LiberationMono-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Liberation Mono';
+  src: url('./fonts/LiberationMono-BoldItalic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --paper: #f7f4eb;
@@ -8,8 +104,15 @@
   --muted: #525b50;
   --rule: #cecbbb;
   --gold: #e3cf9f;
-  --serif: 'Fraunces Variable', Georgia, serif;
-  --sans: 'Source Sans 3 Variable', system-ui, sans-serif;
+}
+
+:root[data-reading-font="serif"] { font-family: 'Liberation Serif', serif; }
+:root[data-reading-font="sans"] { font-family: 'Liberation Sans', sans-serif; }
+
+button, select, textarea { font: inherit; }
+
+:root[data-reading-font] :is(code, kbd, pre, samp) {
+  font-family: 'Liberation Mono', monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -23,15 +126,15 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font: 1.055rem/1.55 var(--sans);
+  font-size: 1.055rem;
+  line-height: 1.55;
 }
 
-main { flex: 1; }
+main { flex: 1; min-width: 0; }
 
 h1, h2, h3, p { margin: 0; }
 
 h1, h2, h3 {
-  font-family: var(--serif);
   font-weight: 500;
   color: var(--deep-green);
   line-height: 1.08;
@@ -62,6 +165,7 @@ a { color: inherit; }
   color: white;
   background: var(--deep-green);
   transform: translateY(-150%);
+  max-width: calc(100% - 1rem);
 }
 
 .skip-link:focus { transform: none; }
@@ -84,7 +188,9 @@ a { color: inherit; }
   align-items: center;
   gap: .65rem;
   color: var(--deep-green);
-  font: 530 1.35rem/1 var(--serif);
+  font-weight: 530;
+  font-size: 1.35rem;
+  line-height: 1;
   text-decoration: none;
 }
 
@@ -96,8 +202,13 @@ a { color: inherit; }
   color: var(--paper);
   background: var(--green);
   border-radius: 50% 50% 47% 47%;
-  font: italic 500 1.1rem/1 var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.1rem;
+  line-height: 1;
 }
+
+.monogram::before { content: 'P'; }
 
 .primary-nav {
   display: flex;
@@ -121,7 +232,9 @@ a { color: inherit; }
 }
 
 .eyebrow {
-  font: 650 .77rem/1.25 var(--sans);
+  font-weight: 650;
+  font-size: .77rem;
+  line-height: 1.25;
   letter-spacing: .15em;
   text-transform: uppercase;
 }
@@ -157,7 +270,9 @@ a { color: inherit; }
 .tagline {
   max-width: 25ch;
   margin-block: 1.15rem 1.7rem;
-  font: italic 400 clamp(1.25rem, 2.55vw, 2rem)/1.26 var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.55vw, 2rem);
+  line-height: 1.26;
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -222,7 +337,9 @@ a { color: inherit; }
   background: #eee5cd;
   color: var(--deep-green);
   box-shadow: 0 .2rem .65rem #1e302b5c, inset 0 0 0 4px #eee5cd, inset 0 0 0 5px #b4a98b;
-  font: 480 calc(var(--tile-size) * .57)/1 var(--serif);
+  font-weight: 480;
+  font-size: calc(var(--tile-size) * .57);
+  line-height: 1;
 }
 
 .tile-one { transform: translate(.18rem, .7rem) rotate(-15deg); }
@@ -242,7 +359,9 @@ a { color: inherit; }
 .feature-title, .feature-subtitle { display: block; }
 
 .feature-title {
-  font: 480 clamp(1.25rem, 2.5vw, 1.8rem)/1.18 var(--serif);
+  font-weight: 480;
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  line-height: 1.18;
   text-wrap: balance;
 }
 
@@ -304,6 +423,13 @@ a { color: inherit; }
 
 .room-card p { color: var(--muted); }
 
+.house-principles {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.5rem 2rem;
+}
+
+.house-principles h2 { margin-top: 0; }
+
 .portfolio-band {
   display: flex;
   justify-content: space-between;
@@ -327,8 +453,32 @@ a { color: inherit; }
 
 .footer-inner { flex-wrap: wrap; }
 
+.footer-links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1.25rem;
+}
+
+#reading-preferences summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: .3rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+#reading-preferences select {
+  max-width: 100%;
+  min-height: 2.25rem;
+  color: var(--ink);
+  background: var(--light-paper);
+}
+
 .footer-title {
-  font: 500 1.05rem/1.2 var(--serif);
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.2;
   text-decoration: none;
 }
 
@@ -347,7 +497,8 @@ a { color: inherit; }
 .page-heading > p:last-child, .piece-description {
   max-width: 42rem;
   margin-top: .85rem;
-  font: 400 clamp(1.15rem, 2.6vw, 1.55rem)/1.4 var(--serif);
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  line-height: 1.4;
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -372,6 +523,7 @@ a { color: inherit; }
 }
 
 .room-interior h2 { margin-bottom: .85rem; }
+.room-interior p + p { margin-top: .7rem; }
 .room-interior p + a { display: inline-block; margin-top: .7rem; }
 
 .topic-list, .pieces { list-style: none; padding: 0; margin: 0; }
@@ -404,7 +556,9 @@ a { color: inherit; }
 
 .listed-piece strong {
   color: var(--deep-green);
-  font: 500 1.25rem/1.2 var(--serif);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.2;
 }
 
 .piece {
@@ -453,6 +607,22 @@ a { color: inherit; }
 .prose summary { cursor: pointer; font-weight: 650; color: var(--deep-green); }
 .prose a { text-underline-offset: .18em; }
 
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.prose :is(th, td) {
+  border-bottom: 1px solid var(--rule);
+  padding: .45rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.prose th:first-child { width: 25%; }
+
 .case-study .piece-heading { border-bottom: 3px double var(--rule); }
 .case-study .prose h2 { border-top: 1px solid var(--rule); padding-top: 1rem; }
 .editorial { max-width: 46rem; }
@@ -481,7 +651,7 @@ a { color: inherit; }
   .hero { padding-block: 2.25rem 2rem; }
   .hero h1 { font-size: clamp(2.65rem, 11vw, 4.35rem); }
   .tagline { margin-block: .8rem 1.1rem; }
-  .feature-art { --tile-size: clamp(2.65rem, 11vw, 4.2rem); }
+  .feature-art { --tile-size: min(23%, clamp(2.65rem, 11vw, 4.2rem)); }
   .rooms-section { padding-block: 1.2rem 1.65rem; }
   .room-grid { gap: .6rem; }
   .portfolio-band { padding: .95rem 1rem; margin-bottom: 2.2rem; }

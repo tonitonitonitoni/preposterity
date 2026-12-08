@@ -1,0 +1,239 @@
+---
+const ideas = [
+  'Topology', 'Bananas (recursion schemes)', 'Quantum Mechanics', 'Control Theory',
+  'Robotics', 'Entropy', 'Sheaves', 'Probability', 'Geometry', 'Fluid Dynamics',
+  'Information Theory', 'Number Theory', 'Evolution', 'Game Theory', 'Turtles',
+];
+---
+
+<noscript><p>The manatees need JavaScript to mix ideas and generate the prompt.</p></noscript>
+
+<section id="manatee-game" aria-labelledby="manatee-title" hidden>
+  <h2 id="manatee-title">Choose your ideas</h2>
+  <p id="manatee-rules">Pick two to four ideas. Choose an idea again to remove it, or ask for three random ideas.</p>
+  <div class="idea-balls" role="group" aria-label="Idea balls" aria-describedby="manatee-rules">
+    {ideas.map((idea) => (
+      <button type="button" class="idea-ball" data-idea={idea} aria-pressed="false">
+        <span class="idea-check" aria-hidden="true">✓</span>
+        {idea}
+      </button>
+    ))}
+  </div>
+  <p id="manatee-selection">0 of 4 selected.</p>
+  <div class="game-actions">
+    <button type="button" id="manatee-random">Random ideas</button>
+    <button type="button" id="manatee-reset">Reset game</button>
+    <button type="button" id="manatee-release" class="button" aria-describedby="manatee-rules manatee-selection">Release the Manatees!</button>
+  </div>
+
+  <p id="manatee-status" class="game-status" role="status" aria-atomic="true"></p>
+
+  <div class="prompt-output" id="manatee-output" hidden>
+    <label for="manatee-prompt">Your prompt</label>
+    <p id="manatee-help">You can edit this prompt. Releasing the manatees again replaces it with a prompt for the current ideas. You can also select the text and copy it yourself.</p>
+    <textarea id="manatee-prompt" rows="12" aria-describedby="manatee-help"></textarea>
+    <div class="game-actions">
+      <button type="button" id="manatee-copy">Copy prompt</button>
+    </div>
+    <p id="manatee-copy-status" class="game-status" role="status" aria-atomic="true"></p>
+    <p class="provider-help">Paste the prompt into an AI service of your choice using your own account and usage allowance, subject to the provider’s eligibility rules.</p>
+    <ul class="provider-links">
+      <li><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT (new tab)</a></li>
+      <li><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Open Gemini (new tab)</a></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  const game = document.querySelector<HTMLElement>('#manatee-game')!;
+  const balls = Array.from(game.querySelectorAll<HTMLButtonElement>('[data-idea]'));
+  const selection = game.querySelector<HTMLElement>('#manatee-selection')!;
+  const status = game.querySelector<HTMLElement>('#manatee-status')!;
+  const copyStatus = game.querySelector<HTMLElement>('#manatee-copy-status')!;
+  const output = game.querySelector<HTMLElement>('#manatee-output')!;
+  const prompt = game.querySelector<HTMLTextAreaElement>('#manatee-prompt')!;
+  const chosen = new Set<HTMLButtonElement>();
+  const minimum = 2;
+  const maximum = 4;
+  let promptVersion = 0;
+
+  function selectedNames() {
+    return Array.from(chosen, (ball) => ball.dataset.idea!).join(', ');
+  }
+
+  function updateSelection(message: string) {
+    for (const ball of balls) {
+      ball.setAttribute('aria-pressed', String(chosen.has(ball)));
+    }
+    selection.textContent = chosen.size
+      ? `${chosen.size} of ${maximum} selected: ${selectedNames()}.`
+      : `0 of ${maximum} selected.`;
+    status.textContent = message;
+  }
+
+  function makePrompt(ideas: string) {
+    return `Oh, the Huge Manatees! Combine these ideas: ${ideas}.
+
+Find a surprising mathematical or scientific connection. Explain it accessibly, distinguishing established knowledge from speculation.
+
+Identify the actual mathematical structures involved. Where possible, provide a concrete mathematical example, proof sketch or testable experiment.
+
+Explain the assumptions, limitations and what remains unestablished.
+
+Never invent citations, verification results or claims of novelty. If you cannot verify a source, say so. If the connection is merely an analogy, say so.
+
+If no meaningful connection can be established, that is a perfectly acceptable outcome.
+
+Finish with a playful Silly or Science verdict.
+
+Be playful, curious and rigorous. You are a hypothesis generator, not a certification authority.`;
+  }
+
+  for (const ball of balls) {
+    ball.addEventListener('click', () => {
+      if (chosen.delete(ball)) {
+        updateSelection(`${ball.dataset.idea} removed. ${chosen.size} selected.`);
+      } else if (chosen.size < maximum) {
+        chosen.add(ball);
+        updateSelection(chosen.size === maximum
+          ? `${ball.dataset.idea} added. Four selected, the maximum.`
+          : `${ball.dataset.idea} added. ${chosen.size} selected.`);
+      } else {
+        status.textContent = `Four ideas are already selected. Remove one to add ${ball.dataset.idea}.`;
+      }
+    });
+  }
+
+  game.querySelector('#manatee-random')!.addEventListener('click', () => {
+    const remaining = [...balls];
+    chosen.clear();
+    for (let index = 0; index < 3; index++) {
+      const pick = Math.floor(Math.random() * remaining.length);
+      chosen.add(remaining.splice(pick, 1)[0]!);
+    }
+    updateSelection(`Three random ideas selected: ${selectedNames()}.`);
+  });
+
+  game.querySelector('#manatee-reset')!.addEventListener('click', () => {
+    chosen.clear();
+    promptVersion++;
+    copyStatus.textContent = '';
+    prompt.value = '';
+    output.hidden = true;
+    updateSelection('Game reset. All ideas and the prompt have been cleared.');
+  });
+
+  game.querySelector('#manatee-release')!.addEventListener('click', () => {
+    if (chosen.size < minimum) {
+      status.textContent = chosen.size === 0 ? 'Choose at least two ideas first.' : 'Choose at least one more idea.';
+      return;
+    }
+    promptVersion++;
+    copyStatus.textContent = '';
+    prompt.value = makePrompt(selectedNames());
+    output.hidden = false;
+    prompt.focus();
+    prompt.setSelectionRange(0, 0);
+    prompt.scrollTop = 0;
+    status.textContent = 'Prompt generated. You can edit or copy it.';
+  });
+
+  prompt.addEventListener('input', () => { copyStatus.textContent = ''; });
+
+  game.querySelector('#manatee-copy')!.addEventListener('click', async () => {
+    const version = promptVersion;
+    const value = prompt.value;
+    if (!value.trim()) {
+      copyStatus.textContent = 'The prompt is empty. Enter text or release the manatees again.';
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(value);
+      if (version === promptVersion) {
+        copyStatus.textContent = value === prompt.value ? 'Prompt copied.' : 'The previous version of the prompt was copied.';
+      }
+    } catch {
+      if (version !== promptVersion) return;
+      prompt.focus();
+      prompt.select();
+      copyStatus.textContent = 'Automatic copy is unavailable. The prompt is selected. Use your device’s copy command.';
+    }
+  });
+
+  game.hidden = false;
+</script>
+
+<style>
+  #manatee-game {
+    margin-block: 1.45rem 2rem;
+    border-block: 1px solid var(--rule);
+    padding-block: 1.15rem;
+  }
+
+  #manatee-game h2 { margin: 0 0 .55rem; }
+
+  .idea-balls, .game-actions, .provider-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+  }
+
+  .idea-balls, .game-actions, .provider-links {
+    margin-block: .85rem;
+  }
+
+  #manatee-game button {
+    min-height: 2.75rem;
+    padding: .45rem .82rem;
+    border: 1px solid var(--green);
+    cursor: pointer;
+  }
+
+  #manatee-game button:not(.button), textarea {
+    background: var(--light-paper);
+    color: var(--deep-green);
+  }
+
+  #manatee-game button:not(.button):hover { background: #eeeee2; }
+  .idea-ball { border-radius: 2rem; text-align: start; }
+
+  #manatee-game .idea-ball[aria-pressed="true"] {
+    background: var(--green);
+    color: var(--light-paper);
+  }
+
+  .idea-check { display: inline-block; visibility: hidden; }
+  [aria-pressed="true"] .idea-check { visibility: visible; }
+
+  .prompt-output {
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+  }
+
+  .prompt-output label { font-weight: 700; }
+  #manatee-help { margin-block: .25rem .65rem; }
+
+  textarea {
+    display: block;
+    width: 100%;
+    padding: .7rem;
+    border: 1px solid var(--green);
+    resize: vertical;
+  }
+
+  .provider-links {
+    list-style: none;
+    padding: 0;
+    column-gap: 1.1rem;
+  }
+
+  .provider-links a { display: inline-block; padding-block: .15rem; }
+
+  #manatee-selection, .game-status { color: var(--muted); }
+
+  .game-status:not(:empty) { margin-bottom: .65rem; }
+
+  @media (forced-colors: active) {
+    #manatee-game .idea-ball[aria-pressed="true"] { border: 2px solid ButtonText; }
+  }
+</style>

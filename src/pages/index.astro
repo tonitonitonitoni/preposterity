@@ -1,13 +1,13 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { piecePath, roomKeys, rooms, sitePath } from '../site';
+import { piecePath, roomKeys, rooms, sitePath, siteTagline } from '../site';
 ---
 <SiteLayout>
   <div class="hero">
     <div class="hero-copy">
       <p class="eyebrow hero-eyebrow">The Kids’ Table</p>
       <h1>Preposterity</h1>
-      <p class="tagline">A respectable establishment for unreasonable questions.</p>
+      <p class="tagline">{siteTagline}</p>
       <a class="button" href="#rooms">Find your table <span aria-hidden="true">↓</span></a>
     </div>
 
@@ -42,6 +42,20 @@ import { piecePath, roomKeys, rooms, sitePath } from '../site';
         </a>
       ))}
     </div>
+  </section>
+
+  <section class="house-principles prose" aria-labelledby="house-principles-title">
+    <h2 id="house-principles-title">Around this table</h2>
+    <p>Preposterity is an intellectual playground for children of all ages and abilities. We take our collective mischief and mathematical rigour from Bourbaki, our delight in making things from Seymour Papert, and our habit of asking for evidence from scientific inquiry.</p>
+    <p>The personalities are fictional. The counterexamples are not.</p>
+    <ul>
+      <li>Curiosity before authority.</li>
+      <li>Play before pretension.</li>
+      <li>Construction before memorization.</li>
+      <li>Evidence before conviction.</li>
+      <li>Generosity before victory.</li>
+    </ul>
+    <p><em>Seek truth without vanity. Accept correction without resentment. Teach without condescension. Build without malice.</em></p>
   </section>
 
   <section class="portfolio-band" aria-labelledby="portfolio-title">

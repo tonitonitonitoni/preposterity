@@ -1,7 +1,9 @@
+export const siteTagline = 'A reasonable establishment for unreasonable questions.';
+
 export const rooms = {
   'reading-room': {
     name: 'The Reading Room',
-    description: 'Research, reusable mathematics, and the evidence behind engineering claims.',
+    description: 'Knowledge, with the working attached.',
     topics: [
       'Assurance portfolio',
       'Research collections',
@@ -9,29 +11,31 @@ export const rooms = {
       'Reusable mathematics',
       'Publications',
       'People We Learn From',
+      'Audrey’s public research collection',
     ],
   },
   bistromaths: {
     name: 'The Bistromaths',
-    description: 'Essays, arguments, and corrections served at the same table.',
+    description: 'The Not-So-Silent Majority.',
     topics: [
-      "Philosopher’s Guild",
-      'Not-So-Silent Majority',
+      'The Philosopher’s Guild',
       'Peer Reviewed from the Balcony',
+      'Another One of Those',
       'Gemba Diaries',
       'We Stand Corrected',
+      'An Exercise for the Author',
+      'The Journal of Applied Eyebrow Raising',
     ],
   },
   playground: {
     name: 'The Playground',
-    description: 'Small experiments in mathematics, robots, and how we learn.',
+    description: 'Things to think with.',
     topics: [
       'Feed Me, Seymour!',
       'Audrey TV',
-      'Addamorphisms',
+      'The Addamorphisms',
       'Robot Homework Club',
-      'Air-Pump Laboratory',
-      'Oh, the Huge Manatees!',
+      'The Air-Pump Laboratory',
     ],
   },
 } as const;

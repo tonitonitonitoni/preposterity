@@ -1,9 +1,6 @@
 ---
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/fraunces/wght-italic.css';
-import '@fontsource-variable/source-sans-3';
 import '../styles/site.css';
-import { roomKeys, rooms, sitePath, type Room } from '../site';
+import { roomKeys, rooms, sitePath, siteTagline, type Room } from '../site';
 
 interface Props {
   title?: string;
@@ -13,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = 'A respectable establishment for unreasonable questions.',
+  description = siteTagline,
   active,
 } = Astro.props;
 const siteTitle = 'Preposterity — The Kids’ Table';
@@ -29,13 +26,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={`${sitePath()}favicon.png`} />
     <title>{pageTitle}</title>
+    <script is:inline>
+      try {
+        const preference = localStorage.getItem('preposterity-reading-font');
+        if (preference === 'serif' || preference === 'sans') {
+          document.documentElement.dataset.readingFont = preference;
+        }
+      } catch {
+        // Leave the browser default active if storage is unavailable.
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="frame masthead-inner">
-        <a class="wordmark" href={sitePath()} aria-label="Preposterity home">
-          <span class="monogram" aria-hidden="true">P</span>
+        <a class="wordmark" href={sitePath()}>
+          <span class="monogram" aria-hidden="true"></span>
           Preposterity
         </a>
         <nav class="primary-nav" aria-label="Primary">
@@ -50,14 +57,66 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </nav>
       </div>
     </header>
-    <main id="main" class="frame">
+    <main id="main" class="frame" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
       <div class="frame footer-inner">
         <a class="footer-title" href={sitePath()}>Preposterity <span>·</span> The Kids’ Table</a>
-        <a href={sitePath('portfolio')}>Portfolio &amp; contact <span aria-hidden="true">↗</span></a>
+        <div class="footer-links">
+          <a href={sitePath('portfolio')}>Portfolio &amp; contact <span aria-hidden="true">↗</span></a>
+          <details id="reading-preferences" hidden>
+            <summary>Reading preferences</summary>
+            <label for="reading-font">Typeface</label>
+            <select id="reading-font">
+              <option value="">Browser default</option>
+              <option value="serif">Liberation Serif</option>
+              <option value="sans">Liberation Sans</option>
+            </select>
+          </details>
+        </div>
       </div>
     </footer>
   </body>
 </html>
+
+<script>
+  const preferences = document.querySelector<HTMLDetailsElement>('#reading-preferences')!;
+  const typeface = document.querySelector<HTMLSelectElement>('#reading-font')!;
+  const root = document.documentElement;
+  const key = 'preposterity-reading-font';
+
+  function syncTypeface() {
+    typeface.value = root.dataset.readingFont ?? '';
+  }
+
+  typeface.addEventListener('change', () => {
+    if (typeface.value) {
+      root.dataset.readingFont = typeface.value;
+    } else {
+      delete root.dataset.readingFont;
+    }
+    try {
+      if (typeface.value) {
+        localStorage.setItem(key, typeface.value);
+      } else {
+        localStorage.removeItem(key);
+      }
+    } catch {
+      // The current page still uses the chosen font.
+    }
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key !== key && event.key !== null) return;
+    if (event.newValue === 'serif' || event.newValue === 'sans') {
+      root.dataset.readingFont = event.newValue;
+    } else {
+      delete root.dataset.readingFont;
+    }
+    syncTypeface();
+  });
+
+  syncTypeface();
+  preferences.hidden = false;
+</script>
