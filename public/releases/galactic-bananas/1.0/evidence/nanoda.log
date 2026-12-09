@@ -1,0 +1,5 @@
+nanoda_bin 0.4.17
+Checked 35368 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+Exit code: 0

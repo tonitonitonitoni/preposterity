@@ -1,0 +1,175 @@
+GalacticBananas.alice_table : ∀ (n : ℕ),
+  3 ≤ n → n - 3 < 3 * n + 3 ∧ GalacticBananas.decode (3 * n + 3) 1 (n - 3) = 4 * n
+'GalacticBananas.alice_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.receipt_11 : ∀ (amount : ℕ),
+  3 ≤ amount → 1 < amount - 1 ∧ GalacticBananas.decode (amount - 1) 1 1 = amount
+'GalacticBananas.receipt_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.receipt_digits_alone_ambiguous : GalacticBananas.decode 41 1 1 = 42 ∧
+  GalacticBananas.decode 42 1 1 = 43 ∧ GalacticBananas.decode 41 1 1 ≠ GalacticBananas.decode 42 1 1
+'GalacticBananas.receipt_digits_alone_ambiguous' does not depend on any axioms
+@GalacticBananas.total_credit : ∀ {n : ℕ} (z : GalacticBananas.Allocation n) (i : Fin n),
+  GalacticBananas.total (GalacticBananas.credit z i) = GalacticBananas.total z + 1
+'GalacticBananas.total_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.transfer_total : ∀ {n : ℕ} {x y : GalacticBananas.Allocation n},
+  GalacticBananas.Transfer x y → GalacticBananas.total x = GalacticBananas.total y
+'GalacticBananas.transfer_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.bill_reachability : ∀ {n : ℕ} {x y : GalacticBananas.Allocation n},
+  GalacticBananas.Reachable x y ↔ GalacticBananas.total x = GalacticBananas.total y
+'GalacticBananas.bill_reachability' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.equal_bill_iff : ∀ (n amount : ℕ),
+  (∃ x, GalacticBananas.total x = amount ∧ ∃ k, ∀ (i : Fin n), x i = k) ↔ n ∣ amount
+'GalacticBananas.equal_bill_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.six_diners_seven_each : (GalacticBananas.total fun x => 7) = 42 ∧ GalacticBananas.decode 41 1 1 = 42
+'GalacticBananas.six_diners_seven_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.same_bill_different_shares : ∃ x y, GalacticBananas.total x = 42 ∧ GalacticBananas.Reachable x y ∧ x ≠ y
+'GalacticBananas.same_bill_different_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.cake_range : ∀ (u : GalacticBananas.UniverseRecord), GalacticBananas.cakeCoordinate u ∈ Set.Icc 0 1
+'GalacticBananas.cake_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.cake_injective : Function.Injective GalacticBananas.cakeCoordinate
+'GalacticBananas.cake_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.cake_prefix_bound : ∀ {u v : GalacticBananas.UniverseRecord} {m : ℕ},
+  (∀ i < m, u i = v i) → |GalacticBananas.cakeCoordinate u - GalacticBananas.cakeCoordinate v| ≤ 3⁻¹ ^ m
+'GalacticBananas.cake_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.singleBit_injective : Function.Injective GalacticBananas.singleBit
+'GalacticBananas.singleBit_injective' depends on axioms: [propext]
+GalacticBananas.cake_arbitrarily_close : ∀ (ε : ℝ),
+  0 < ε → ∃ u v, u ≠ v ∧ |GalacticBananas.cakeCoordinate u - GalacticBananas.cakeCoordinate v| < ε
+'GalacticBananas.cake_arbitrarily_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.finite_sensor_collision : ∀ {Readout : Type u_1} [Finite Readout]
+  (sensor : GalacticBananas.UniverseRecord → Readout), ∃ u v, u ≠ v ∧ sensor u = sensor v
+'GalacticBananas.finite_sensor_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.additive_observation : have signal := fun x =>
+  match x with
+  | (x, y) => x + y;
+signal (0, 0) ≠ signal (1, 0) ∧ signal (0, 0) ≠ signal (0, 1) ∧ ¬Function.Injective signal
+'GalacticBananas.additive_observation' does not depend on any axioms
+GalacticBananas.homogeneous_envy_free_iff : ∀ (value : Fin 2 → ℝ),
+  (∀ (i : Fin 2), 0 < value i) →
+    ∀ (share : Fin 2 → ℝ), (∀ (i j : Fin 2), value i * share j ≤ value i * share i) ↔ share 0 = share 1
+'GalacticBananas.homogeneous_envy_free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.nuggets_42 : GalacticBananas.Nuggets 42
+'GalacticBananas.nuggets_42' does not depend on any axioms
+GalacticBananas.nuggets_not_43 : ¬GalacticBananas.Nuggets 43
+'GalacticBananas.nuggets_not_43' depends on axioms: [propext, Quot.sound]
+GalacticBananas.nuggets_above_43 : ∀ (n : ℕ), 43 < n → GalacticBananas.Nuggets n
+'GalacticBananas.nuggets_above_43' depends on axioms: [propext, Quot.sound]
+GalacticBananas.nuggets_frobenius_43 : ¬GalacticBananas.Nuggets 43 ∧ ∀ n > 43, GalacticBananas.Nuggets n
+'GalacticBananas.nuggets_frobenius_43' depends on axioms: [propext, Quot.sound]
+@GalacticBananas.drinker : ∀ {Pub : Type u_1},
+  Nonempty Pub → ∀ (drinking : Pub → Prop), ∃ x, drinking x → ∀ (y : Pub), drinking y
+'GalacticBananas.drinker' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.dry_pub : (∃ x, False → ∀ (x : Unit), False) ∧ ¬∀ (x : Unit), False
+'GalacticBananas.dry_pub' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.lion_probability_model : (∀ (i : GalacticBananas.Pen), 0 ≤ GalacticBananas.lionInitial i) ∧
+  ∑ i, GalacticBananas.lionInitial i = 1 ∧
+    ∀ (i : GalacticBananas.Pen),
+      (∀ (j : GalacticBananas.Pen), 0 ≤ GalacticBananas.lionTransition i j) ∧
+        ∑ j, GalacticBananas.lionTransition i j = 1
+'GalacticBananas.lion_probability_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.lion_stationary : ∀ (j : GalacticBananas.Pen),
+  ∑ i, GalacticBananas.lionJoint i j = GalacticBananas.lionInitial j
+'GalacticBananas.lion_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.lion_moves_with_probability_half : (∑ i, ∑ j, if i = j then 0 else GalacticBananas.lionJoint i j) =
+  1 / 2
+'GalacticBananas.lion_moves_with_probability_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.gobel_sum_recurrence : ∀ (n : ℕ),
+  ↑(n + 1) * GalacticBananas.gobel (n + 1) = 1 + ∑ j ∈ Finset.range (n + 1), GalacticBananas.gobel j ^ 2
+'GalacticBananas.gobel_sum_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.gobel_valuation_at_43 : padicValRat 43 (GalacticBananas.gobel 43) = -1
+'GalacticBananas.gobel_valuation_at_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.gobel_integral_iff : ∀ (n : ℕ), (∃ z, GalacticBananas.gobel n = ↑z) ↔ n ≤ 42
+'GalacticBananas.gobel_integral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.azimuth_unit_length : ∀ (u : ℝ),
+  (GalacticBananas.azimuth u).1 ^ 2 + (GalacticBananas.azimuth u).2.1 ^ 2 + (GalacticBananas.azimuth u).2.2 ^ 2 = 1
+'GalacticBananas.azimuth_unit_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.torus_azimuth_nonzero : ∀ (R r u v : ℝ),
+  0 < r →
+    r < R →
+      ((R + r * Real.cos v) * (GalacticBananas.azimuth u).1, (R + r * Real.cos v) * (GalacticBananas.azimuth u).2.1,
+          0) ≠
+        (0, 0, 0)
+'GalacticBananas.torus_azimuth_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.positive_width_floor : ∀ (length width : ℝ),
+  0 < length → 0 < width → ∃ floor > 0, ∀ (area : ℝ), length * width ≤ area → floor ≤ area
+'GalacticBananas.positive_width_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.banana_split : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} (f : α → β → β) (g : α → γ → γ) (a : β)
+  (b : γ) (xs : List α),
+  (List.foldr f a xs, List.foldr g b xs) =
+    List.foldr
+      (fun x x_1 =>
+        match x_1 with
+        | (u, v) => (f x u, g x v))
+      (a, b) xs
+'GalacticBananas.banana_split' does not depend on any axioms
+@GalacticBananas.envelope_fusion : ∀ {σ : Type u_1} {α : Type u_2} {β : Type u_3} (next : σ → Option (α × σ))
+  (fold : α → β → β) (zero : β) (fuel : ℕ) (state : σ),
+  GalacticBananas.envelope next fold zero fuel state =
+    List.foldr fold zero (GalacticBananas.unfoldRoute next fuel state)
+'GalacticBananas.envelope_fusion' depends on axioms: [propext]
+@GalacticBananas.split_envelope : ∀ {σ : Type u_1} {α : Type u_2} {β : Type u_3} {γ : Type u_4}
+  (next : σ → Option (α × σ)) (f : α → β → β) (g : α → γ → γ) (a : β) (b : γ) (fuel : ℕ) (state : σ),
+  (GalacticBananas.envelope next f a fuel state, GalacticBananas.envelope next g b fuel state) =
+    GalacticBananas.envelope next
+      (fun x x_1 =>
+        match x_1 with
+        | (u, v) => (f x u, g x v))
+      (a, b) fuel state
+'GalacticBananas.split_envelope' depends on axioms: [propext]
+@GalacticBananas.barbed_wire_state : ∀ {α : Type u_1} {β : Type u_2} (step : α → List α → β → β) (nil : β)
+  (xs : List α),
+  List.foldr
+      (fun x x_1 =>
+        match x_1 with
+        | (tail, z) => (x :: tail, step x tail z))
+      ([], nil) xs =
+    (xs, GalacticBananas.barbedWire step nil xs)
+'GalacticBananas.barbed_wire_state' depends on axioms: [propext]
+GalacticBananas.allocation_count : ∀ (n amount : ℕ),
+  Nat.card { x // GalacticBananas.total x = amount } = n.multichoose amount
+'GalacticBananas.allocation_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.table_count : Nat.card GalacticBananas.TableAllocation = 1533939
+'GalacticBananas.table_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.table_can_settle : ∀ (x : GalacticBananas.TableAllocation),
+  GalacticBananas.Reachable ↑x ↑GalacticBananas.equalTable
+'GalacticBananas.table_can_settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.table_success_eq : ↑GalacticBananas.tableSuccess = 1 / 1533939
+'GalacticBananas.table_success_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.table_drive : (ProbabilityTheory.geometricMeasure GalacticBananas.tableSuccess)
+      {n | GalacticBananas.arrival n < 1} =
+    1 ∧
+  ∫ (n : ℕ), ↑(n + 1) ∂ProbabilityTheory.geometricMeasure GalacticBananas.tableSuccess = 1533939 ∧
+    ∫⁻ (n : ℕ),
+        ENNReal.ofReal (GalacticBananas.peakRate n) ∂ProbabilityTheory.geometricMeasure GalacticBananas.tableSuccess =
+      ⊤
+'GalacticBananas.table_drive' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.forty_two_boundary : GalacticBananas.Nuggets 42 ∧
+  ¬GalacticBananas.Nuggets 43 ∧ (∃ z, GalacticBananas.gobel 42 = ↑z) ∧ ¬∃ z, GalacticBananas.gobel 43 = ↑z
+'GalacticBananas.forty_two_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.arrival_lt_one : ∀ (n : ℕ), GalacticBananas.arrival n < 1
+'GalacticBananas.arrival_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.trial_slot_length : ∀ (n : ℕ), GalacticBananas.arrival n - (1 - (1 / 2) ^ n) = (1 / 2) ^ (n + 1)
+'GalacticBananas.trial_slot_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+GalacticBananas.zeno_deadline : ∀ (p : ↑unitInterval),
+  p ≠ 0 → (ProbabilityTheory.geometricMeasure p) {n | GalacticBananas.arrival n < 1} = 1
+'GalacticBananas.zeno_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.geometric_tail_series : ∀ {p : ↑unitInterval},
+  p ≠ 0 → ∀ (m : ℕ), HasSum (fun n => (1 - ↑p) ^ (n + m) * ↑p) ((1 - ↑p) ^ m)
+'GalacticBananas.geometric_tail_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.zeno_failure_probability : ∀ {p : ↑unitInterval},
+  p ≠ 0 → ∀ (m : ℕ), (ProbabilityTheory.geometricMeasure p) (Set.Ici m) = ENNReal.ofReal ((1 - ↑p) ^ m)
+'GalacticBananas.zeno_failure_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.zeno_finite_cap_can_fail : ∀ {p : ↑unitInterval},
+  p ≠ 0 → p ≠ 1 → ∀ (m : ℕ), 0 < (ProbabilityTheory.geometricMeasure p) (Set.Ici m)
+'GalacticBananas.zeno_finite_cap_can_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.zeno_expected_arrival : ∀ {p : ↑unitInterval},
+  p ≠ 0 → ∫ (n : ℕ), GalacticBananas.arrival n ∂ProbabilityTheory.geometricMeasure p = 1 / (1 + ↑p)
+'GalacticBananas.zeno_expected_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.zeno_expected_trials : ∀ {p : ↑unitInterval},
+  p ≠ 0 → ∫ (n : ℕ), ↑(n + 1) ∂ProbabilityTheory.geometricMeasure p = 1 / ↑p
+'GalacticBananas.zeno_expected_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.zeno_rate_cap_can_fail : ∀ {p : ↑unitInterval},
+  p ≠ 0 → p ≠ 1 → ∀ (cap : ℝ), ∃ n, cap < GalacticBananas.peakRate n ∧ 0 < (ProbabilityTheory.geometricMeasure p) {n}
+'GalacticBananas.zeno_rate_cap_can_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GalacticBananas.zeno_infinite_expected_peak : ∀ {p : ↑unitInterval},
+  p ≠ 0 → ↑p ≤ 1 / 2 → ∫⁻ (n : ℕ), ENNReal.ofReal (GalacticBananas.peakRate n) ∂ProbabilityTheory.geometricMeasure p = ⊤
+'GalacticBananas.zeno_infinite_expected_peak' depends on axioms: [propext, Classical.choice, Quot.sound]

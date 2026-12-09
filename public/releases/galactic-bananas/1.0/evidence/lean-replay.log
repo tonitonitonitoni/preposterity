@@ -1,0 +1,23 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Elaborating GalacticBananas.Recursion at trust zero
+Elaborating GalacticBananas.Bills at trust zero
+Elaborating GalacticBananas.Exhibits at trust zero
+Elaborating GalacticBananas.Cake at trust zero
+Elaborating GalacticBananas.Gobel at trust zero
+Elaborating GalacticBananas.Parking at trust zero
+Elaborating GalacticBananas.Zeno at trust zero
+Elaborating GalacticBananas.Restaurant at trust zero
+replaying GalacticBananas.Recursion
+replaying GalacticBananas.Bills
+replaying GalacticBananas.Exhibits
+replaying GalacticBananas.Cake
+replaying GalacticBananas.Gobel
+replaying GalacticBananas.Parking
+replaying GalacticBananas.Zeno
+replaying GalacticBananas.Restaurant
+Exporting the selected conclusions and their dependencies
+27c0db0af54d356f13ed98b81aca4bde0238c1b1036319fc6a14b9a26b5aa7d8  proofs.ndjson
+ 3370742 182294460 proofs.ndjson
+Replaying the selected export from an empty Lean kernel environment
+Lean default kernel accepts the solution
