@@ -1,0 +1,130 @@
+---
+import deck from '../data/stoichastic-parrot.json';
+import { parrotImage } from '../data/stoichastic-parrot-image';
+import { piecePath } from '../site';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const initial = deck.wisdom[0];
+const citation = (entry: typeof initial) =>
+  `${entry.author} · ${entry.work} ${entry.section} · ${entry.edition} (reference)`;
+---
+<div class:list={['stoic-parrot', { compact }]} data-stoic-parrot>
+  <details class="perch" open={!compact}>
+    <summary class="perch-toggle">
+      <img src={parrotImage} width="480" height="425" alt="" class="parrot-portrait" decoding="async" />
+      <span>{compact ? 'Stoichastic Parrot' : 'Consult the Parrot'} <small>{compact ? 'Ask for a little wisdom' : 'Random wisdom. Traceable provenance.'}</small></span>
+    </summary>
+    <div class="consultation">
+      <div class="fortune" aria-live="polite" aria-atomic="true">
+        <p class="wisdom" data-wisdom>{initial.text}</p>
+        <p class="attribution">
+          <span data-kind>{initial.kind}</span> · <a data-source href={initial.source}>{citation(initial)}</a>
+        </p>
+        <p class="math-squawk" data-squawk hidden><strong>Mathematical squawk:</strong> <span data-squawk-text></span></p>
+      </div>
+      <div class="parrot-actions">
+        <button type="button" data-draw disabled>Another thought, please</button>
+        {compact && <a href={piecePath('stoichastic-parrot')}>Visit his garden perch</a>}
+      </div>
+      <noscript><p>Random draws require JavaScript. The full repertoire is available in the Playground.</p></noscript>
+    </div>
+  </details>
+  {!compact && (
+    <details class="repertoire">
+      <summary>Browse all {deck.wisdom.length} readings</summary>
+      <ol>
+        {deck.wisdom.map((entry) => (
+          <li>
+            <p>{entry.text}</p>
+            <p class="attribution">{entry.kind} · <a href={entry.source}>{citation(entry)}</a></p>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )}
+</div>
+
+<script>
+  import deck from '../data/stoichastic-parrot.json';
+
+  const pick = <T,>(entries: T[]): T => entries[Math.floor(Math.random() * entries.length)];
+
+  for (const widget of document.querySelectorAll<HTMLElement>('[data-stoic-parrot]')) {
+    const wisdom = widget.querySelector<HTMLElement>('[data-wisdom]');
+    const kind = widget.querySelector<HTMLElement>('[data-kind]');
+    const source = widget.querySelector<HTMLAnchorElement>('[data-source]');
+    const squawk = widget.querySelector<HTMLElement>('[data-squawk]');
+    const squawkText = widget.querySelector<HTMLElement>('[data-squawk-text]');
+    const draw = widget.querySelector<HTMLButtonElement>('[data-draw]');
+    if (!wisdom || !kind || !source || !squawk || !squawkText || !draw) continue;
+
+    draw.addEventListener('click', () => {
+      const entry = pick(deck.wisdom);
+      wisdom.textContent = entry.text;
+      kind.textContent = entry.kind;
+      source.href = entry.source;
+      source.textContent = `${entry.author} · ${entry.work} ${entry.section} · ${entry.edition} (reference)`;
+      const makeSquawk = Math.random() < deck.squawkProbability;
+      squawkText.textContent = makeSquawk ? pick(deck.squawks) : '';
+      squawk.hidden = !makeSquawk;
+    });
+    draw.disabled = false;
+  }
+</script>
+
+<style>
+  .stoic-parrot { color: var(--deep-green); }
+  .perch, .repertoire { border: 1px solid var(--rule); background: var(--light-paper); padding: .85rem 1rem; }
+  .perch-toggle {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    min-height: 2.75rem;
+    font-weight: 650;
+    line-height: 1.2;
+    list-style: none;
+  }
+  .perch-toggle::-webkit-details-marker { display: none; }
+  .perch-toggle::after { content: '+'; margin-inline-start: auto; font-size: 1.5em; line-height: 1; }
+  .perch[open] > .perch-toggle::after { content: '−'; }
+  .perch-toggle small { display: block; color: var(--muted); font-size: .8em; font-weight: 400; margin-top: .25rem; }
+  .parrot-portrait { width: clamp(6rem, 22vw, 10.5rem); height: auto; flex: 0 0 auto; object-fit: contain; }
+  .consultation { margin-top: .8rem; padding-top: .85rem; border-top: 1px solid var(--rule); }
+  .fortune { max-width: 60ch; }
+  .wisdom { font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.42; }
+  .attribution { color: var(--muted); font-size: .86rem; line-height: 1.5; margin-top: .45rem; }
+  .attribution a, .parrot-actions a { text-decoration: underline; text-underline-offset: .18em; }
+  .math-squawk { margin-top: .8rem; border-inline-start: 3px solid #9d7b40; padding: .55rem .75rem; font-size: .95rem; background: var(--paper); }
+  .math-squawk[hidden] { display: none !important; }
+  .parrot-actions { display: flex; align-items: center; gap: .8rem 1.1rem; flex-wrap: wrap; margin-top: 1rem; font-size: .9rem; }
+  .parrot-actions button {
+    cursor: pointer; background: var(--green); color: var(--light-paper);
+    min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--green);
+    font-weight: 650; border-radius: .2rem;
+  }
+  .parrot-actions button:hover:not(:disabled) { background: var(--deep-green); }
+  .parrot-actions button:disabled { cursor: default; opacity: .65; }
+  .repertoire { margin-top: .85rem; }
+  .repertoire summary { cursor: pointer; font-weight: 650; min-height: 2.75rem; }
+  .repertoire ol { padding-inline-start: 1.7rem; }
+  .repertoire li { margin-block: 1rem; padding-inline-start: .2rem; }
+  .compact { max-width: 100%; }
+  .compact .perch { background: transparent; border: 0; padding: .3rem 0 0; }
+  .compact .perch-toggle { gap: .55rem; width: fit-content; max-width: 100%; font-size: .9rem; }
+  .compact .perch-toggle::after { margin-inline-start: .4rem; font-size: 1.25em; }
+  .compact .parrot-portrait { width: 3rem; }
+  .compact .consultation { max-width: 40rem; padding: .9rem 1rem; border: 1px solid var(--rule); background: var(--light-paper); margin-block: .45rem .6rem; }
+  .compact .wisdom { font-size: 1.14rem; }
+  @media (max-width: 380px) {
+    .perch { padding: .7rem; }
+    .perch-toggle { gap: .5rem; }
+    .parrot-portrait { width: 5rem; }
+    .compact .consultation { padding: .7rem; }
+    .compact .parrot-portrait { width: 2.8rem; }
+  }
+</style>
