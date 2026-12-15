@@ -1,0 +1,141 @@
+---
+import { sitePath } from '../site';
+
+const examples = [
+  {
+    name: 'Skolem',
+    question: 'Is there ever a zero?',
+    expression: 'sₖ = 8 − 2ᵏ',
+    values: [7, 6, 4, 0, -8],
+    conclusion: 'Yes. The sequence reaches zero exactly at k = 3.',
+  },
+  {
+    name: 'Positivity',
+    question: 'Is every term nonnegative?',
+    expression: 'sₖ = 2 + (−1)ᵏ',
+    values: [3, 1, 3, 1, 3],
+    conclusion: 'Yes. Every term alternates between 3 and 1, forever.',
+  },
+  {
+    name: 'Ultimate positivity',
+    question: 'Is every sufficiently late term nonnegative?',
+    expression: 'sₖ = 2ᵏ − 4',
+    values: [-3, -2, 0, 4, 12],
+    conclusion: 'Yes, from k = 2 onwards; the earlier terms are negative.',
+  },
+];
+
+// A common symmetric scale and an uninterrupted zero reference line.
+// Leave space at the top and bottom for direct value labels.
+const offset = (value: number) => 50 - (value / 12) * 36;
+---
+<section class="skolem-atlas" aria-labelledby="skolem-atlas-title">
+  <div class="atlas-intro">
+    <img src={sitePath('artichoke/skolem-nautilus.webp').replace(/\/$/, '')}
+      width="720" height="720" alt="Forest-green and gold chambered nautilus shell"
+      class="sigil" decoding="async" />
+    <div>
+      <h2 id="skolem-atlas-title">An atlas of infinite sequences</h2>
+      <p>Three questions, each with a different quantifier. These five samples illustrate each question; the formula determines what happens beyond them.</p>
+    </div>
+  </div>
+  {examples.map(({ name, question, expression, values, conclusion }) => (
+    <figure class="atlas-example">
+      <div class="example-text">
+        <h3>{name}</h3>
+        <p class="question">{question}</p>
+        <p class="formula">{expression}</p>
+      </div>
+      <div class="chart" role="img" aria-label={`Terms from k = 0 through 4: ${values.join(', ')}. Horizontal line marks zero.`}>
+        <div aria-hidden="true" class="chart-plot">
+          <div class="zero-line"></div>
+          {values.map((value, k) => (
+            <div class="sample" style={`--point-top: ${offset(value)}%`}>
+              <div class:list={['point', value === 0 ? 'zero' : value < 0 ? 'negative' : 'positive']}>
+                <span class:list={['value', value < 0 && 'below']}>{value < 0 ? `−${Math.abs(value)}` : value}</span>
+              </div>
+              <span class="tick">{k}</span>
+            </div>
+          ))}
+        </div>
+        <div class="axis-label" aria-hidden="true">Time step, k</div>
+      </div>
+      <figcaption>{conclusion}</figcaption>
+    </figure>
+  ))}
+  <p class="atlas-note">A gold ring marks a zero. Values above the reference line are positive; values below it are negative.</p>
+</section>
+
+<style>
+  .skolem-atlas {
+    background: var(--light-paper);
+    border-block: 1px solid var(--rule);
+    padding: clamp(1rem, 3vw, 1.5rem);
+    color: var(--ink);
+    margin-block: 1.6rem;
+  }
+  .atlas-intro {
+    display: grid;
+    grid-template-columns: minmax(4.4rem, 7.5rem) 1fr;
+    align-items: center;
+    gap: clamp(.65rem, 2.5vw, 1.2rem);
+    margin-block-end: .75rem;
+  }
+  .sigil { width: 100%; height: auto; display: block; }
+  .atlas-intro h2 { margin: 0 0 .5rem; font-size: clamp(1.3rem, 3.4vw, 1.65rem); }
+  .atlas-intro p { line-height: 1.4; font-size: .94em; }
+  .atlas-example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 1.1fr);
+    gap: .25rem 1rem;
+    margin: 0;
+    padding: 1.15rem 0 1rem;
+    border-top: 1px solid var(--rule);
+    align-items: center;
+  }
+  .example-text h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
+  .question { font-weight: 600; line-height: 1.4; }
+  .formula { font-size: 1.06em; font-variant-numeric: tabular-nums; margin-top: .5rem; }
+  .chart { padding-inline: .1rem; font-variant-numeric: tabular-nums; min-width: 0; }
+  .chart-plot { position: relative; height: 8.5rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .zero-line { position: absolute; border-top: 1px solid #757e70; inset: 50% 0 auto; }
+  .sample { position: relative; height: 100%; min-width: 0; }
+  .point {
+    position: absolute;
+    top: var(--point-top);
+    left: 50%;
+    width: .62rem; height: .62rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .point.negative { background: #994832; }
+  .point.zero { background: var(--light-paper); width: .78rem; height: .78rem; border: 2px solid #8b641a; }
+  .value {
+    position: absolute;
+    top: -.15rem;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    font-size: .81rem;
+    font-weight: 650;
+    white-space: nowrap;
+    line-height: 1.1;
+  }
+  .value.below { top: .75rem; transform: translateX(-50%); }
+  .tick {
+    position: absolute;
+    bottom: -.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: .78rem;
+    color: var(--muted);
+  }
+  .axis-label { margin-top: .64rem; text-align: center; font-size: .78rem; color: var(--muted); }
+  figcaption { grid-column: 1 / -1; color: var(--deep-green); font-size: .94em; line-height: 1.45; margin-top: .25rem; }
+  .atlas-note { color: var(--muted); border-top: 1px solid var(--rule); padding-top: .7rem; line-height: 1.45; font-size: .83em; }
+  @media (max-width: 540px) {
+    .atlas-intro { grid-template-columns: 4rem minmax(0, 1fr); align-items: start; }
+    .atlas-example { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .chart-plot { height: 8rem; }
+  }
+</style>

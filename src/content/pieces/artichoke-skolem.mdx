@@ -1,0 +1,90 @@
+---
+title: "Skolem: How far must we look?"
+description: "A zero, a safety margin, and the difference between looking ahead and knowing what happens forever."
+slug: artichoke-skolem
+room: bistromaths
+type: exhibit
+published: "2026-12-14"
+---
+
+import SkolemAtlas from '../../components/SkolemAtlas.astro';
+
+Suppose a controller predicts that a robot will remain within its constraints for the next twenty steps. What about step twenty-one? Or step one million?
+
+The same question arises in number theory. Given a sequence whose next term is a fixed linear combination of earlier terms, can we determine whether it ever reaches zero? We know how to calculate the next term. The difficulty is knowing what happens beyond every finite stretch of the sequence.
+
+This is the **Skolem problem**. Its close relatives, positivity and ultimate positivity, ask about the sign of the sequence instead.
+
+<SkolemAtlas />
+
+## What has changed?
+
+On December 13, 2026, Andrew Sutherland at MIT reported successful independent checks of the published Lean proofs of two collections of results, [Skolem and positivity](https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html#SkolemProblemProved) and [further positivity results](https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html#SkolemPositivityProved).
+
+There are three especially useful ideas for us:
+
+- **A finite bound on an infinite question.** For integer linear recurrences, the checked Skolem statement gives a computable bound on the first zero, if there is one. If none occurs by that bound, none occurs at all.
+- **The structure of all zero indices.** The zero times can be described by a finite list of exceptions and periodic tails, with computable data. We need not regard every possible time as a separate question.
+- **Sign decisions in specified classes.** All-time and eventual nonnegativity are decidable for classes including simple integer recurrences (distinct characteristic roots and a nonzero constant coefficient), and for recurrences of order at most five with the stated nonzero constant-coefficient and initial-list conditions. The second proof provides additional precisely defined classes.
+
+The distinction between *computable* and *feasible* matters. The general explicit Skolem bound is enormous, involving factorials and exponential towers. Its existence changes what can in principle be decided; it does not give us a sensible real-time search horizon.
+
+## What does this mean for MPC?
+
+Try the first sequence in the atlas again, but this time consider a stable discrete-time system:
+
+$$
+x_{k+1}=\tfrac12 x_k,\qquad x_0=1.
+$$
+
+Suppose the constraint is $x_k\geq 2^{-N}$, where $N$ is a positive integer. Define the margin $g_k=x_k-2^{-N}$. It is positive until step $N$, exactly zero at step $N$, and negative thereafter. The system converges to its equilibrium perfectly well; it simply converges somewhere it is not permitted to go.
+
+For comparison with integer recurrences, multiply the margin by the positive factor $2^{N+k}$:
+
+$$
+s_k=2^{N+k}g_k=2^N-2^k.
+$$
+
+Then $s_{k+2}=3s_{k+1}-2s_k$. The scaling preserves both zero and sign, so the first panel of the atlas is exactly this example with $N=3$.
+
+There is no fixed simulation length that will find every such violation: we can choose $N$ larger than that length. This is not a counterexample to decidability, because the initial values change with $N$, even though the recurrence rule stays the same.
+
+### From a terminal policy to a sequence
+
+The same connection is available for a fixed linear feedback policy $u_k=Kx_k$:
+
+$$
+x_{k+1}=(A+BK)x_k,\qquad g_k=b-c^\top x_k.
+$$
+
+Augment the state with a constant coordinate to represent the affine margin. By Cayley–Hamilton, the scalar sequence obtained from this finite-dimensional linear system satisfies a linear recurrence. For rational matrices, rational initial states and rational constraints, a positive denominator rescaling produces an integer recurrence with the same zeros and signs.
+
+This is the bridge:
+
+| Number-theory question | Control question |
+| --- | --- |
+| Is a term ever zero? | Does the trajectory ever touch the constraint boundary at a sample time? |
+| Are all terms nonnegative? | Is this constraint satisfied at every sample time? |
+| Are all sufficiently late terms nonnegative? | Does the trajectory eventually remain within the constraint? |
+
+Touching a boundary need not itself be a violation. A trajectory can also jump from one side of a boundary to the other between samples without having a zero at a sample time. Positivity, strict positivity, sampled contact, and continuous-time safety are different claims.
+
+In conventional MPC, a terminal invariant set and a suitable terminal policy can extend a finite prediction into an all-time guarantee. The Skolem results suggest an additional offline verification tool for exact trajectories under a fixed policy, not a replacement for those guarantees. In particular, the positivity hypotheses must be checked. An exact result for one initial state is not a robust result for an initial-state set, disturbances, model uncertainty, or a controller that switches its feedback law.
+
+The next mathematical exercise for Artichoke is to prove the representation bridge and reconstruct the relevant recurrence theorems as independently checkable, reusable results. Then we can ask what classes of terminal systems they actually help us certify.
+
+## The Margin: evidence and reproduction
+
+The two published conjunctions below contain 17 claim components in total. Sutherland's comparison and multiple checker runs accepted the solution modules for both targets. The published statement files themselves end in `sorry`; the separate checked solution modules are the proof evidence. The reported build used Lean 4.34.1 and Mathlib `d13f23b7`, with the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+Our first Artichoke pass identified 67 syntactic declaration candidates and seven textually identical definition bodies. These are leads for reconstruction, not 67 theorems or seven established equivalences. We have not replayed the proofs locally, checked the two candidate projection modules, or admitted any new modules to HyperAudrey. Intake and retrieval also remain unfinished.
+
+- [Skolem statement](https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/SkolemProblem.lean) and [external verification](https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html#SkolemProblemProved).
+- [Positivity statement](https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/SkolemPositivity.lean) and [external verification](https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html#SkolemPositivityProved).
+- [Full claim-by-claim inventory, exact sources, and scope](../../artichoke/skolem.json).
+- [SkolemZeroAdapters.lean](../../artichoke/SkolemZeroAdapters.lean) and [SkolemPositivityAdapters.lean](../../artichoke/SkolemPositivityAdapters.lean) — uncompiled candidate adapters, not new verified proofs.
+- [Source archives](https://math.mit.edu/~drew/alpoge-anon-claude/index.html) and [external axiom log](https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/axioms.log).
+
+The atlas examples are our illustrative arithmetic, not evidence about physical robots. The nautilus is a metaphor for successive terms and the unobserved horizon.
+
+[Companion exhibit: The Donut](../artichoke-donut/).
