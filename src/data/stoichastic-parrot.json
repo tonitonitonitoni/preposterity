@@ -1,0 +1,401 @@
+{
+  "wisdom": [
+    {
+      "text": "The happiness of your life depends upon the quality of your thoughts.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "5.16",
+      "kind": "Popular paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.5.five.html"
+    },
+    {
+      "text": "Prepare for difficult people without forgetting that you and they belong to the same human community.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "2.1",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.2.two.html"
+    },
+    {
+      "text": "Spend less of the time you have left speculating about other people, unless it serves a common good.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "3.4",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.3.three.html"
+    },
+    {
+      "text": "You can pause and return to the quiet of your own mind, wherever you happen to be.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "4.3",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.4.four.html"
+    },
+    {
+      "text": "While you have the chance to act well, act well.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "4.17",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.4.four.html"
+    },
+    {
+      "text": "When getting up feels difficult, remember that your work as a human being awaits you.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "5.1",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.5.five.html"
+    },
+    {
+      "text": "An obstacle to one kind of action can become the material for another.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "5.20",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.5.five.html"
+    },
+    {
+      "text": "If someone shows that I am mistaken, I will gladly change my mind. The truth matters more than being right.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "6.21",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.6.six.html"
+    },
+    {
+      "text": "When you need encouragement, think of the good qualities of the people around you.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "6.48",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.6.six.html"
+    },
+    {
+      "text": "Do not be ashamed of asking for help. Your task is to do the work, not to do it alone.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "7.7",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.7.seven.html"
+    },
+    {
+      "text": "When someone wrongs you, try to understand what they thought was good or bad. Understanding can make room for compassion.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "7.26",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.7.seven.html"
+    },
+    {
+      "text": "Changing your opinion when someone corrects you is consistent with independent judgment.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "8.16",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.8.eight.html"
+    },
+    {
+      "text": "Attend to the thing itself: what it is, what it does, and what you make of it.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "8.22",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.8.eight.html"
+    },
+    {
+      "text": "Injustice is sometimes a matter of failing to act, not merely of doing wrong.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "section": "9.5",
+      "kind": "Paraphrase",
+      "edition": "George Long translation",
+      "source": "https://classics.mit.edu/Antoninus/meditations.9.nine.html"
+    },
+    {
+      "text": "Distinguish your own choices from the things that are not yours to command.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "1",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "Before beginning a task, remember what normally happens in that setting, so surprises need not overturn your purpose.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "4",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "Examine the judgment you make about an event, as well as the event itself.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "5",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "Meet events as they occur rather than insisting they occur as you wish.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "8",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "When a difficulty arrives, ask which of your capacities can help you meet it.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "10",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "Be willing to look foolish while you learn.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "13",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "Treat good fortune as you would a dish passed around at dinner: take your share without grabbing or chasing.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "15",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "You may not choose the part you are given, but you can try to play it well.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "17",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "A bird's cry does not determine your future. Consider instead what you can make of whatever happens.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "18",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "When provoked, take a little time before reacting.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "20",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "Expect some ridicule when you begin to pursue philosophy. Keep practicing without becoming arrogant.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "22",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "Before undertaking something, consider what it will require of you.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "29",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "If someone points out a fault, remember that your other faults may simply have escaped their notice.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "33",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "Let your actions demonstrate your philosophy rather than merely telling people about it.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "section": "46",
+      "kind": "Paraphrase",
+      "edition": "Elizabeth Carter translation",
+      "source": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    {
+      "text": "Reclaim the time that slips away; attend to how you spend it.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "1.1",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1"
+    },
+    {
+      "text": "Do not keep postponing life. Tomorrow is less of a burden when you make good use of today.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "1.2",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1"
+    },
+    {
+      "text": "Reading deeply and returning to good books can teach more than racing through a great many books.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "2.2",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2"
+    },
+    {
+      "text": "Choose one thought from your reading each day and give yourself time to absorb it.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "2.4",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2"
+    },
+    {
+      "text": "Choose friends thoughtfully; once you have chosen, cultivate trust and honest conversation.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "3.2",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_3"
+    },
+    {
+      "text": "Neither indiscriminate trust nor absolute distrust is a good foundation for friendship.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "3.4",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_3"
+    },
+    {
+      "text": "Busyness is not necessarily productive work, and rest is not idleness. Make room for both activity and repose.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "3.5–6",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_3"
+    },
+    {
+      "text": "Knowledge is more delightful when it can be shared.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "6.4",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_6"
+    },
+    {
+      "text": "A lived example teaches things that a written rule alone cannot.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "6.5",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_6"
+    },
+    {
+      "text": "The Stoic ideal is not to feel nothing. It is to face adversity while still valuing friendship.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "9.3",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_9"
+    },
+    {
+      "text": "We sometimes suffer in imagination before the feared event ever occurs.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "13.4",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13"
+    },
+    {
+      "text": "Listen to the evidence of your own circumstances rather than accepting others' verdicts on your happiness.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "13.6",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13"
+    },
+    {
+      "text": "A change of scene is not always a change of mind. Wherever you travel, you accompany yourself.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "28.4",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_28"
+    },
+    {
+      "text": "Do not mistake a collection of striking quotations for an understanding of a philosopher's work.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "section": "33.5",
+      "kind": "Paraphrase",
+      "edition": "Richard M. Gummere translation",
+      "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_33"
+    }
+  ],
+  "squawks": [
+    "Do not mistake a fixed point for a stationary bird.",
+    "Your p-value is not the probability that you are wrong. Squawk!",
+    "An elegant proof cannot repair a poorly specified theorem.",
+    "The sample mean is not a moral judgment.",
+    "Before invoking GRIND, ask whether GRIND was the right command.",
+    "Your assumptions are not axioms of the universe.",
+    "Convergence may be slow. This is not evidence of a personal failing.",
+    "At least one banana is a counterexample to somebody's conjecture.",
+    "Not all uncertainty is reducible. Some of it is the weather.",
+    "Do not confuse an invariant with a bird that has never moved.",
+    "The empty set contains precisely the number of peas I wish to eat.",
+    "Safety is not liveness. The philosophers still haven't had dinner.",
+    "The obstacle is the way. Unless it is a discontinuity; then specify the topology.",
+    "Correlation does not imply causation, even when the parrot looks guilty.",
+    "Your model may be wrong. Your worth is not a parameter.",
+    "Today's confidence interval does not contain tomorrow's guarantee."
+  ],
+  "squawkProbability": 0.25
+}
