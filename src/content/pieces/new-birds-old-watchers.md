@@ -43,13 +43,41 @@ A **formalism** supplies the mathematics; a **specification language** gives us 
 | Deadlines and timing | Timed automata, [UPPAAL](https://uppaal.org/) | Reason explicitly about clocks, timing constraints and reachable states. |
 | Physical dynamics and discrete control decisions | Differential dynamic logic, [KeYmaera X](https://keymaerax.org/), Plaidypvs | Represent continuous trajectories, switching and control actions in one hybrid-system model. |
 | Probabilities, uncertain transitions and quantitative risks | Probabilistic temporal logics and [PRISM](https://www.prismmodelchecker.org/) | Check quantitative properties of stochastic models, subject to the assumptions of those models. |
-| Rules in legislation and policy | [Catala](https://arxiv.org/abs/2103.03198) for computational statutes; [LegalRuleML](https://www.oasis-open.org/standard/legalruleml-core-specification-version-1-0-oasis-standard/) for normative rule representation | Represent computational provisions and exceptions, or record obligations, permissions and their qualifications. Neither resolves every question of legal interpretation. |
+| Rules in legislation and policy | [Catala](https://arxiv.org/abs/2103.03198) for computational statutes; [FLINT](https://ceur-ws.org/Vol-3526/paper-03.pdf), [eFLINT](https://doi.org/10.1145/3425898.3426958) and [LegalRuleML](https://www.oasis-open.org/standard/legalruleml-core-specification-version-1-0-oasis-standard/) for normative rules and relationships | Represent calculations, exceptions, rights, duties, powers and legal consequences using semantics appropriate to the question. None resolves every question of legal interpretation. |
 
 Consider a rover. A Lean or PVS proof of a Lyapunov theorem may provide an essential piece of its assurance argument. It does not, by itself, specify how mission modes change, how sensor failures affect the controller, or whether an emergency stop meets its deadline. Those questions require models of the relevant dynamics, events, interfaces and timing. Several formalisms may be appropriate within the same system.
 
 Similarly, a general-purpose theorem prover can verify properties of a formalized statutory rule, but that is a different undertaking from expressing its exceptions, effective dates and competing obligations in a notation suitable for legal specialists. A faithful interpretation of the source legislation is an additional obligation, not a consequence of a successful proof.
 
 **Choose the language for the claim, not the claim for the language.** Translations between formalisms can be immensely useful, but their meaning-preservation is itself a question to be established.
+
+## A theorem prover is not a legal ontology
+
+Law is a particularly instructive example of why the language matters. A statute can prescribe a calculation, establish an obligation, confer a power on an official, or provide a procedure through which a decision may be challenged. These are not merely different names for the same proposition.
+
+Long before computers, Wesley Newcomb Hohfeld addressed precisely this problem in [*Some Fundamental Legal Conceptions as Applied in Judicial Reasoning*](https://doi.org/10.2307/785533) (1913). He distinguished four pairs of correlative legal positions:
+
+| One party has a… | The other party has a… |
+| --- | --- |
+| Claim-right | Duty |
+| Privilege (liberty) | No-right |
+| Power | Liability |
+| Immunity | Disability (absence of power) |
+
+A liberty to act is not, by itself, a claim-right requiring another person to assist or refrain from interference. A legal power is the capacity to alter a legal relationship, not simply permission to perform a physical action. These distinctions matter when we design a formal language for law.
+
+Two established approaches illustrate different parts of the problem:
+
+- [**Catala**](https://doi.org/10.1145/3473582) (Merigoux, Chataing and Protzenko, 2021) is a language for the computational parts of legislation. Its prioritized defaults and exceptions allow a program to follow the organisation of a statute, rather than burying its qualifications in an unrelated implementation. Its literate programming approach also allows legal prose and code to be examined together. It is particularly well suited to calculations of benefits, taxes and eligibility.
+- [**FLINT**](https://ceur-ws.org/Vol-3526/paper-03.pdf) represents interpretations of normative sources as actions with conditions and consequences and links them back to the relevant source provisions. [**eFLINT**](https://doi.org/10.1145/3425898.3426958) (van Binsbergen et al., 2020) is a related executable norm-specification language, grounded in transition systems and Hohfeldian legal relationships. It supports reasoning about changes in normative positions and violations of duties.
+
+Consider a fictional benefit scheme. A general entitlement is limited by an income threshold, with an exception for hardship. A designated official has the power to make a determination, and a dissatisfied applicant may initiate an appeal. Catala is a natural way to express the computational entitlement and its exceptions. FLINT or eFLINT is a natural starting point for describing the authority to decide, the parties' normative positions and the consequences of an appeal. The governing provisions would still need to be interpreted and linked to their applicable edition and jurisdiction. Unresolved evidence or competing interpretations should not silently become a Boolean answer.
+
+Could we represent all these things in Lean? Certainly. We could define a legal object language within its type theory and prove theorems about its semantics, its translations or the consistency of particular specifications. But constructing and validating that object language is substantive work, not something that happens merely because a proof assistant is present.
+
+**A theorem prover can establish what follows from a formal interpretation of the law. It cannot, by that proof alone, establish that the interpretation is legally authoritative.** Both the formal reasoning and the correspondence to the source require evidence. A useful legal specification should also remain intelligible, amendable and contestable by the people whose lives it governs.
+
+The lesson applies equally to aerospace, robotics and law: choose the semantics first, then the instrument with which to reason about them.
 
 ## What do we want the system to do?
 
