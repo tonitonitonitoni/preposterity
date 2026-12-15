@@ -1,0 +1,31 @@
+{
+  "sympy": "1.14.0",
+  "checks": [
+    {
+      "id": "P1",
+      "scope": "five equilibrium derivative substitutions (11)-(15); no actuator feasibility",
+      "residuals": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "T1-inner",
+      "scope": "four-state target energy identity conditional on target (57a-d) and geometry (25b); no feedback synthesis, no fifth state",
+      "residual": "0"
+    },
+    {
+      "id": "P3-polynomial",
+      "scope": "characteristic polynomial factorization from (50),(76); sin\u00b2+cos\u00b2=1",
+      "reduced_numerator": "0"
+    },
+    {
+      "id": "P4-det",
+      "scope": "5x5 controllability minor from (50),(78), sin\u00b2+cos\u00b2=1; nonzero denominators",
+      "reduced_numerator": "0"
+    }
+  ]
+}
