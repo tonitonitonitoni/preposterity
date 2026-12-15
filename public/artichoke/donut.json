@@ -1,0 +1,113 @@
+{
+  "title": "Donut drift: reconstruction and assurance demonstrator",
+  "source": {
+    "arxiv": "2612.02389v1",
+    "url": "https://arxiv.org/abs/2612.02389v1",
+    "pdf_sha256": "d4205abba1d340a0fafc2678937b61e5b109588fcdc74cbfcb80ba6e5c0ae844",
+    "pages": 16
+  },
+  "artichoke": {
+    "source_sha256": "87f7cd40974143c007ba710b20d02522723412aefef2ce89ec6baf55c3b817b2",
+    "function": "project",
+    "layout_candidates": 4,
+    "reading_order_candidates": 7,
+    "status": "candidate extraction only; text may omit mathematics; not admission"
+  },
+  "claims": [
+    {
+      "source_locator": "Assumption 1, §III",
+      "scope": "Yaw inertia equals the mass multiplied by the front and rear axle lever arms. Provides a structural cancellation in the sway equation at the chosen rear-axle reference point. Applicability depends on the actual inertia; it is not a general vehicle property.",
+      "evidence": "explicit source assumption"
+    },
+    {
+      "source_locator": "Assumption 2, §III",
+      "scope": "Stiff, gripping front tires; front lateral-force feasibility remains an input constraint. The rear tires may slide.",
+      "evidence": "explicit source assumption"
+    },
+    {
+      "source_locator": "Proposition 1, §IV, (11)–(18)",
+      "scope": "Equilibria at R>0 and 0<β<π/2, using the stated drift model; separate rear-drift and front-grip conditions (16) and (17). Direct symbolic substitution of the defined trim into (11a–e) produces five zero derivatives. The converse, tire feasibility, robustness and physical validity were not independently checked.",
+      "evidence": "bounded symbolic check passed"
+    },
+    {
+      "source_locator": "Theorem 1, §VI-B, (42)–(43), Appendix B",
+      "scope": "Local exponential stabilization of the ideal five-state error model when the stated equilibrium conditions hold, including strict (16). The energy of the first four transformed errors has an exact derivative cancellation (57a–d), (58)–(59); the fifth-state argument is separately developed via (60)–(75).",
+      "evidence": "four-state cancellation passed; full theorem native replay and the fifth-state/region/input-law obligations remain open"
+    },
+    {
+      "source_locator": "Proposition 2, §VII-A, (54)–(55), Appendix C",
+      "scope": "LQR gives local exponential stability, under strict (16) and the controllability condition (78). The Riccati equation/feedback scaling and Hurwitz Jacobian are the remainder of the proof.",
+      "evidence": "source argument identified; no independently checked full statement"
+    },
+    {
+      "source_locator": "Proposition 3, Appendix C, (50),(76)",
+      "scope": "The open-loop characteristic polynomial factors into the yaw, position and speed blocks. The source relates speed-error stability to sin β relative to L/R.",
+      "evidence": "symbolic characteristic polynomial factorization passed; no dynamical stability theorem independently replayed"
+    },
+    {
+      "source_locator": "Proposition 4, Appendix C, (50),(78)",
+      "scope": "A nonzero explicit expression (78) implies controllability, because a 5×5 minor of [B,AB,A²B] equals that expression times a nonzero factor. The paper also supplies sufficient geometric conditions.",
+      "evidence": "symbolic determinant reconstruction passed; sufficient-condition inequality and rank-to-controllability bridge not independently native checked"
+    },
+    {
+      "source_locator": "Simulation comparison, §VII-B, Figures 6–8",
+      "scope": "Different controls exhibit different finite-trajectory behavior on selected initial conditions. For Figure 8: backstepping 8.3 s (166 evaluations), NMPC 9.6 s (192 evaluations); 0.03 ms versus 39 ms mean evaluation time on the same computer. The 1300 ratio is per-step, whereas the roughly 2200 laps expresses a total computation-time equivalence under the specified R, friction, sample period and solver. Some gains are tuned to the chosen start. The source itself disclaims a general guarantee outside feasible input ranges.",
+      "evidence": "paper-reported; arithmetic consistency checked, no rerun of simulations/hardware benchmark"
+    }
+  ],
+  "symbolic_evidence": {
+    "sympy": "1.14.0",
+    "checks": [
+      {
+        "id": "P1",
+        "scope": "five equilibrium derivative substitutions (11)-(15); no actuator feasibility",
+        "residuals": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "id": "T1-inner",
+        "scope": "four-state target energy identity conditional on target (57a-d) and geometry (25b); no feedback synthesis, no fifth state",
+        "residual": "0"
+      },
+      {
+        "id": "P3-polynomial",
+        "scope": "characteristic polynomial factorization from (50),(76); sin²+cos²=1",
+        "reduced_numerator": "0"
+      },
+      {
+        "id": "P4-det",
+        "scope": "5x5 controllability minor from (50),(78), sin²+cos²=1; nonzero denominators",
+        "reduced_numerator": "0"
+      }
+    ]
+  },
+  "native_lean_replay": false,
+  "native_pvs_replay": false,
+  "newly_admitted_modules": 0,
+  "proof_candidates": [
+    {
+      "file": "DonutEnergyCandidate.lean",
+      "scope": "four-state energy identity conditional on the target dynamics; not full stability",
+      "status": "uncompiled"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "check_identities.py",
+      "sha256": "6a0c1dcc58828e8728576449a0456c8dfc3e4955e98ad2bd62a3fb1ecb5d620e"
+    },
+    {
+      "file": "symbolic-check.json",
+      "sha256": "3faabc3a4ca30eba45a6d184b658623dcd51ebc7acd3618aeee9f23802f75b52"
+    },
+    {
+      "file": "DonutEnergyCandidate.lean",
+      "sha256": "8b7648b8937aff2e72d1d0494a3ed7bac2e89c32b3cdfde8bf2571a050456f0a"
+    }
+  ]
+}
