@@ -1,0 +1,786 @@
+{
+  "title": "Skolem and positivity: Artichoke source reconstruction",
+  "evidence_summary": {
+    "external_verified_targets": 2,
+    "external_verified_conjuncts": 17,
+    "artichoke_syntactic_candidates": 67,
+    "local_native_replays": 0,
+    "newly_admitted_modules": 0,
+    "shared_literal_definition_names": [
+      "IsLinearRecurrence",
+      "IsSimpleList",
+      "listRecurrence",
+      "recurrenceCharPoly",
+      "recurrenceStep",
+      "skolemPeriod",
+      "torsionBound"
+    ],
+    "semantic_deduplication": "not established; separate outer namespaces"
+  },
+  "method": "Executed unchanged existing Artichoke project() AST and constants from the current local Artichoke implementation on the exact downloaded Lean statement bytes. Full intake, proof dependency closure, replay, and admission were not run.",
+  "artichoke_source_sha256": "87f7cd40974143c007ba710b20d02522723412aefef2ce89ec6baf55c3b817b2",
+  "external_report_sha256": "60e80e7d29d5dee68efe11cdd447efb7cd78cd9a55c12139f5f35f38b82aa06b",
+  "external_axiom_log_sha256": "a00d5acf7623780913b1c89b03a24f78e0e66898378023d27960d5b12b389a72",
+  "external_axiom_log": "https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/axioms.log",
+  "external_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_environment": {
+    "Lean_source": "4.34.1",
+    "Mathlib": "d13f23b7",
+    "Lean_export_rechecker": "4.36.0"
+  },
+  "audrey_retrieval": "The existing live lookup returned no Skolem result and reported index drift. This is a retrieval gap, not evidence of mathematical novelty.",
+  "intake_blocker": "The existing intake rejected the exact MIT source URL. No source admission or live native replay was recorded.",
+  "scope_warning": "Both official downloadable statement files end in sorry. Their distinct solution modules and external checker receipts establish the published conjunctions; the statement stubs are not proofs. Source exports and native proof closure were not replayed here. Bounds and computability results do not establish computationally affordable decision procedures or general positivity; rational or integer system-specific representations need separate proofs.",
+  "candidate_adapters": "Readable Lean projection modules are original uncompiled candidates with explicit external dependency. No PVS reconstruction or semantic novelty claim.",
+  "candidate_adapters_verified": false,
+  "documents": [
+    {
+      "file": "SkolemProblem.lean",
+      "source_url": "https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/SkolemProblem.lean",
+      "sha256": "5f819c7d08826e7ef3391ecaaf0547d56b1f05c4b093e170213f497bba86a19b",
+      "bytes": 5713,
+      "lines": 183,
+      "artichoke_candidates": 28,
+      "candidate_labels": [
+        {
+          "label": "tower",
+          "kind": "def",
+          "start_line": 12,
+          "end_line": 19,
+          "truncated": false
+        },
+        {
+          "label": "recStep",
+          "kind": "def",
+          "start_line": 20,
+          "end_line": 22,
+          "truncated": false
+        },
+        {
+          "label": "recSeq",
+          "kind": "def",
+          "start_line": 23,
+          "end_line": 25,
+          "truncated": false
+        },
+        {
+          "label": "SkolemBound",
+          "kind": "def",
+          "start_line": 26,
+          "end_line": 29,
+          "truncated": false
+        },
+        {
+          "label": "recSeqList",
+          "kind": "def",
+          "start_line": 30,
+          "end_line": 32,
+          "truncated": false
+        },
+        {
+          "label": "SkolemDecidable",
+          "kind": "def",
+          "start_line": 33,
+          "end_line": 34,
+          "truncated": false
+        },
+        {
+          "label": "SkolemZeroSet",
+          "kind": "def",
+          "start_line": 35,
+          "end_line": 46,
+          "truncated": false
+        },
+        {
+          "label": "IsLinearRecurrence",
+          "kind": "def",
+          "start_line": 47,
+          "end_line": 49,
+          "truncated": false
+        },
+        {
+          "label": "recurrenceCharPoly",
+          "kind": "def",
+          "start_line": 50,
+          "end_line": 52,
+          "truncated": false
+        },
+        {
+          "label": "IsSimpleRecurrence",
+          "kind": "def",
+          "start_line": 53,
+          "end_line": 56,
+          "truncated": false
+        },
+        {
+          "label": "torsionBound",
+          "kind": "def",
+          "start_line": 57,
+          "end_line": 68,
+          "truncated": false
+        },
+        {
+          "label": "ZerosPeriodicFrom",
+          "kind": "def",
+          "start_line": 69,
+          "end_line": 71,
+          "truncated": false
+        },
+        {
+          "label": "skolemPeriod",
+          "kind": "def",
+          "start_line": 72,
+          "end_line": 83,
+          "truncated": false
+        },
+        {
+          "label": "SkolemZerosPeriodic",
+          "kind": "def",
+          "start_line": 84,
+          "end_line": 93,
+          "truncated": false
+        },
+        {
+          "label": "skolemExplicit",
+          "kind": "def",
+          "start_line": 94,
+          "end_line": 101,
+          "truncated": false
+        },
+        {
+          "label": "skolemBound_explicit",
+          "kind": "def",
+          "start_line": 102,
+          "end_line": 107,
+          "truncated": false
+        },
+        {
+          "label": "computable_skolemExplicit",
+          "kind": "def",
+          "start_line": 108,
+          "end_line": 113,
+          "truncated": false
+        },
+        {
+          "label": "skolemZerosPeriodic_explicit",
+          "kind": "def",
+          "start_line": 114,
+          "end_line": 123,
+          "truncated": false
+        },
+        {
+          "label": "PositivityThresholdWith",
+          "kind": "def",
+          "start_line": 124,
+          "end_line": 127,
+          "truncated": false
+        },
+        {
+          "label": "PositivityFiniteWith",
+          "kind": "def",
+          "start_line": 128,
+          "end_line": 141,
+          "truncated": false
+        },
+        {
+          "label": "recurrenceStep",
+          "kind": "def",
+          "start_line": 142,
+          "end_line": 143,
+          "truncated": false
+        },
+        {
+          "label": "listRecurrence",
+          "kind": "def",
+          "start_line": 144,
+          "end_line": 145,
+          "truncated": false
+        },
+        {
+          "label": "IsSimpleList",
+          "kind": "def",
+          "start_line": 146,
+          "end_line": 155,
+          "truncated": false
+        },
+        {
+          "label": "positivityDecision",
+          "kind": "def",
+          "start_line": 156,
+          "end_line": 165,
+          "truncated": false
+        },
+        {
+          "label": "signsExplicit",
+          "kind": "def",
+          "start_line": 166,
+          "end_line": 167,
+          "truncated": false
+        },
+        {
+          "label": "positivity_explicit",
+          "kind": "def",
+          "start_line": 168,
+          "end_line": 171,
+          "truncated": false
+        },
+        {
+          "label": "Statement",
+          "kind": "def",
+          "start_line": 172,
+          "end_line": 180,
+          "truncated": false
+        },
+        {
+          "label": "statement",
+          "kind": "theorem",
+          "start_line": 181,
+          "end_line": 183,
+          "truncated": false
+        }
+      ],
+      "proof_target": "w106464.w765667",
+      "external_verification": "https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html#SkolemProblemProved",
+      "solution_module": "Statements.SkolemProblemProved",
+      "solution_export_sha256": "a483b1c61650f8a04767e9d353f0fe23237616cce06c6ffb84b160ee1e4bf5d6",
+      "external_dependency_modules": 3109,
+      "external_dependency_lines": 399494,
+      "claims": [
+        {
+          "declaration": "Arithmetic.Roth.Subspace.SkolemDecidable",
+          "scope": "Decidability of existence of a zero in an integer linear recurrence represented by coefficient and initial-value lists. The list representation uses zero padding for initial values.",
+          "definition_span": [
+            33,
+            34
+          ],
+          "conjunction_line": 173,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "decide_zero"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Subspace.SkolemZeroSet",
+          "scope": "A computable description of all zero indices as a finite list and a list of periodic tails. The precise modular relation is defined in the source.",
+          "definition_span": [
+            35,
+            46
+          ],
+          "conjunction_line": 174,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "compute_zero_set"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Subspace.skolemBound_explicit",
+          "scope": "For bounded integer coefficient and initial-value arrays, if a recurrence has a zero, at least one zero index is no larger than the explicit bound.",
+          "definition_span": [
+            102,
+            107
+          ],
+          "conjunction_line": 175,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "first_zero_bound"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Subspace.computable_skolemExplicit",
+          "scope": "The explicit zero-index bound is a computable function of order and magnitude bound. Computable does not mean feasible.",
+          "definition_span": [
+            108,
+            113
+          ],
+          "conjunction_line": 176,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "bound_is_computable"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Subspace.positivityDecision",
+          "scope": "A computable nonnegativity decision procedure for simple recurrences only: equal list lengths, separable characteristic polynomial, and nonzero constant coefficient.",
+          "definition_span": [
+            156,
+            165
+          ],
+          "conjunction_line": 177,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "decide_simple_nonnegativity"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Subspace.skolemZerosPeriodic_explicit",
+          "scope": "For bounded integer recurrence inputs the eventual zero-membership predicate is periodic, beyond the specified explicit cutoff and with the stated positive period.",
+          "definition_span": [
+            114,
+            123
+          ],
+          "conjunction_line": 178,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "eventual_zero_periodicity"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Subspace.positivity_explicit",
+          "scope": "For simple recurrences with bounded coefficients and initials, an explicit threshold bounds eventual nonnegativity if it holds, and nonnegativity through that threshold suffices for all-time nonnegativity.",
+          "definition_span": [
+            168,
+            171
+          ],
+          "conjunction_line": 179,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "explicit_simple_nonnegativity_threshold"
+        }
+      ],
+      "candidate_adapter_file": "SkolemZeroAdapters.lean",
+      "candidate_adapter_sha256": "9af2047ce0c73617c44bf1743fd1f6359c0b7a479ad20f4b11e0c79a967f4b92",
+      "candidate_adapter_evidence": "structural text check only; Lean replay not performed"
+    },
+    {
+      "file": "SkolemPositivity.lean",
+      "source_url": "https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/SkolemPositivity.lean",
+      "sha256": "f161819761171e2896a388ac30e9165dc46c8e72fcbc70c5ffc856c143c32fe7",
+      "bytes": 9236,
+      "lines": 215,
+      "artichoke_candidates": 39,
+      "candidate_labels": [
+        {
+          "label": "IsLinearRecurrence",
+          "kind": "def",
+          "start_line": 16,
+          "end_line": 18,
+          "truncated": false
+        },
+        {
+          "label": "recurrenceCharPoly",
+          "kind": "def",
+          "start_line": 19,
+          "end_line": 21,
+          "truncated": false
+        },
+        {
+          "label": "torsionBound",
+          "kind": "def",
+          "start_line": 22,
+          "end_line": 33,
+          "truncated": false
+        },
+        {
+          "label": "expPolySum",
+          "kind": "def",
+          "start_line": 34,
+          "end_line": 36,
+          "truncated": false
+        },
+        {
+          "label": "skolemPeriod",
+          "kind": "def",
+          "start_line": 37,
+          "end_line": 48,
+          "truncated": false
+        },
+        {
+          "label": "recurrenceStep",
+          "kind": "def",
+          "start_line": 49,
+          "end_line": 50,
+          "truncated": false
+        },
+        {
+          "label": "listRecurrence",
+          "kind": "def",
+          "start_line": 51,
+          "end_line": 52,
+          "truncated": false
+        },
+        {
+          "label": "IsSimpleList",
+          "kind": "def",
+          "start_line": 53,
+          "end_line": 66,
+          "truncated": false
+        },
+        {
+          "label": "IsRecurrence",
+          "kind": "def",
+          "start_line": 67,
+          "end_line": 70,
+          "truncated": false
+        },
+        {
+          "label": "IsClassForm",
+          "kind": "def",
+          "start_line": 71,
+          "end_line": 74,
+          "truncated": false
+        },
+        {
+          "label": "IsRecList",
+          "kind": "def",
+          "start_line": 75,
+          "end_line": 77,
+          "truncated": false
+        },
+        {
+          "label": "dominantModulus",
+          "kind": "def",
+          "start_line": 78,
+          "end_line": 80,
+          "truncated": false
+        },
+        {
+          "label": "dominantIndices",
+          "kind": "def",
+          "start_line": 81,
+          "end_line": 83,
+          "truncated": false
+        },
+        {
+          "label": "dominantPart",
+          "kind": "def",
+          "start_line": 84,
+          "end_line": 86,
+          "truncated": false
+        },
+        {
+          "label": "dominantDegree",
+          "kind": "def",
+          "start_line": 87,
+          "end_line": 89,
+          "truncated": false
+        },
+        {
+          "label": "dominantLead",
+          "kind": "def",
+          "start_line": 90,
+          "end_line": 92,
+          "truncated": false
+        },
+        {
+          "label": "dominantCount",
+          "kind": "def",
+          "start_line": 93,
+          "end_line": 95,
+          "truncated": false
+        },
+        {
+          "label": "IsStableClass",
+          "kind": "def",
+          "start_line": 96,
+          "end_line": 98,
+          "truncated": false
+        },
+        {
+          "label": "IsOscillatingClass",
+          "kind": "def",
+          "start_line": 99,
+          "end_line": 101,
+          "truncated": false
+        },
+        {
+          "label": "IsCriticalClass",
+          "kind": "def",
+          "start_line": 102,
+          "end_line": 106,
+          "truncated": false
+        },
+        {
+          "label": "IsTameClass",
+          "kind": "def",
+          "start_line": 107,
+          "end_line": 110,
+          "truncated": false
+        },
+        {
+          "label": "ClassesSatisfy",
+          "kind": "def",
+          "start_line": 111,
+          "end_line": 115,
+          "truncated": false
+        },
+        {
+          "label": "ClassFormExists",
+          "kind": "def",
+          "start_line": 116,
+          "end_line": 119,
+          "truncated": false
+        },
+        {
+          "label": "ClassFormCount",
+          "kind": "def",
+          "start_line": 120,
+          "end_line": 124,
+          "truncated": false
+        },
+        {
+          "label": "SignThresholdWith",
+          "kind": "def",
+          "start_line": 125,
+          "end_line": 130,
+          "truncated": false
+        },
+        {
+          "label": "SignThresholdEffective",
+          "kind": "def",
+          "start_line": 131,
+          "end_line": 132,
+          "truncated": false
+        },
+        {
+          "label": "ClassDichotomyWith",
+          "kind": "def",
+          "start_line": 133,
+          "end_line": 141,
+          "truncated": false
+        },
+        {
+          "label": "ClassDichotomyEffective",
+          "kind": "def",
+          "start_line": 142,
+          "end_line": 144,
+          "truncated": false
+        },
+        {
+          "label": "PositivityDecisionOn",
+          "kind": "def",
+          "start_line": 145,
+          "end_line": 149,
+          "truncated": false
+        },
+        {
+          "label": "UltimatePositivityDecisionOn",
+          "kind": "def",
+          "start_line": 150,
+          "end_line": 154,
+          "truncated": false
+        },
+        {
+          "label": "PositivityStableOrOscillating",
+          "kind": "def",
+          "start_line": 155,
+          "end_line": 159,
+          "truncated": false
+        },
+        {
+          "label": "PositivitySimpleDominant",
+          "kind": "def",
+          "start_line": 160,
+          "end_line": 163,
+          "truncated": false
+        },
+        {
+          "label": "PositivityTame",
+          "kind": "def",
+          "start_line": 164,
+          "end_line": 168,
+          "truncated": false
+        },
+        {
+          "label": "PositivityOrderFive",
+          "kind": "def",
+          "start_line": 169,
+          "end_line": 184,
+          "truncated": false
+        },
+        {
+          "label": "simpleListDominant",
+          "kind": "def",
+          "start_line": 185,
+          "end_line": 188,
+          "truncated": false
+        },
+        {
+          "label": "positivitySimple",
+          "kind": "def",
+          "start_line": 189,
+          "end_line": 192,
+          "truncated": false
+        },
+        {
+          "label": "ultimatePositivitySimple",
+          "kind": "def",
+          "start_line": 193,
+          "end_line": 200,
+          "truncated": false
+        },
+        {
+          "label": "Statement",
+          "kind": "def",
+          "start_line": 201,
+          "end_line": 212,
+          "truncated": false
+        },
+        {
+          "label": "statement",
+          "kind": "theorem",
+          "start_line": 213,
+          "end_line": 215,
+          "truncated": false
+        }
+      ],
+      "proof_target": "w888854.w765667",
+      "external_verification": "https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html#SkolemPositivityProved",
+      "solution_module": "Statements.SkolemPositivityProved",
+      "solution_export_sha256": "943c8e294fd553b6649afee54671fb1554709c922cd3a60714d065a219c92ceb",
+      "external_dependency_modules": 2869,
+      "external_dependency_lines": 369928,
+      "claims": [
+        {
+          "declaration": "Arithmetic.Roth.Positivity.ClassFormExists",
+          "scope": "Each residue subsequence of a bounded-coefficient recurrence with nonzero characteristic constant coefficient has an exponential-polynomial representation with distinct nonzero roots and nonzero polynomial factors.",
+          "definition_span": [
+            116,
+            119
+          ],
+          "conjunction_line": 202,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "residue_exp_poly_representation"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Positivity.ClassFormCount",
+          "scope": "For every such representation, the total polynomial multiplicity count is bounded by the recurrence order.",
+          "definition_span": [
+            120,
+            124
+          ],
+          "conjunction_line": 203,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "representation_multiplicity_bound"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Positivity.SignThresholdEffective",
+          "scope": "A computable threshold gives agreement of the signs of the values and dominant-modulus part in nonempty residue representations (strictly positive product beyond the threshold).",
+          "definition_span": [
+            131,
+            132
+          ],
+          "conjunction_line": 204,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "effective_sign_threshold"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Positivity.PositivityStableOrOscillating",
+          "scope": "Effective sign dichotomy plus all-time and ultimate nonnegativity decisions when each nonempty residue representation meets the source-defined stable-or-oscillating condition.",
+          "definition_span": [
+            155,
+            159
+          ],
+          "conjunction_line": 205,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "stable_or_oscillating_class"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Positivity.PositivityTame",
+          "scope": "Analogous dichotomy and decisions for the source-defined tame class; it includes bounded dominant multiplicity cases and excludes a specified critical class at multiplicity six.",
+          "definition_span": [
+            164,
+            168
+          ],
+          "conjunction_line": 206,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "tame_class"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Positivity.PositivitySimpleDominant",
+          "scope": "All-time and ultimate nonnegativity decisions for recurrence lists whose nonempty residue representations have dominant polynomial degree zero.",
+          "definition_span": [
+            160,
+            163
+          ],
+          "conjunction_line": 207,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "simple_dominant_class"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Positivity.PositivityOrderFive",
+          "scope": "Computable all-time and ultimate nonnegativity decisions for recurrence order at most five, with equal list lengths and nonzero characteristic constant coefficient.",
+          "definition_span": [
+            169,
+            184
+          ],
+          "conjunction_line": 208,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "decide_order_at_most_five"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Positivity.simpleListDominant",
+          "scope": "Simple-list hypotheses imply valid recurrence-list hypotheses and dominant polynomial degree zero across the relevant residue representations.",
+          "definition_span": [
+            185,
+            188
+          ],
+          "conjunction_line": 209,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "simple_list_has_dominant_degree_zero"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Positivity.positivitySimple",
+          "scope": "Computable decision of all-time nonnegativity for simple recurrence lists, with the source-specific separability and nonzero characteristic constant assumptions.",
+          "definition_span": [
+            189,
+            192
+          ],
+          "conjunction_line": 210,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "decide_simple_nonnegativity"
+        },
+        {
+          "declaration": "Arithmetic.Roth.Positivity.ultimatePositivitySimple",
+          "scope": "Computable decision of eventual permanent nonnegativity for the same simple recurrence-list class.",
+          "definition_span": [
+            193,
+            200
+          ],
+          "conjunction_line": 211,
+          "evidence": "external_conjunction_verified",
+          "own_native_replay": false,
+          "own_library_admission": false,
+          "candidate_adapter": "decide_ultimate_simple_nonnegativity"
+        }
+      ],
+      "candidate_adapter_file": "SkolemPositivityAdapters.lean",
+      "candidate_adapter_sha256": "ed1634f4bd85754bd7c025dd33dfcda5fe80aa8feb5dcb1410c2f36c6a9027c8",
+      "candidate_adapter_evidence": "structural text check only; Lean replay not performed"
+    }
+  ],
+  "candidate_files": [
+    {
+      "path": "SkolemZeroAdapters.lean",
+      "sha256": "9af2047ce0c73617c44bf1743fd1f6359c0b7a479ad20f4b11e0c79a967f4b92",
+      "status": "uncompiled_candidate"
+    },
+    {
+      "path": "SkolemPositivityAdapters.lean",
+      "sha256": "ed1634f4bd85754bd7c025dd33dfcda5fe80aa8feb5dcb1410c2f36c6a9027c8",
+      "status": "uncompiled_candidate"
+    }
+  ]
+}
