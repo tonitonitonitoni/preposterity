@@ -35,6 +35,7 @@ export const rooms = {
       'Audrey TV',
       'The Addamorphisms',
       'Robot Homework Club',
+      'LÖGO · modular robotics',
       'The Air-Pump Laboratory',
     ],
   },

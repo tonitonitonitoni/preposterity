@@ -1,0 +1,30 @@
+---
+title: "LÖGO"
+description: "Little robots, big questions. Build a modular banana picker, check its pose, and find out what entitles it to act."
+room: playground
+type: exhibit
+published: 2026-12-15
+slug: loego
+---
+
+import LoegoGame from '../../components/LoegoGame.astro';
+
+Welcome to LÖGO, a little workshop for robots and children of all ages. The Ö has two eyes and a rather splendid turtle shell.
+
+The idea is to assemble things whose parts have understandable contracts, and then ask what those contracts actually tell us about the assembled robot. No expensive cloud machinery required.
+
+<LoegoGame />
+
+## The working
+
+Our first robot has two rigid links in a plane, 40 cm and either 30 cm or 5 cm long. Its base is at the origin and the banana is at (50, 0) cm. By the triangle inequality, the short arm cannot reach it.
+
+The two long-arm poses put the elbow at (32, ±24) cm and the tip at (50, 0) cm. The shoulder angle is ±arctan(3/4) and the elbow angle is ∓90°. Both satisfy the chosen joint limits. The pot, centred at (32, −24) cm, has radius 5 cm; the link capsules have radius 2 cm. The lower elbow intersects the pot. Every point of the upper link centrelines has nonnegative vertical coordinate, so the upper pose has at least 17 cm of clearance from the pot in this model.
+
+**Same endpoint. Different entitlement.** This exhibit only establishes a static pose under the stated model. It does not establish a collision-free path to that pose, controller stability, mechanical strength, or safety outside the model. That is the next homework assignment.
+
+The numerical checks use the actual [MuJoCo JavaScript bindings](https://github.com/google-deepmind/mujoco/tree/main/wasm), single-threaded version 4.1.0, running on your device. The overhead drawing uses the engine's site coordinates. The precise selected model is downloadable above; the [evaluator](https://github.com/tonitonitonitoni/preposterity/blob/main/src/lib/loego.mjs) and [eight-case replay](https://github.com/tonitonitonitoni/preposterity/blob/main/tests/loego.mjs) are public.
+
+### Big Grothendieck energy
+
+A component-to-check incidence table lets us ask which claims are affected by changing a part. Its dual asks which parts or intermediate results each claim depends on. Both are views of the same relation. Neither replaces the mathematical evidence needed to establish a claim.
