@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import StoichasticParrot from '../components/StoichasticParrot.astro';
 import { roomKeys, rooms, sitePath, siteTagline, type Room } from '../site';
 
 interface Props {
@@ -40,6 +41,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="masthead">
+      <div class="frame">
+        <StoichasticParrot compact />
+      </div>
       <div class="frame masthead-inner">
         <a class="wordmark" href={sitePath()}>
           <span class="monogram" aria-hidden="true"></span>
