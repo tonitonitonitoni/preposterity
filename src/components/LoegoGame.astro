@@ -1,5 +1,6 @@
 ---
 import { dependencies } from '../lib/loego.mjs';
+import AssuranceGarden from './AssuranceGarden.astro';
 ---
 <section class="loego" data-loego aria-labelledby="loego-challenge">
   <h2 id="loego-challenge">The banana picker</h2>
@@ -67,6 +68,8 @@ import { dependencies } from '../lib/loego.mjs';
   </div>
   <noscript><p>JavaScript is needed to load MuJoCo and check the pose. The mathematical challenge and source code are still available below.</p></noscript>
 
+  <AssuranceGarden />
+
   <details>
     <summary>What depends on what? (Hypergraph and its dual)</summary>
     <p>Each row names an input or result and the checks it participates in. Transpose the relation to see each check and the inputs it requires.</p>
@@ -83,11 +86,13 @@ import { dependencies } from '../lib/loego.mjs';
 
 <script>
   import { measure, dependencies, transpose } from '../lib/loego.mjs';
+  import { setupGarden } from '../lib/garden-view.mjs';
   import type loadMujoco from '@mujoco/mujoco';
 
   function setup(root: HTMLElement) {
     const find = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const form = find<HTMLFormElement>('[data-choices]');
+    const garden = setupGarden(find('[data-garden]'), dependencies);
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const status = find('[data-status]');
     const results = find('[data-results]');
@@ -97,10 +102,11 @@ import { dependencies } from '../lib/loego.mjs';
     let last: ReturnType<typeof measure> | undefined;
     let revision = 0;
     const write = (key: string, message: string) => { find('[data-' + key + ']').textContent = message; };
-    function invalidate() {
+    function invalidate(changed?: string) {
       revision++;
       last = undefined;
       results.hidden = true;
+      if (changed) garden.invalidate([changed]); else garden.clear();
       status.textContent = 'Choices changed. Check this pose to establish fresh results.';
     }
     const xy = (p: number[]) => [80 + p[0] * 400, 150 - p[1] * 400];
@@ -130,8 +136,10 @@ import { dependencies } from '../lib/loego.mjs';
         r.accepted ? 'Banana reached! Static pose accepted. Motion is not yet assured.' :
         !r.reachable ? 'Not accepted: the banana is out of reach.' : 'Not accepted: the selected pose has flowerpot contact or violates a prerequisite.';
       results.hidden = false;
+      garden.checked(r);
     }
-    form.addEventListener('change', invalidate);
+    const inputNodes: Record<string, string> = { length: 'Link lengths & target', branch: 'Chosen branch', pot: 'Flowerpot presence' };
+    form.addEventListener('change', e => invalidate(inputNodes[(e.target as HTMLInputElement).name]));
     form.addEventListener('reset', () => { invalidate(); status.textContent = 'Reset. Check the pose again.'; });
     form.addEventListener('submit', async event => {
       event.preventDefault();
@@ -139,6 +147,7 @@ import { dependencies } from '../lib/loego.mjs';
       results.hidden = true;
       last = undefined;
       submit.disabled = true;
+      garden.clear();
       status.textContent = 'Checking pose…';
       const selection = [Number(input('length').value), input('branch').value, (input('pot') as HTMLInputElement).checked] as const;
       try {
@@ -153,7 +162,10 @@ import { dependencies } from '../lib/loego.mjs';
         last = measure(mj, selection[0], selection[2], selection[1]);
         render(last);
       } catch (error) {
-        if (ticket === revision) status.textContent = 'MuJoCo check failed. No pose accepted. Try again or inspect the model source.';
+        if (ticket === revision) {
+          garden.clear();
+          status.textContent = 'MuJoCo check failed. No pose accepted. Try again or inspect the model source.';
+        }
         console.error(error);
       } finally {
         submit.disabled = false;

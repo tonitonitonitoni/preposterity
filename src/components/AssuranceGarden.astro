@@ -1,0 +1,80 @@
+---
+import { dependencies, transpose } from '../lib/loego.mjs';
+import { gardenBeds } from '../lib/assurance-garden.mjs';
+const beds = gardenBeds(dependencies);
+---
+<section class="garden" data-garden aria-labelledby="garden-title">
+  <header>
+    <h3 id="garden-title">The Assurance Garden</h3>
+    <p>What grows when our robot works? Follow the vines from the components to the checks, then turn the garden into its dual.</p>
+  </header>
+  <div class="garden-options">
+    <label>Garden bed
+      <select data-garden-bed>
+        {beds.map(b => <option value={b.id}>{b.label}</option>)}
+      </select>
+    </label>
+    <label>Perspective
+      <select data-garden-perspective>
+        <option value="primal">Inputs → checks</option>
+        <option value="dual">Dual · checks → inputs</option>
+      </select>
+    </label>
+    <label>Follow a vine
+      <select data-garden-focus><option value="">All vines</option></select>
+    </label>
+  </div>
+  <p class="garden-explanation" data-garden-explanation></p>
+  <label class="garden-toggle"><input type="checkbox" data-garden-visual checked /> Show garden drawing</label>
+  <div class="garden-scroll" data-garden-drawing tabindex="0" role="region" aria-label="Garden drawing; scroll horizontally if needed">
+    <svg data-garden-svg role="img" aria-label="Assurance garden. The equivalent live text table follows." xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <p class="garden-legend" aria-label="Flower key">
+    <span><i class="key pass">✓</i> Pass</span>
+    <span><i class="key fail">×</i> Fail</span>
+    <span><i class="key pending">?</i> Needs check</span>
+  </p>
+  <p class="garden-summary" data-garden-summary role="status">The flowers are waiting for their first check.</p>
+  <div class="garden-table-wrap">
+    <table class="garden-table">
+      <caption data-garden-caption>Live dependencies and check results</caption>
+      <thead>
+        <tr><th scope="col" data-garden-col-one>Check</th><th scope="col" data-garden-col-two>Inputs / prerequisites</th><th scope="col">Results</th></tr>
+      </thead>
+      <tbody data-garden-table>
+        {transpose(beds[0]?.rows || []).map(([key, values]) => <tr><th scope="row">{key}</th><td>{values.join(', ')}</td><td>Needs check</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="garden-note">A green flower records a passed check in this model, not a proof of safe motion. Pot contacts passes when no flowerpot contact is reported. Changing an input closes the affected flowers, including downstream acceptance. Unaffected results are retained for unchanged dependencies. The dual shows which checks are connected to an input, not whether the input itself is good or bad.</p>
+  <noscript><p>The live garden requires JavaScript; the full dependency table is available below.</p></noscript>
+</section>
+<style is:global>
+  .garden { margin: 1.5rem 0; padding-top: 1rem; border-top: 2px solid #9aa78f; }
+  .garden h3 { margin: 0 0 .35rem; font-size: 1.55rem; color: #344e41; }
+  .garden header p, .garden-note, .garden-explanation { margin: .5rem 0; }
+  .garden-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; margin: .8rem 0; }
+  .garden-options label { display: grid; gap:.2rem; font-weight:600; font-size:.92em; }
+  .garden-options label:last-child { grid-column:1/-1; }
+  .garden-options select { font:inherit; width:100%; min-width:0; padding:.45rem .3rem; border:1px solid #344e41; border-radius:.2rem; background:#fcfaf3; color:#252b25; }
+  .garden-toggle { display:flex; gap:.5rem; align-items:center; font-size:.9em; }
+  .garden-scroll { overflow:auto; max-width:100%; margin:.7rem 0; border:1px solid #abb49e; border-radius:.4rem; background:#f7f4eb; }
+  .garden-scroll svg { display:block; width:100%; height:auto; border:0; }
+  .garden-legend { display:flex; flex-wrap:wrap; gap:.35rem .9rem; font-size:.85em; margin:.7rem 0; }
+  .garden-legend span { display:flex; align-items:center; gap:.3rem; }
+  .garden-legend .key { width:1.4em; height:1.4em; display:inline-grid; place-items:center; border:1px solid currentColor; border-radius:50%; font-style:normal; font-weight:bold; }
+  .garden-legend .pass { color:#34583d; background:#d9e4cc; }
+  .garden-legend .fail { color:#852f25; background:#f2d5ca; }
+  .garden-legend .pending { color:#71552a; background:#f0e4bd; }
+  .garden-summary { font-weight:600; font-size:.93em; border-block:1px solid #a6ad94; padding:.5rem 0; margin:.7rem 0; }
+  .garden-table { font-size:.85em; table-layout:fixed; width:100%; }
+  .garden-table caption { text-align:left; font-weight:600; padding:.3rem 0; }
+  .garden-table th:first-child { width:29%; }
+  .garden-table td,.garden-table th { overflow-wrap:anywhere; }
+  .garden-note { font-size:.85em; }
+  @media(max-width:32rem) {
+    .garden-options { grid-template-columns:1fr; }
+    .garden-table { font-size:.8em; }
+  }
+  .garden [hidden] { display:none !important; }
+</style>
