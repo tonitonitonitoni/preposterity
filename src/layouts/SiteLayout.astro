@@ -55,6 +55,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
               {rooms[key].name}
             </a>
           ))}
+          <a href={sitePath('turtlechive')} aria-current={Astro.url.pathname === sitePath('turtlechive') ? 'page' : undefined}>Turtlechive</a>
           <a href={sitePath('portfolio')} aria-current={active === 'portfolio' ? 'page' : undefined}>
             Portfolio
           </a>

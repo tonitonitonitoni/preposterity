@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import entries from '../../turtlechive/edition.json';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '');
+const git = 'https://github.com/tonitonitonitoni/preposterity/tree/main/public';
+---
+<SiteLayout title="Turtlechive" description="Two proof notes on wiring components together, with Lean proofs and executable counterexamples.">
+<article class="piece">
+<header class="piece-heading">
+<p class="eyebrow">Ctrllib · Field notes 01–02 · 17 December 2026</p>
+<h1>Turtlechive</h1>
+<p class="piece-description">A controller that never answers can get every answer right.</p>
+<nav aria-label="Proof notes">{entries.map((e,i)=><a href={'#'+e.id}>0{i+1} · {e.title}</a>)}</nav>
+</header>
+<div class="prose">
+<p>A contract says which inputs a component accepts and what it promises about the outputs it produces. Here a sensor R feeds a controller S through a conversion called <code>wire</code>. Their contracts are C and D. A means an input is admissible. G means an output meets the guarantee.</p>
+{entries.map((e,i)=><section id={e.id}>
+<p class="eyebrow">Note 0{i+1} · {e.id}</p>
+<h2>{e.title}</h2>
+<h3>Hare</h3><p>{e.hare}</p>
+<h3>Visual atlas</h3>
+<figure>
+<div class="garden" aria-hidden="true">
+<div class="leaves">{e.requires.map((k,j)=><div><b>{k}</b> {e.claim.hypotheses[j]}</div>)}</div>
+<strong>ALL →</strong><div class="fruit">{e.result}</div>
+</div>
+<figcaption>Totem · {e.requires.join(' + ')} → {e.id}. Each tile is a required premise of this rule. The common input condition appears below.</figcaption>
+</figure>
+<h3>Tortoise</h3>
+<p><b>Input condition</b> · {e.claim.scope}. In words, every reading C promises must pass D’s input test after conversion.</p>
+<ul>{e.claim.hypotheses.map((h,j)=><li><code>{e.requires[j]}</code> {h}</li>)}</ul>
+<p><b>Conclusion</b> · {e.result}</p><p>{e.proof}</p>
+<p><b>Try to break it</b> · {e.failure}</p>
+<details><summary>Lean statement and proof</summary><pre><code>{e.lean}</code></pre></details>
+<details><summary>Luff-O controlled English</summary><pre>{e.controlled}</pre></details>
+</section>)}
+<section><h2>The Margin</h2>
+<p><b>Evidence</b> · Both proofs compiled in Lean 4.36.0. Lean reported no axioms for either theorem. Both typed records survived rendering and parsing in Luff-O. The English interpretations and premise diagrams were prepared with AI assistance. Their correspondence to Lean has not been formally proved. No independent peer review is claimed.</p>
+<p>These are relational statements. Existence says a compatible output is possible. It gives no deadline, scheduling guarantee or physical safety certificate.</p>
+<p>Save <a href={root+'/ctrllib/AssumeGuarantee.lean'} download>AssumeGuarantee.lean</a> and <a href={root+'/ctrllib/check.py'} download>check.py</a> in one directory. With Lean 4.36.0 and Python 3 installed, run</p>
+<pre>lean AssumeGuarantee.lean<br/>python3 check.py</pre>
+<p><a href={git+'/ctrllib'}>Ctrllib source</a> · <a href={git+'/HyperAudrey'}>HyperAudrey and its synthetic example</a>. The example demonstrates how to find a missing premise in a finite rule set. Lean checks the proofs above.</p>
+</section>
+</div></article>
+</SiteLayout>
+<style>
+nav {display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1rem}
+section {border-top:1px solid var(--rule);margin-top:2.5rem;padding-top:1.5rem}
+section h2 {margin-top:.5rem}
+figure {margin:1rem 0;background:var(--light-paper);border:1px solid var(--rule);padding:clamp(.85rem,3vw,2rem)}
+.garden {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.2rem}
+.leaves {display:grid;gap:.55rem}
+.leaves div,.fruit {border:1px solid var(--green);padding:.8rem 1rem;border-radius:.5rem}
+.leaves b {display:inline-block;background:var(--gold);border-radius:50%;padding:.12rem .45rem;margin-right:.4rem}
+.fruit {background:var(--deep-green);color:var(--light-paper)}
+figcaption {margin-top:1rem;color:var(--muted)}
+summary {cursor:pointer;color:var(--green);font-weight:bold}
+details {margin:.8rem 0}
+pre {white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:680px){.garden{grid-template-columns:1fr;gap:.6rem}.garden strong{justify-self:center;transform:rotate(90deg);margin:.8rem}}
+</style>

@@ -1,0 +1,20 @@
+[
+  {
+    "id":"satisfies_sequential",
+    "title":"Can a bad reading slip through?",
+    "hare":"A range sensor can report either 2 or 3 metres. A controller accepts both readings. If each component keeps its promise, you can trace every command back to a reading that satisfies both contracts. The catch is silence. A disconnected sensor can keep that promise too.",
+    "requires":["hR","hS"],
+    "result":"Every actual output z has a witness y with G_C(x,y) and G_D(wire(y),z).",
+    "proof":"Take the reading y that produced z. Apply hR to obtain the first guarantee. Compatibility admits wire(y) at the second input, so hS gives the second guarantee. The same y witnesses both.",
+    "failure":"Let R have no outputs. Every actual output still satisfies the guarantee, but the controller receives nothing. This refutes the inference from satisfaction to existence."
+  },
+  {
+    "id":"enabled_sequential",
+    "title":"Will the controller get a reading?",
+    "hare":"Suppose the sensor can supply a reading and the controller can issue a command on every input it accepts. That still leaves a question at the connector. Can the sensor send a value the controller refuses? Check the entire promised range, even if the last hundred readings were identical.",
+    "requires":["hR","eR","eS"],
+    "result":"There is at least one output z and an intermediate y with R(x,y) and S(wire(y),z).",
+    "proof":"Use eR to choose y. Apply hR to put y in the promised range. Compatibility puts wire(y) in the controller’s domain. Use eS to choose z. This proof needs no guarantee about command quality.",
+    "failure":"With identity wiring, let the sensor promise 2 or 3 but produce only 3. Let the controller accept and serve only 2. Some promised value is acceptable, yet the pair has no output. Replacing every by some breaks the rule."
+  }
+]

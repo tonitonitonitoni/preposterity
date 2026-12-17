@@ -657,3 +657,6 @@ a { color: inherit; }
   .portfolio-band { padding: .95rem 1rem; margin-bottom: 2.2rem; }
   .footer-inner { justify-content: flex-start; gap: .3rem 1.25rem; padding-block: .9rem; }
 }
+
+/* Use the entire site frame for article text, including the introduction. */
+.piece, .piece .piece-description, .piece .prose { max-width: none; }

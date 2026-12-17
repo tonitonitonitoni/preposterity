@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "hyperaudrey-preflight-synthetic-v1",
+  "semantics": "finite-positive-ground-reusable",
+  "resource_mode": "reusable",
+  "profile": "synthetic",
+  "environment": "hyperaudrey-synthetic-v1",
+  "context": "fixture-context",
+  "judgments": [
+    {
+      "id": "A",
+      "statement": "A"
+    },
+    {
+      "id": "B",
+      "statement": "B"
+    },
+    {
+      "id": "C",
+      "statement": "C"
+    },
+    {
+      "id": "D",
+      "statement": "D"
+    },
+    {
+      "id": "E",
+      "statement": "E"
+    },
+    {
+      "id": "M",
+      "statement": "M"
+    },
+    {
+      "id": "T",
+      "statement": "T"
+    }
+  ],
+  "rules": [
+    {
+      "id": "r1",
+      "premises": [
+        "A",
+        "B"
+      ],
+      "conclusion": "C",
+      "witness": "evidence:r1",
+      "artifact_sha256": "970cf5bcc9d15e271d6084a90b7fc136350c21da9779b2b41753ac9a216e51bd"
+    },
+    {
+      "id": "r2",
+      "premises": [
+        "C",
+        "D"
+      ],
+      "conclusion": "T",
+      "witness": "evidence:r2",
+      "artifact_sha256": "c3ee8486abdcc1970c6d032c915e7b959f365d324c653cf8c94345e3fe1374b4"
+    },
+    {
+      "id": "r3",
+      "premises": [
+        "A",
+        "E"
+      ],
+      "conclusion": "T",
+      "witness": "evidence:r3",
+      "artifact_sha256": "968ab863cec7090af3c10d8a74a6c51ec24407d0630e3267e3210e03fe8db927"
+    },
+    {
+      "id": "r4",
+      "premises": [
+        "B",
+        "M"
+      ],
+      "conclusion": "E",
+      "witness": "evidence:r4",
+      "artifact_sha256": "67519d8aceea99cf9b7d76bf6c1c1f0695d1e9f92af07f20f7cf99ceb2ac2795"
+    },
+    {
+      "id": "r5",
+      "premises": [
+        "T"
+      ],
+      "conclusion": "C",
+      "witness": "evidence:r5",
+      "artifact_sha256": "7c460d4f710d9f1e2aca1ff0ac4d35e2821fedce0f4b527e8141abcb1c06d75d"
+    }
+  ],
+  "seeds": [
+    {
+      "id": "seed:A",
+      "judgment": "A",
+      "evidence": "evidence:seed:A",
+      "artifact_sha256": "f8e951feb28279b284b39a406839e216742e4356634e334553cadd647e10c4af"
+    },
+    {
+      "id": "seed:B",
+      "judgment": "B",
+      "evidence": "evidence:seed:B",
+      "artifact_sha256": "610a7dc286748175bf16309c2e918892453beb27ffe7ab53e8c3c604c867829f"
+    },
+    {
+      "id": "seed:D",
+      "judgment": "D",
+      "evidence": "evidence:seed:D",
+      "artifact_sha256": "655fb7add34248fc626afe0ab33b108f02374723c34c1bdf10ef40c4e20f5ff5"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence:seed:A",
+      "kind": "fixture",
+      "status": "valid",
+      "subject": "seed:A",
+      "context": "fixture-context",
+      "environment": "hyperaudrey-synthetic-v1",
+      "profile": "synthetic",
+      "artifact_sha256": "f8e951feb28279b284b39a406839e216742e4356634e334553cadd647e10c4af",
+      "interface_sha256": "f37ffc1d89e575da3e4308a48c1d515da2ef8a8026570bdb95025c95682d6610"
+    },
+    {
+      "id": "evidence:seed:B",
+      "kind": "fixture",
+      "status": "valid",
+      "subject": "seed:B",
+      "context": "fixture-context",
+      "environment": "hyperaudrey-synthetic-v1",
+      "profile": "synthetic",
+      "artifact_sha256": "610a7dc286748175bf16309c2e918892453beb27ffe7ab53e8c3c604c867829f",
+      "interface_sha256": "02d2524ea26edfe774834305e4100cb6cfbc54c60f57c3ed7f082439aa3f147e"
+    },
+    {
+      "id": "evidence:seed:D",
+      "kind": "fixture",
+      "status": "valid",
+      "subject": "seed:D",
+      "context": "fixture-context",
+      "environment": "hyperaudrey-synthetic-v1",
+      "profile": "synthetic",
+      "artifact_sha256": "655fb7add34248fc626afe0ab33b108f02374723c34c1bdf10ef40c4e20f5ff5",
+      "interface_sha256": "ad5a80efa3ae2a9801465dbf711816662f962ec55b1835927e84e78fd71155e2"
+    },
+    {
+      "id": "evidence:r1",
+      "kind": "fixture",
+      "status": "valid",
+      "subject": "r1",
+      "context": "fixture-context",
+      "environment": "hyperaudrey-synthetic-v1",
+      "profile": "synthetic",
+      "artifact_sha256": "970cf5bcc9d15e271d6084a90b7fc136350c21da9779b2b41753ac9a216e51bd",
+      "interface_sha256": "60244e5bb7999faf0d1a15a454d02d02205cdef044e87191a68a0cdbc6fe82b6"
+    },
+    {
+      "id": "evidence:r2",
+      "kind": "fixture",
+      "status": "valid",
+      "subject": "r2",
+      "context": "fixture-context",
+      "environment": "hyperaudrey-synthetic-v1",
+      "profile": "synthetic",
+      "artifact_sha256": "c3ee8486abdcc1970c6d032c915e7b959f365d324c653cf8c94345e3fe1374b4",
+      "interface_sha256": "a04ca3a30f77e1dabdaca5fb67db35ef99deaa11314447ffd53a389057b00b59"
+    },
+    {
+      "id": "evidence:r3",
+      "kind": "fixture",
+      "status": "valid",
+      "subject": "r3",
+      "context": "fixture-context",
+      "environment": "hyperaudrey-synthetic-v1",
+      "profile": "synthetic",
+      "artifact_sha256": "968ab863cec7090af3c10d8a74a6c51ec24407d0630e3267e3210e03fe8db927",
+      "interface_sha256": "3d62f930158d0b37df2ecf4af1fbde5d75f441d4bfd8071724f85948f7dcbdf7"
+    },
+    {
+      "id": "evidence:r4",
+      "kind": "fixture",
+      "status": "valid",
+      "subject": "r4",
+      "context": "fixture-context",
+      "environment": "hyperaudrey-synthetic-v1",
+      "profile": "synthetic",
+      "artifact_sha256": "67519d8aceea99cf9b7d76bf6c1c1f0695d1e9f92af07f20f7cf99ceb2ac2795",
+      "interface_sha256": "dafe2bf4bc9f4580da9a07dc78b7fb0c52c9a582285c39fc593ade1e083a77ee"
+    },
+    {
+      "id": "evidence:r5",
+      "kind": "fixture",
+      "status": "valid",
+      "subject": "r5",
+      "context": "fixture-context",
+      "environment": "hyperaudrey-synthetic-v1",
+      "profile": "synthetic",
+      "artifact_sha256": "7c460d4f710d9f1e2aca1ff0ac4d35e2821fedce0f4b527e8141abcb1c06d75d",
+      "interface_sha256": "d26a430d8932e4800189fb53f364e9ef5d5a58d217d29c28730d51f99d97192c"
+    }
+  ],
+  "policy": {
+    "allowed_profiles": [
+      "synthetic"
+    ],
+    "allowed_axioms": []
+  }
+}

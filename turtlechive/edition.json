@@ -1,0 +1,56 @@
+[
+  {
+    "id": "satisfies_sequential",
+    "title": "Can a bad reading slip through?",
+    "hare": "A range sensor can report either 2 or 3 metres. A controller accepts both readings. If each component keeps its promise, you can trace every command back to a reading that satisfies both contracts. The catch is silence. A disconnected sensor can keep that promise too.",
+    "requires": [
+      "hR",
+      "hS"
+    ],
+    "result": "Every actual output z has a witness y with G_C(x,y) and G_D(wire(y),z).",
+    "proof": "Take the reading y that produced z. Apply hR to obtain the first guarantee. Compatibility admits wire(y) at the second input, so hS gives the second guarantee. The same y witnesses both.",
+    "failure": "Let R have no outputs. Every actual output still satisfies the guarantee, but the controller receives nothing. This refutes the inference from satisfaction to existence.",
+    "claim": {
+      "id": "satisfies_sequential",
+      "kind": "guarantee",
+      "modality": "entails",
+      "scope": "Any input x satisfying A_C(x) and ∀ y, G_C(x,y) → A_D(wire(y))",
+      "binders": [],
+      "hypotheses": [
+        "R meets contract C on every admissible input.",
+        "S meets contract D on every admissible input."
+      ],
+      "conclusion": "Every actual output z has a witness y with G_C(x,y) and G_D(wire(y),z)."
+    },
+    "controlled": "Guarantee \"satisfies_sequential\".\nWithin \"Any input x satisfying A_C(x) and ∀ y, G_C(x,y) → A_D(wire(y))\".\nAssume \"R meets contract C on every admissible input.\".\nAssume \"S meets contract D on every admissible input.\".\nThe guarantee entails \"Every actual output z has a witness y with G_C(x,y) and G_D(wire(y),z).\".",
+    "lean": "theorem satisfies_sequential {R : X → Y → Prop} {S : U → Z → Prop}\n    {C : Contract X Y} {D : Contract U Z} (wire : Y → U)\n    (hR : Satisfies R C) (hS : Satisfies S D) :\n    Satisfies (connected R S wire) (sequential C D wire) := by\n  intro x z hx ⟨y, hxy, hyz⟩\n  have hy := hR x y hx.1 hxy\n  exact ⟨y, hy, hS (wire y) z (hx.2 y hy) hyz⟩"
+  },
+  {
+    "id": "enabled_sequential",
+    "title": "Will the controller get a reading?",
+    "hare": "Suppose the sensor can supply a reading and the controller can issue a command on every input it accepts. That still leaves a question at the connector. Can the sensor send a value the controller refuses? Check the entire promised range, even if the last hundred readings were identical.",
+    "requires": [
+      "hR",
+      "eR",
+      "eS"
+    ],
+    "result": "There is at least one output z and an intermediate y with R(x,y) and S(wire(y),z).",
+    "proof": "Use eR to choose y. Apply hR to put y in the promised range. Compatibility puts wire(y) in the controller’s domain. Use eS to choose z. This proof needs no guarantee about command quality.",
+    "failure": "With identity wiring, let the sensor promise 2 or 3 but produce only 3. Let the controller accept and serve only 2. Some promised value is acceptable, yet the pair has no output. Replacing every by some breaks the rule.",
+    "claim": {
+      "id": "enabled_sequential",
+      "kind": "guarantee",
+      "modality": "entails",
+      "scope": "Any input x satisfying A_C(x) and ∀ y, G_C(x,y) → A_D(wire(y))",
+      "binders": [],
+      "hypotheses": [
+        "R meets contract C on every admissible input.",
+        "R has an output for every input admitted by C.",
+        "S has an output for every input admitted by D."
+      ],
+      "conclusion": "There is at least one output z and an intermediate y with R(x,y) and S(wire(y),z)."
+    },
+    "controlled": "Guarantee \"enabled_sequential\".\nWithin \"Any input x satisfying A_C(x) and ∀ y, G_C(x,y) → A_D(wire(y))\".\nAssume \"R meets contract C on every admissible input.\".\nAssume \"R has an output for every input admitted by C.\".\nAssume \"S has an output for every input admitted by D.\".\nThe guarantee entails \"There is at least one output z and an intermediate y with R(x,y) and S(wire(y),z).\".",
+    "lean": "theorem enabled_sequential {R : X → Y → Prop} {S : U → Z → Prop}\n    {C : Contract X Y} {D : Contract U Z} (wire : Y → U)\n    (hR : Satisfies R C) (eR : Enabled R C.assumption) (eS : Enabled S D.assumption) :\n    Enabled (connected R S wire) (sequential C D wire).assumption := by\n  intro x hx\n  obtain ⟨y, hy⟩ := eR x hx.1\n  obtain ⟨z, hz⟩ := eS (wire y) (hx.2 y (hR x y hx.1 hy))\n  exact ⟨z, y, hy, hz⟩"
+  }
+]
