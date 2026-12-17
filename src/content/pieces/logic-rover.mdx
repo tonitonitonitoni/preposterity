@@ -1,0 +1,76 @@
+---
+title: Logic for People Who Would Rather Be Building Robots
+description: Learn a little logic by keeping a toy rover out of trouble.
+room: playground
+type: exhibit
+slug: logic-rover
+published: 2026-12-17
+---
+
+You have a rover, a battery, and a parking brake. Before anyone hands you a soldering iron, let's give the rover a tiny rule.
+
+**If the battery is dead, the rover stays put.**
+
+We’ve pressed “go” on a level floor. Nobody is pushing. The battery is the only power source. For now, the rule says nothing about the brake.
+
+Call “the battery is dead” **P** and “the rover stays put” **Q**. In the rule “if P, then Q,” P is the **antecedent**, the “if” part. Q is the **consequent**, the “then” part.
+
+<details>
+<summary>Guess when the rule is broken</summary>
+
+The rule is broken only when the battery is dead and the rover moves. That would be quite a day for the battery industry.
+
+</details>
+
+| Battery dead P | Rover stays put Q | If P then Q |
+| --- | --- | --- |
+| Yes | Yes | True |
+| Yes | No | False |
+| No | Yes | True |
+| No | No | True |
+
+The last two rows can feel odd. The rule says what happens **if** the battery is dead. When it has power, neither outcome breaks that particular promise.
+
+## Two reliable moves
+
+The battery is dead. Apply the rule. The rover stays put. This is **modus ponens**. Start with the “if” part and you get the “then” part.
+
+The rover moved. A dead battery would have kept it still. So the battery isn’t dead. This is **modus tollens**. Rule out the “then” part and you can rule out the “if” part.
+
+<details>
+<summary>The rover stayed put. Should we order a new battery?</summary>
+
+Check the parking brake first. A perfectly good battery and an engaged brake give exactly the same observation. Running the rule backwards like this is called **affirming the consequent**.
+
+</details>
+
+## A brake for the brain
+
+Let’s add information. Suppose there are exactly two things that can stop this toy rover. It stays put whenever either one happens, and otherwise it moves. An **OR gate** does that little calculation for us. One yes is enough. Two also work.
+
+| Battery dead | Brake on | Rover stays put |
+| --- | --- | --- |
+| No | No | No |
+| No | Yes | Yes |
+| Yes | No | Yes |
+| Yes | Yes | Yes |
+
+<details>
+<summary>Cover the first two columns. How many ways can the rover stay put?</summary>
+
+Three. Even after someone tells you the brake is on, there are still two possibilities for the battery. That’s why checking the brake alone can’t prove the battery is good.
+
+</details>
+
+<details>
+<summary>The rover moved. What do we know about both switches?</summary>
+
+The battery has power **and** the brake is off. To rule out “A or B” you have to rule out A and rule out B. That’s one of **De Morgan’s laws**.
+
+</details>
+
+## The Margin
+
+The first table tests a promise. The second predicts what our two-switch toy will do. Real rovers have more ways to disappoint us.
+
+Want to see these ideas written for a proof checker? [Download the Lean file](/preposterity/logic-rover.lean).
