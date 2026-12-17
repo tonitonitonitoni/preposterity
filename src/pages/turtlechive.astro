@@ -1,6 +1,20 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import entries from '../../turtlechive/edition.json';
+const readings: Record<string, string[]> = {
+  satisfies_sequential: [
+    'Choose any command the connected system actually produces. Take the reading that led to it.',
+    'The sensor keeps its promise, so that reading lies in the promised range.',
+    'The controller accepts the converted reading and keeps its own promise. The same reading connects both guarantees.',
+    'This argument applies to every command produced. It still works if there are none.'
+  ],
+  enabled_sequential: [
+    'The sensor can produce at least one reading. Choose one.',
+    'The sensor keeps its promise, so the controller accepts that reading after conversion.',
+    'The controller can produce at least one command for this input. The reading and command together give a possible output of the connected system.',
+    'This argument says nothing about the quality of that command or when it will arrive.'
+  ]
+};
 const root = import.meta.env.BASE_URL.replace(/\/$/, '');
 const git = 'https://github.com/tonitonitonitoni/preposterity/tree/main/public';
 ---
@@ -19,6 +33,14 @@ const git = 'https://github.com/tonitonitonitoni/preposterity/tree/main/public';
 <h2>{e.title}</h2>
 <h3>Hare</h3><p>{e.hare}</p>
 <h3>Visual atlas</h3>
+<details class="reading">
+<summary>Read the proof in words — {e.title}</summary>
+<p>Start with any input the sensor contract accepts. Every reading the sensor contract permits must become an acceptable controller input after conversion.</p>
+<p>All of these premises must hold together.</p>
+<ul>{e.claim.hypotheses.map(h=><li>{h.replace(/^R /,'The sensor ').replace(/^S /,'The controller ')}</li>)}</ul>
+<ol>{readings[e.id].map(step=><li>{step}</li>)}</ol>
+<a href={'#formal-'+e.id}>Continue to the formal argument</a>
+</details>
 <figure>
 <div class="garden" aria-hidden="true">
 <div class="leaves">{e.requires.map((k,j)=><div><b>{k}</b> {e.claim.hypotheses[j]}</div>)}</div>
@@ -26,7 +48,7 @@ const git = 'https://github.com/tonitonitonitoni/preposterity/tree/main/public';
 </div>
 <figcaption>Totem · {e.requires.join(' + ')} → {e.id}. Each tile is a required premise of this rule. The common input condition appears below.</figcaption>
 </figure>
-<h3>Tortoise</h3>
+<h3 tabindex="-1" id={'formal-'+e.id}>Tortoise</h3>
 <p><b>Input condition</b> · {e.claim.scope}. In words, every reading C promises must pass D’s input test after conversion.</p>
 <ul>{e.claim.hypotheses.map((h,j)=><li><code>{e.requires[j]}</code> {h}</li>)}</ul>
 <p><b>Conclusion</b> · {e.result}</p><p>{e.proof}</p>
@@ -35,6 +57,7 @@ const git = 'https://github.com/tonitonitonitoni/preposterity/tree/main/public';
 <details><summary>Luff-O controlled English</summary><pre>{e.controlled}</pre></details>
 </section>)}
 <section><h2>The Margin</h2>
+<p>For hands-on logic practice, try <a href="https://catproofs.yoavco.com/">Cat Proofs</a>. Its <a href="https://catproofs.yoavco.com/about/">accessibility guide</a> inspired our step-by-step readings. For a separate study of teaching proofs on screen and on paper, see the <a href="https://arxiv.org/html/2607.04321v1">LogicProof preprint</a>.</p>
 <p><b>Evidence</b> · Both proofs compiled in Lean 4.36.0. Lean reported no axioms for either theorem. Both typed records survived rendering and parsing in Luff-O. The English interpretations and premise diagrams were prepared with AI assistance. Their correspondence to Lean has not been formally proved. No independent peer review is claimed.</p>
 <p>These are relational statements. Existence says a compatible output is possible. It gives no deadline, scheduling guarantee or physical safety certificate.</p>
 <p>Save <a href={root+'/ctrllib/AssumeGuarantee.lean'} download>AssumeGuarantee.lean</a> and <a href={root+'/ctrllib/check.py'} download>check.py</a> in one directory. With Lean 4.36.0 and Python 3 installed, run</p>
@@ -54,6 +77,8 @@ figure {margin:1rem 0;background:var(--light-paper);border:1px solid var(--rule)
 .leaves b {display:inline-block;background:var(--gold);border-radius:50%;padding:.12rem .45rem;margin-right:.4rem}
 .fruit {background:var(--deep-green);color:var(--light-paper)}
 figcaption {margin-top:1rem;color:var(--muted)}
+.reading {line-height:1.75;padding:.75rem;border:1px solid var(--rule)}
+article :is(a,summary,h3):focus-visible {outline:3px solid currentColor;outline-offset:4px}
 summary {cursor:pointer;color:var(--green);font-weight:bold}
 details {margin:.8rem 0}
 pre {white-space:pre-wrap;overflow-wrap:anywhere}
