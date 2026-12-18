@@ -1,0 +1,75 @@
+---
+const entries = [
+ ['fret','NASA Ames','FRET','What did the requirement actually say?','Translate restricted English into temporal logic. Inspect the diagram and try a trace that ought to violate the requirement.','https://github.com/NASA-SW-VnV/fret'],
+ ['catsy','ESA study · COMPASS','CatSY','Did we formalise the right property?','Choose a requirements pattern, then check consistency and entailment. A useful precedent for questioning what a formal specification actually permits.','https://indico.esa.int/event/146/contributions/833/attachments/923/1108/07_-_Catalogue_for_System_and_Software_Properties_-_CatSY.pdf'],
+ ['cores','Loonwerks','Minimal inductive validity cores','Which assumptions can we drop?','Find sufficient subsets of a model for a safety proof. Two different minimal subsets may work. Removing everything absent from either one can break both.','https://loonwerks.com/publications/ghassabani2017fmcad.html'],
+ ['ogma','NASA','Ogma + Copilot','Can a robot monitor a requirement as it runs?','Generate runtime monitors for flight and robotics applications, including ROS 2. Decide which observation each incoming message represents.','https://github.com/nasa/ogma'],
+ ['compass','ESA initiative · RWTH Aachen and FBK','COMPASS','How does a fault affect the whole system?','Model software, equipment and failure behaviour together. Explore safety, dependability and fault detection with model checking.','https://essr.esa.int/project/compass'],
+ ['semantics','NASA research','FRETish in PVS','Can we check the translator?','Compare the intended semantics of a requirements language with the temporal formulas generated for it. The original human intention is a separate question.','https://arxiv.org/abs/2201.03641'],
+ ['r2u2','Research collaboration','FRET + R2U2','What if the monitor has to fit on board?','Follow a worked connection from written requirements to stream monitoring on resource-constrained systems.','https://loonwerks.com/publications/aurandt2026nfm.html'],
+ ['agree','Loonwerks','AGREE','Do the component promises fit together?','Check how assumptions and guarantees compose across an AADL architecture. Ask who supplies each premise.','https://loonwerks.com/tools/agree.html'],
+ ['jkind','Loonwerks','JKind','Can a single execution refute the design?','Check a safety property of a synchronous Lustre model. A counterexample gives an execution to inspect.','https://loonwerks.com/tools/jkind.html'],
+ ['precisa','NASA Langley','PRECiSA','What happens when real numbers become floats?','Analyse round-off error in floating-point programs and inspect the bounds.','https://shemesh.larc.nasa.gov/fm/PRECiSA/'],
+ ['plaidypvs','NASA Langley','Plaidypvs','What happens between controller updates?','Use differential dynamic logic in PVS to reason about discrete commands and continuous motion in a hybrid model.','https://shemesh.larc.nasa.gov/fm/fm-main-research.html'],
+ ['leanltl','Independent research','LeanLTL','Can Lean reason about time?','Write temporal properties over finite or infinite traces alongside ordinary Lean expressions. Decide what counts as a step before interpreting “next”.','https://arxiv.org/abs/2507.01780'],
+ ['mizar','Mizar','relprem and relinfer','Did the proof need that citation?','Look for unnecessary references and reasoning steps in a formal article. An unused citation in one proof tells us little about the value of a sensor in the field.','https://mizar.uwb.edu.pl/project/mizman.pdf#page=43']
+];
+---
+<section class="watchers" aria-label="Tool finder">
+ <div class="finder" hidden>
+  <label for="tool-query">Find by problem, organisation or tool</label>
+  <input id="tool-query" type="search" placeholder="Try NASA, ESA, fault or proof" />
+  <span role="status" aria-live="polite"></span>
+ </div>
+ {entries.map(([id,org,name,question,description,url])=>(
+  <section id={id} class="watch">
+   <small>{org} · {name}</small>
+   <h2>{question}</h2>
+   <p>{description}</p>
+   <div><a href={url}>Source · {name}</a><a href={'#'+id} aria-label={'Link to '+name}>Permalink</a>
+   <button type="button" hidden data-copy={id} aria-label={'Copy link to '+name}>Copy link</button></div>
+  </section>
+ ))}
+</section>
+<style>
+.watchers { margin-block:2rem; }
+.finder { padding:1.1rem; background:var(--light-paper); border:1px solid var(--rule); }
+.finder label { font-weight:700; display:block; }
+.finder input { font:inherit; color:var(--ink); background:white; padding:.5em; width:100%; margin:.55rem 0; border:1px solid var(--muted); }
+.watch { border-bottom:1px solid var(--rule); padding:1.35rem 0; scroll-margin-top:1.25rem; }
+.watch:target { border-inline-start:4px solid var(--green); padding-inline-start:1rem; }
+.watch small,.finder span { color:var(--muted); font-size:.96rem; }
+.watch h2 { font-size:1.4rem; margin:.25rem 0 .5rem; }
+.watch div { display:flex; gap:.6em 1.25em; align-items:center; flex-wrap:wrap; margin-top:.7em; font-size:1rem; }
+.watch button { border:1px solid var(--green); background:var(--green); color:white; font:inherit; padding:.3em .7em; cursor:pointer; }
+</style>
+<script>
+const box=document.querySelector<HTMLInputElement>('#tool-query')!;
+const finder=box.parentElement!;
+finder.hidden=false;
+const cards=Array.from(document.querySelectorAll<HTMLElement>('.watch'));
+function filter(){
+ const words=box.value.toLowerCase().trim().split(/\s+/);
+ const count=cards.filter(c=>{
+   const hay=(c.textContent||'').toLowerCase();
+   c.hidden=!words.every(w=>hay.includes(w));
+   return !c.hidden;
+ }).length;
+ finder.querySelector('span')!.textContent=count?count+' of '+cards.length+' entries':'No entries found. Try a shorter search.';
+}
+box.addEventListener('input',filter);
+filter();
+window.addEventListener('hashchange',()=>{
+ const item=document.getElementById(location.hash.slice(1));
+ if(item?.hidden){box.value='';filter();item.scrollIntoView();}
+});
+document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(b=>{
+ if(!navigator.clipboard)return;
+ b.hidden=false;
+ b.addEventListener('click',async()=>{
+  try {await navigator.clipboard.writeText(location.origin+location.pathname+'#'+b.dataset.copy);b.textContent='Copied';}
+  catch {b.textContent='Use Permalink';}
+  setTimeout(()=>{b.textContent='Copy link';},2400);
+ });
+});
+</script>

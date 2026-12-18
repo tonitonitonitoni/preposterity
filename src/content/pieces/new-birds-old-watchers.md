@@ -7,6 +7,8 @@ type: editorial
 published: "2026-12-14"
 ---
 
+[**NASA did it?** Search the pocket guide by problem, organisation or tool.](/preposterity/read/nasa-did-it/)
+
 A carpenter does not make a new hammer for every house. Software engineering has a similar tradition: tools for specifying what a system should do, establishing what its design permits, checking what its implementation computes, and observing what it actually does.
 
 These are different jobs. A coherent specification is not necessarily implementable. An implementable specification is not necessarily the one we intended. A correct mathematical algorithm is not necessarily a correct floating-point implementation. A verified program is not necessarily a safe spacecraft.
