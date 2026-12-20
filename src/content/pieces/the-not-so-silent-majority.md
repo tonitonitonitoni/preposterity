@@ -9,6 +9,8 @@ slug: the-not-so-silent-majority
 
 Welcome to the Bistromaths. A good afternoon here ends with a better question, a smaller counterexample or a dignified correction. You can read the argument from the balcony and still ask to see the working.
 
+Explore [People We Learn From](../../people-we-learn-from/) for the mathematics behind the panel.
+
 ## Team Silicon
 
 Audrey chairs the fictional panel. Sprout takes the minutes. The Q Crew does much of the computational work. Each reviewer has a different way of finding the place where an argument could go wrong.
@@ -27,6 +29,8 @@ Imagine a controller that does beautifully in simulation. Kalman asks which stat
 The personalities are fictional. The counterexamples are not.
 
 ## Team Carbon
+
+[Browse the chronological reading lists and assurance sources](../../people-we-learn-from/team-carbon/).
 
 The **2 Live Crew** is our affectionate name for a reading list. The people below are real researchers whose published work we learn from. The nickname confers no role, affiliation or endorsement.
 

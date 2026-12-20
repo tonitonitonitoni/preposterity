@@ -1,0 +1,184 @@
+---
+import PersonLayout from '../../layouts/PersonLayout.astro';
+---
+
+<PersonLayout
+  name="Alexander Grothendieck"
+  years="1928–2014"
+  description="A double point, a correction to a celebrated lecture and a drawing on a scrap of paper. What survives when we change the language of a problem?"
+>
+  <h2>How many ways can a point be zero?</h2>
+  <p>
+    Draw the real solutions of <var>x</var> = 0. Now draw the real solutions of
+    <var>x</var><sup>2</sup> = 0. You can use the same dot twice. A geometer
+    interested in the difference between a simple root and a double root has
+    just lost the very thing worth studying.
+  </p>
+  <p>
+    Try a more inquisitive number system. Give the real numbers an extra symbol,
+    epsilon (ε), with ε ≠ 0 but ε<sup>2</sup> = 0. Its elements are pairs written
+    <var>a</var> + <var>b</var>ε, called <em>dual numbers</em>. Now ε itself solves
+    the second equation and fails the first. We changed the numbers allowed to
+    ask a question, and two apparently identical objects gave different answers.
+  </p>
+
+  <h2>1957–60 · What should a language remember?</h2>
+  <p>
+    In the opening of his 1957 Tôhoku paper, Grothendieck identifies an analogy
+    that prompted the work. Computing cohomology from a sheaf on a space
+    looked remarkably like computing derived functors for modules. A sheaf
+    records local data and how they fit together. A module generalizes a vector space by allowing
+    scalars from a ring. What could the calculations have in common?
+  </p>
+  <p>
+    One answer was a shared account of exactness. A sequence is exact at a
+    given step when everything killed by the next map comes from the previous
+    one. Grothendieck showed how to carry out homological algebra in abelian
+    categories and gave conditions ensuring enough injective objects to build
+    resolutions. This let him apply the machinery to sheaves. He credits
+    Jean-Pierre Serre’s encouragement in getting the paper written.
+  </p>
+  <p>
+    At the newly founded <a href="https://www.ihes.fr/en/professeur/alexander-grothendieck-1/">Institut
+    des Hautes Études Scientifiques</a>, Grothendieck and Jean Dieudonné began
+    publishing the <em lang="fr">Éléments de géométrie algébrique</em> in 1960.
+    Their first volume develops the language of schemes. An affine scheme
+    carries its ring of functions, including elements like ε. Looking only at
+    values in fields would erase every such element, since the only element
+    of a field whose square vanishes is zero.
+  </p>
+
+  <h2>1959–62 · A theory meets its own counterexample</h2>
+  <p>
+    In December 1959, Grothendieck opened a Bourbaki lecture by putting André
+    Weil’s work on separable field extensions beside Pierre Cartier’s work on
+    purely inseparable extensions of height one. He identified an obstacle to
+    seeing their kinship. The older language excluded nilpotents, precisely the
+    sort of element our double point needs.
+  </p>
+  <p>
+    The common question is called <em>descent</em>. Suppose a change of base
+    makes it possible to construct an object. On the overlap there are two
+    ways to pull back that object. Can we identify the two copies in a way that
+    stays consistent on triple overlaps? If so, can we recover an object over
+    the original base? That last step is a theorem to prove for the kind of
+    object and cover we have chosen.
+  </p>
+  <p>
+    Read the first page of the lecture beside the single page of corrections
+    published in 1962. Grothendieck retracts his broad assessment of how many
+    existence theorems rest on descent. He also describes a family that becomes
+    projective after a change of base although the original family is not
+    projective. A projective embedding gives a way to describe a family by
+    homogeneous equations. Having one upstairs does not by itself give one
+    downstairs.
+  </p>
+
+  <h2>1963–72 · Who gets to say what counts as local?</h2>
+  <p>
+    In the 1963–64 seminar directed by Michael Artin, Grothendieck and
+    Jean-Louis Verdier, even the meaning of a cover became a mathematical
+    choice. On a familiar space, open sets cover a region. On a <em>site</em>,
+    a category equipped with a rule for covering, one can use maps such as
+    étale morphisms. Compatible sections over a cover must still glue to a
+    unique section for a sheaf of sets.
+  </p>
+  <p>
+    The printed first volume of <em>SGA 4</em> appeared in 1972. Its introduction
+    credits Jean Giraud and Verdier for much of the treatment of sites and
+    topoi beyond Artin’s earlier seminar. Verdier wrote the chapter on
+    topologies and sheaves. The title page alone gives a rather incomplete
+    map of who did the mathematics.
+  </p>
+
+  <h2>1974–84 · What a student could draw</h2>
+  <p>
+    In his 1984 <em lang="fr">Esquisse d’un programme</em>, Grothendieck
+    describes an unexpected influence on the questions he asked. Teaching
+    students with little technical background sent him looking for common
+    ground. They could all reason about shapes on surfaces. Gradually, the
+    problems he chose for them became problems he wanted to pursue himself.
+  </p>
+  <p>
+    He dates one beginning to 1974, when he asked Yves Ladegaillerie to study
+    how a graph can sit inside a surface. Can one embedding be moved continuously
+    into another without the graph crossing itself? Grothendieck singles out
+    Ladegaillerie’s algebraic description using groupoids as a lasting guide to
+    his own thinking, even though he thought that part would be hard to publish.
+  </p>
+  <p>
+    Here is a small taste of the drawings that caught his imagination.
+    Take a compact connected Riemann surface with a nonconstant holomorphic map
+    to the sphere branched only over 0, 1 and
+    infinity. Trace all points that map into the real segment from 0 to 1.
+    The result is an embedded graph, a <em lang="fr">dessin d’enfant</em>.
+    For the squaring map on the sphere, the two
+    square roots of each number between 0 and 1 trace the two halves of the
+    segment from −1 to 1. They meet at zero. The drawing records exactly where
+    those two sheets come together.
+  </p>
+
+  <h2>Try the reviewer’s question</h2>
+  <p>
+    A test suite distinguishes the simple point from the double point using
+    dual numbers. Can it also distinguish the double point from the triple
+    point, defined by <var>x</var><sup>3</sup> = 0? Find a test that can.
+  </p>
+  <details>
+    <summary>Compare the two tests</summary>
+    <p>
+      For a dual number to have cube zero, its real part must have cube zero.
+      That leaves a multiple of ε, whose square already vanishes. Both equations
+      pass exactly the same inputs. Now use numbers of the form
+      <var>a</var> + <var>b</var>δ + <var>c</var>δ<sup>2</sup>, keeping the
+      square of delta and dropping all terms of degree three or higher.
+      The input δ has cube zero and square nonzero. A test that resolved the
+      first ambiguity missed the next one.
+    </p>
+  </details>
+
+  <h2>Selected papers and seminar texts in chronological order</h2>
+  <ol>
+    <li>
+      <strong>1957.</strong> Grothendieck,
+      <a lang="fr" href="https://www.jstage.jst.go.jp/article/tmj1949/9/2/9_2_119/_article">Sur quelques points d’algèbre homologique</a>.
+      Read the introduction and §1.10 on injective and projective objects.
+    </li>
+    <li>
+      <strong>December 1959.</strong> Grothendieck,
+      <a lang="fr" href="https://www.numdam.org/article/SB_1958-1960__5__299_0.pdf#page=2">Technique de descente et théorèmes d’existence en géométrie algébrique I</a>
+      (PDF). Bourbaki lecture 190, especially the opening comparison of Weil and Cartier.
+    </li>
+    <li>
+      <strong>1960.</strong> Grothendieck, written with Jean Dieudonné,
+      <a lang="fr" href="https://numdam.org/articles/10.1007/BF02684778/">Éléments de géométrie algébrique I. Le langage des schémas</a>.
+      Chapter I, §1 develops affine schemes.
+    </li>
+    <li>
+      <strong>1962.</strong> Grothendieck,
+      <a lang="fr" href="https://www.numdam.org/item/SB_1961-1962__7__300_0.pdf#page=2">Erratum à l’exposé n° 190</a>
+      (PDF). See the corrections to pages 1 and 20 of the lecture.
+    </li>
+    <li>
+      <strong>1963–64 seminar, published 1972.</strong> Artin, Grothendieck and Verdier, directors,
+      <a lang="fr" href="https://library.slmath.org/nonmsri/sga/sga/pdf/sga4-1.pdf">Théorie des topos et cohomologie étale des schémas, tome 1</a>
+      (PDF). See the introduction and Verdier’s Exposé II in the
+      <a href="https://link.springer.com/book/10.1007/BFb0081551">published volume</a>.
+    </li>
+    <li>
+      <strong>1984.</strong> Grothendieck,
+      <a lang="fr" href="https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/EsquisseFr.pdf">Esquisse d’un programme</a>
+      (PDF). Sections 2 and 3 recount his teaching, Ladegaillerie’s work and the arithmetic of drawings.
+    </li>
+  </ol>
+
+  <h2>The Margin</h2>
+  <p>
+    The dates distinguish lectures, publication and retrospective testimony.
+    The 1974 episode comes from Grothendieck’s account a decade later.
+    The dual-number test and the square-map calculation are our examples.
+    The first concerns what a chosen family of probes can distinguish.
+    Descent asks a different question about reconstructing objects from
+    compatible local data.
+  </p>
+</PersonLayout>

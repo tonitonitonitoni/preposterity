@@ -1,0 +1,145 @@
+---
+import PersonLayout from '../../layouts/PersonLayout.astro';
+import HonourableMentions from '../../components/HonourableMentions.astro';
+
+type Work = [year: number, priority: 1 | 2 | 3, title: string, url: string, authors: string, note: string];
+type Reader = { id: string, name: string, question: string, works: Work[] };
+const reading: Reader[] = [
+  {
+    id: 'farrell', name: 'Marie Farrell', question: 'Which piece of evidence supports which claim about the rover?',
+    works: [
+      [2018, 2, 'Formal Specification and Verification of Autonomous Robotic Systems: A Survey', 'https://arxiv.org/abs/1807.00048', 'Matt Luckcuck, Marie Farrell, Louise Dennis, Clare Dixon and Michael Fisher', 'Pick a property first. The survey helps match a verification technique to the part of the robot that exhibits it.'],
+      [2020, 2, 'Heterogeneous Verification of an Autonomous Curiosity Rover', 'https://arxiv.org/abs/2007.10045', 'Rafael C. Cardoso, Marie Farrell, Matt Luckcuck, Angelo Ferrando and Michael Fisher', 'The authors add a decision-making agent to a simulated rover. Different components call for different checks. The distinction between the simulation and the flight system matters.'],
+      [2021, 3, 'Integrating Formal Verification and Assurance: An Inspection Rover Case Study', 'https://mariefarrell.github.io/SMC_ITRoverPoster.pdf', 'Hamza Bourbouh, Marie Farrell, Anastasia Mavridou, Irfan Sljivo, Guillaume Brat, Louise A. Dennis and Michael Fisher', 'Follow one navigation hazard through requirements, verification and an assurance case. The linked poster maps the tools used in the 2021 paper.'],
+      [2022, 3, 'A Compositional Approach to Verifying Modular Robotic Systems', 'https://arxiv.org/abs/2208.05507', 'Matt Luckcuck, Marie Farrell, Angelo Ferrando, Rafael C. Cardoso, Louise A. Dennis and Michael Fisher', 'Write each Robot Operating System node’s promises and assumptions in first-order logic. Which rule lets the promise of one node satisfy the assumption of the next?'],
+    ],
+  },
+  {
+    id: 'tomlin', name: 'Claire Tomlin', question: 'Can another participant force a collision despite our best response?',
+    works: [
+      [1998, 3, 'Conflict Resolution for Air Traffic Management: A Study in Multiagent Hybrid Systems', 'https://people.eecs.berkeley.edu/~sastry/pubs/OldSastryALL/TomlinConflicResolution1998.pdf', 'Claire Tomlin, George J. Pappas and Shankar Sastry', 'Aircraft move continuously and switch manoeuvres. Look for the assumptions about other aircraft that make an avoidance manoeuvre defensible.'],
+      [2005, 3, 'A Time-Dependent Hamilton-Jacobi Formulation of Reachable Sets for Continuous Dynamic Games', 'https://its.berkeley.edu/node/4551', 'Ian M. Mitchell, Alexandre M. Bayen and Claire J. Tomlin', 'The reachable set consists of states where the solution of a particular partial differential equation is at most zero. Before interpreting that sign, identify who controls each input.'],
+    ],
+  },
+  {
+    id: 'tedrake', name: 'Russ Tedrake', question: 'How far can the actual trajectory stray from the planned one?',
+    works: [
+      [2010, 3, 'LQR-Trees: Feedback Motion Planning via Sums-of-Squares Verification', 'https://groups.csail.mit.edu/robotics-center/public_papers/Tedrake10.pdf', 'Russ Tedrake, Ian R. Manchester, Mark Tobenkin and John W. Roberts', 'Each branch pairs a trajectory with feedback. A verified region around it gives nearby starting states a route into the tree.'],
+      [2016, 3, 'Funnel Libraries for Real-Time Robust Feedback Motion Planning', 'https://arxiv.org/abs/1601.04037', 'Anirudha Majumdar and Russ Tedrake', 'A funnel bounds where the system can go under specified disturbances. To join two manoeuvres, check that the first funnel delivers the system inside the next one.'],
+    ],
+  },
+  {
+    id: 'platzer', name: 'André Platzer', question: 'What happens between two controller updates?',
+    works: [
+      [2008, 3, 'Differential Dynamic Logic for Hybrid Systems', 'https://doi.org/10.1007/s10817-008-9103-8', 'André Platzer', 'A hybrid program combines discrete commands with continuous evolution. One formula can ask whether every execution preserves a clearance bound.'],
+      [2017, 3, 'Formally Verified Differential Dynamic Logic', 'https://logic.kastel.kit.edu/ap/pub/verified-dL.pdf', 'Brandon Bohrer, Vincent Rahli, Ivana Vukotic, Marcus Völp and André Platzer', 'Proof checkers in Coq and Isabelle direct a second question at the rules themselves. Which parts of a verification tool have received that scrutiny?'],
+      [2018, 2, 'Logical Foundations of Cyber-Physical Systems', 'https://doi.org/10.1007/978-3-319-63588-0', 'André Platzer', 'Work through a loop invariant and a differential invariant. The former must survive iteration and the latter must hold throughout a flow.'],
+    ],
+  },
+  {
+    id: 'polgreen', name: 'Elizabeth Polgreen', question: 'What can a failed candidate teach the next search?',
+    works: [
+      [2018, 2, 'Counterexample Guided Inductive Synthesis Modulo Theories', 'https://www.cs.ox.ac.uk/publications/publication12086-abstract.html', 'Alessandro Abate, Cristina David, Pascal Kesseli, Daniel Kroening and Elizabeth Polgreen', 'A theory solver helps the synthesizer explore candidate programs. Look for the division of labour between proposing a form and solving for its parameters.'],
+      [2020, 3, 'CounterExample Guided Neural Synthesis', 'https://arxiv.org/abs/2001.09245', 'Elizabeth Polgreen, Ralph Abboud and Daniel Kroening', 'A neural network proposes loop invariants. A verifier can refute a guess with a counterexample, which guides the next proposal. It checks a successful candidate against the full specification.'],
+      [2021, 2, 'Satisfiability and Synthesis Modulo Oracles', 'https://arxiv.org/abs/2107.13477', 'Elizabeth Polgreen, Andrew Reynolds and Sanjit A. Seshia', 'What changes when a verifier answers queries but hides its implementation? Write down exactly what each reply entitles the search to conclude.'],
+    ],
+  },
+  {
+    id: 'gowers', name: 'Timothy Gowers', question: 'Which details of the example did the proof actually use?',
+    works: [
+      [2017, 2, 'A Fully Automatic Theorem Prover with Human-Style Output', 'https://doi.org/10.1007/s10817-016-9377-1', 'Mohan Ganesalingam and Timothy Gowers', 'The prover makes choices intended to leave a readable argument. Try reconstructing the reason for each choice from the output.'],
+      [2025, 3, 'Automatically Generalizing Proofs and Statements', 'https://doi.org/10.4230/LIPIcs.ITP.2025.12', 'Anshula Gandhi, Anand Rao Tadipatri and Timothy Gowers', 'Replace a specific expression inside a Lean proof. The conditions needed to keep the proof valid reveal a theorem that may serve other examples.'],
+    ],
+  },
+  {
+    id: 'bauer', name: 'Andrej Bauer', question: 'When a proof promises an object, how do we get hold of it?',
+    works: [
+      [2009, 2, 'The Dedekind Reals in Abstract Stone Duality', 'https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/dedekind-reals-in-abstract-stone-duality/98A64B574F9F0B7B1EDD94EED027AD76', 'Andrej Bauer and Paul Taylor', 'Building real analysis around open sets gives a computational treatment that retains compactness of the closed interval. Which observations of a real number can a computation establish?'],
+      [2017, 2, 'Five Stages of Accepting Constructive Mathematics', 'https://math.andrej.com/2016/10/10/five-stages-of-accepting-constructive-mathematics/', 'Andrej Bauer', 'Take an existence proof apart. Where would a procedure for finding the witness come from, and which additional principle would it require?'],
+    ],
+  },
+  {
+    id: 'baez', name: 'John Baez', question: 'What information can we hide when connecting two systems?',
+    works: [
+      [2015, 2, 'A Compositional Framework for Passive Linear Networks', 'https://arxiv.org/abs/1504.05625', 'John C. Baez and Brendan Fong', 'Two circuits can impose the same relation on currents and potentials at their terminals. The black box construction explains why that relation survives wiring circuits together.'],
+      [2017, 2, 'A Compositional Framework for Reaction Networks', 'https://arxiv.org/abs/1704.02051', 'John C. Baez and Blake S. Pollard', 'Compare the rate equations of an open network with the relation seen at its boundary in steady state. Which questions about transients can the latter answer?'],
+    ],
+  },
+  {
+    id: 'cheng', name: 'Eugenia Cheng', question: 'If every pair fits together, what can still go wrong with three?',
+    works: [
+      [2007, 2, 'Iterated Distributive Laws', 'https://arxiv.org/abs/0710.1120', 'Eugenia Cheng', 'For monads on the same category, pairwise distributive laws must also fit together on triples in this construction. The Yang–Baxter equation compares two orders of rearrangement.'],
+      [2011, 1, 'Distributive Laws for Lawvere Theories', 'https://arxiv.org/abs/1112.3076', 'Eugenia Cheng', 'The same question about combining algebraic structures returns in a different language. Compare the four proposed ways to express the interaction.'],
+      [2022, 1, 'The Joy of Abstraction', 'https://www.cambridge.org/core/books/joy-of-abstraction/00D9AFD3046A406CB85D1AFF5450E657', 'Eugenia Cheng', 'For a first encounter with categories, begin here. Try drawing two routes between the same objects and asking why the resulting maps should agree.'],
+    ],
+  },
+  {
+    id: 'riehl', name: 'Emily Riehl', question: 'Does an argument depend on the particular model we chose?',
+    works: [
+      [2013, 1, 'Homotopy Coherent Adjunctions and the Formal Theory of Monads', 'https://arxiv.org/abs/1310.8279', 'Emily Riehl and Dominic Verity', 'An adjunction of quasi-categories extends to a coherent one. The authors specify the precise sense in which the extensions are unique.'],
+      [2015, 1, 'Kan Extensions and the Calculus of Modules for ∞-Categories', 'https://arxiv.org/abs/1507.01460', 'Emily Riehl and Dominic Verity', 'A shared framework lets the authors study Kan extensions across several models of higher categories. Track which properties of the models enter the construction.'],
+      [2016, 2, 'Category Theory in Context', 'https://emilyriehl.github.io/books/', 'Emily Riehl', 'A starting point for universal properties. Describe a product by the maps into it, then check that two constructions satisfying that description agree up to unique isomorphism.'],
+    ],
+  },
+  {
+    id: 'penrose', name: 'Roger Penrose', question: 'What did the solver return when the equations disagreed?',
+    works: [
+      [1955, 2, 'A Generalized Inverse for Matrices', 'https://doi.org/10.1017/S0305004100030401', 'Roger Penrose', 'Four equations characterize a unique generalized inverse, even for a rectangular or singular matrix. Which of those equations does a proposed inverse satisfy?'],
+      [1956, 2, 'On Best Approximate Solutions of Linear Matrix Equations', 'https://doi.org/10.1017/S0305004100030929', 'Roger Penrose', 'For two equally weighted readings demanding both x = 1 and x = 3, least squares gives x = 2. The residual tells us that neither equality holds there.'],
+    ],
+  },
+  {
+    id: 'tao', name: 'Terence Tao', question: 'How much room does the quantifier leave for exceptions?',
+    works: [
+      [2006, 1, 'Solving Mathematical Problems: A Personal Perspective', 'https://terrytao.wordpress.com/books/solving-mathematical-problems/', 'Terence Tao', 'Try a small case, change the representation, then say exactly what the experiment suggests proving. This is the Oxford edition.'],
+      [2007, 1, 'Norm Convergence of Multiple Ergodic Averages for Commuting Transformations', 'https://arxiv.org/abs/0707.1117', 'Terence Tao', 'The conclusion controls convergence in mean square. Pointwise convergence would require a separate argument.'],
+      [2019, 2, 'Almost All Orbits of the Collatz Map Attain Almost Bounded Values', 'https://arxiv.org/abs/1909.03562', 'Terence Tao', 'Choose any bound that grows to infinity, however slowly. Almost every starting value, in logarithmic density, has an orbit that reaches or falls below its bound. Exceptions remain possible.'],
+    ],
+  },
+];
+---
+<PersonLayout name="Team Carbon" years="Selected reading" description="One rover, twelve questions. A mathematics reading list for people who have to explain why a machine should work.">
+  <h2 id="start">Where to begin</h2>
+  <p>A rover has just received two incompatible measurements. Does its controller have a safe move? Start with <a href="#penrose">Penrose</a> on what the measurements mean, <a href="#tomlin">Tomlin</a> on what can happen next and <a href="#farrell">Farrell</a> on what would count as evidence.</p>
+  <p>Stars mark our reading priorities for assurance work. Three stars mark a direct method or worked verification to start with, two a supporting technique, and one a wider mathematical perspective. The ratings apply to individual works. Inclusion implies neither affiliation nor endorsement.</p>
+  <nav aria-label="Researchers on this page">
+    <ul class="roster">
+      {reading.map(({id, name}) => <li><a href={'#' + id}>{name}</a></li>)}
+      <li><a href="#honourable-mentions">Honourable mentions</a></li>
+    </ul>
+  </nav>
+  {reading.map(({id, name, question, works}) => (
+    <section aria-labelledby={id}>
+      <h2 id={id}>{name}</h2>
+      <p><em>{question}</em></p>
+      <ol class="works">
+        {works.map(([year, priority, title, url, authors, note]) => (
+          <li>
+            <time datetime={String(year)}>{year}</time>
+            <span class="stars" aria-hidden="true">{'★'.repeat(priority)}</span>
+            <span class="spoken">{priority} of 3 stars. </span>
+            <a href={url}>{title}</a>
+            <small>{authors}</small>
+            <p>{note}</p>
+          </li>
+        ))}
+      </ol>
+      <a class="return" href="#start">Back to the reading list</a>
+    </section>
+  ))}
+  <div id="honourable-mentions"><HonourableMentions /></div>
+  <h2>The Margin</h2>
+  <p>These are selected works, arranged chronologically under each researcher. For arXiv links, the year is the first posting and the link opens the latest version. Other dates refer to the journal issue, conference or book edition. Questions and small examples are ours. An analogy with a theorem about circuits or categories still needs its own proof when applied to a rover.</p>
+</PersonLayout>
+<style>
+  .roster { columns: 2 14rem; padding-left: 1.25rem; }
+  .roster li { break-inside: avoid; }
+  .works { padding-inline-start: 1.45em; }
+  .works li { margin-block: 1.15em; }
+  .works small { display: block; margin-block: .2em; }
+  .works time { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stars { color: var(--deep-green); margin-inline: .45em; white-space: nowrap; }
+  .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .return { font-size: .9em; }
+  h2 { scroll-margin-top: 1rem; }
+</style>

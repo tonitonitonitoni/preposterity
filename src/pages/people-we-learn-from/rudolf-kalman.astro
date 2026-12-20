@@ -1,0 +1,193 @@
+---
+import PersonLayout from '../../layouts/PersonLayout.astro';
+import { sitePath } from '../../site';
+---
+<PersonLayout
+  name="Rudolf E. Kálmán"
+  years="1930–2016"
+  description="Two identical readings can be enough to find a velocity or tell you nothing about it. The difference is in the clock."
+>
+  <h2>When did the second reading arrive?</h2>
+  <p>
+    A cart rolls along a straight track at constant velocity. The instrument reports
+    five metres, twice. If the readings are exact and a second apart, the cart is
+    stationary. If the second reading is a copy of the first, the cart could be
+    travelling at any speed.
+  </p>
+  <p>
+    Call the initial position <var>p</var>, the velocity <var>v</var> and the elapsed
+    time <var>t</var>. The two readings are <var>p</var> and
+    <var>p</var> + <var>tv</var>. Subtract and divide by <var>t</var> to recover
+    velocity. At zero elapsed time that division fails. The two equations collapse
+    into one. This is a small example of <strong>observability</strong>. Can we
+    distinguish different initial states from the outputs they produce?
+  </p>
+  <p>
+    Now let each position reading be wrong by at most one centimetre. The velocity
+    estimate can be off by two centimetres per second over a one-second interval,
+    or two <em>metres</em> per second over ten milliseconds. Both experiments are
+    observable in the exact model. Which one would you trust to measure a stroll?
+  </p>
+
+  <h2>1959–61 · From the clock to the filter</h2>
+  <p>
+    In 1959 Kálmán and J. E. Bertram worked out how to analyse sampled systems even
+    when the sampling operations had different clocks or irregular intervals. A year
+    later, in his paper for the first international congress on automatic control,
+    Kálmán described what he admired in Claude Shannon’s work. A general law could
+    apply across different machines. He wanted something as useful for control.
+  </p>
+  <p>
+    Pair the question about seeing a state with another about steering it.
+    <strong>Controllability</strong> asks what states the available inputs can
+    produce. In the linear theory there is a precise duality. Transpose the dynamics
+    and exchange the roles of input and output, and an observability test becomes
+    a controllability test.
+  </p>
+  <p>
+    There is a second question even when we can see the state in principle.
+    How much should we revise a prediction when the instrument disagrees?
+    In the 1960 filtering paper, the estimate travels with a matrix describing
+    the expected size and joint variation of its errors. This <em>error covariance</em>
+    determines how much weight to give the discrepancy under the model’s noise
+    assumptions. Kálmán and Richard S. Bucy developed the continuous-time theory
+    in 1961. A differential equation of Riccati type governs the covariance.
+  </p>
+  <p>
+    The clock matters again. Count a duplicate packet as a fresh independent
+    measurement and a filter can report less uncertainty without having learned
+    a thing.
+  </p>
+
+  <h3>On the way to the Moon</h3>
+  <p>
+    In a <a href="https://www.nasa.gov/wp-content/uploads/2025/08/schiesserer-11-2-06.pdf#page=20">2006 NASA oral history (PDF, p. 20)</a>,
+    Emil Schiesser recalls Stanley Schmidt accounting for imperfect knowledge of
+    the forces on a spacecraft when predicting its position and velocity. He also
+    credits William Lear with filter design for Apollo navigation tasks. An
+    equation for uncertainty still leaves engineers responsible for deciding
+    what the model might get wrong.
+  </p>
+
+  <h2>1963–72 · How much machinery is inside the box?</h2>
+  <p>
+    Suppose we know exactly how a linear, time-invariant device responds to every
+    input from rest. Could we draw its internal workings? In 1963 Kálmán showed
+    why an answer can be too large. Add a hidden oscillator that never affects
+    the output. Every experiment at the terminals still agrees. A model that
+    reproduces the response is called a <em>realization</em>. A minimal one keeps
+    the part that inputs can reach and outputs can reveal.
+  </p>
+  <p>
+    In 1966 B. L. Ho and Kálmán gave a construction. Arrange successive samples
+    of the impulse response into rows, each starting one step later than the
+    last. In the finite-dimensional, discrete-time case, the rank of this
+    Hankel array gives the minimal state dimension. For example, for a response
+    beginning 1, 2, 4, 8 and continuing to double, every row is twice the
+    preceding one. One state suffices. We have learned the memory the behaviour
+    requires. The device may contain a great deal more.
+  </p>
+  <p>
+    What if the allowed coefficients are integers? Division by two can take us
+    outside the permitted arithmetic. In 1972 Yves Rouchaleau, Bostwick F. Wyman
+    and Kálmán showed that the criterion for a finite realization survives the
+    passage from a field to a Noetherian integral domain. There is a direct
+    connection to <a href={sitePath('people-we-learn-from/emmy-noether')}>Emmy Noether</a>
+    here. In such a domain every ascending chain of ideals eventually stops
+    growing. The result concerns existence. Other steps that divide by arbitrary
+    nonzero coefficients still deserve a second look.
+  </p>
+
+  <h2>1969, recalled in 1985 · Who supplied the noise model?</h2>
+  <p>
+    In the opening of his 1985 paper Kálmán traces much of his interest in the
+    subject to a remark by Lev Pontryagin at Stanford in October 1969.
+    He remembers Pontryagin expressing doubt about probability. Kálmán says he
+    never asked what Pontryagin meant. We have unusually good evidence of the
+    effect on one participant and very little about the other’s intention.
+  </p>
+  <p>
+    The mathematical question is sharp. A filter starts with assumptions about
+    noise. Can we recover those assumptions from the observed data? Kálmán
+    revisits Ragnar Frisch’s proposal to split an observed covariance into a
+    signal part and a diagonal noise part, choosing the smallest possible signal
+    rank. Even that extra requirement can leave several answers.
+  </p>
+
+  <details>
+    <summary>Try the split with two instruments and a pencil</summary>
+    <p>
+      Each reading has variance 2. The covariance between readings is 1.
+      Assume uncorrelated instrument errors, each uncorrelated with the signals.
+      Can you tell which instrument is noisier?
+    </p>
+    <p>
+      <strong>First explanation.</strong> Both instruments measure the same
+      signal of variance 1. Each adds noise of variance 1.
+    </p>
+    <p>
+      <strong>Second explanation.</strong> The first measures a signal of
+      variance 2 without error. The second measures half that signal, whose
+      variance is one quarter as large, and adds noise of variance 1.5.
+      The covariance is still half of 2, or 1. Exchange the instruments
+      to reverse the verdict.
+    </p>
+    <p>
+      Each explanation uses a single underlying signal. Zero signals could
+      never produce the observed covariance with uncorrelated errors.
+      All three explanations therefore attain the minimum rank of one.
+      An independent calibration of the relative gains would distinguish them.
+    </p>
+  </details>
+
+  <h2>1997–2010 · A sequence and a circuit</h2>
+  <p>
+    In 1997 Steve Pincus and Kálmán used approximate entropy to study how
+    irregular a single finite sequence is. The measurement concerns the order
+    of the observations. Several different processes could still have produced
+    that sequence. In a 2010 essay Kálmán returned to electrical network
+    synthesis. Given a response at the terminals, how do we build a circuit
+    from permitted passive components? It is the black box again, this time
+    with a parts list.
+  </p>
+
+  <h2>Selected works in chronological order</h2>
+  <ol>
+    <li><strong>1959</strong> · R. E. Kalman and J. E. Bertram,
+      <a href="https://doi.org/10.1016/0016-0032(59)90093-6">A Unified Approach to the Theory of Sampling Systems</a>.</li>
+    <li><strong>1960</strong> · R. E. Kalman,
+      <a href="https://eceweb1.rutgers.edu/~gajic/pdffiles/519KalmanFiltering/kalman1960.pdf">A New Approach to Linear Filtering and Prediction Problems (PDF)</a>.</li>
+    <li><strong>1960</strong> · R. E. Kalman,
+      <a href="https://www.control.utoronto.ca/~broucke/ece557f/kalman.pdf">On the General Theory of Control Systems (PDF)</a>. See the introduction and §7.</li>
+    <li><strong>1961</strong> · R. E. Kalman and R. S. Bucy,
+      <a href="https://eceweb1.rutgers.edu/~gajic/pdffiles/519KalmanFiltering/KalmanBucy1961.pdf">New Results in Linear Filtering and Prediction Theory (PDF)</a>.</li>
+    <li><strong>1963</strong> · R. E. Kalman,
+      <a href="https://people.duke.edu/~hpgavin/SystemID/References/Kalman-JSIAM-1963.pdf">Mathematical Description of Linear Dynamical Systems (PDF)</a>.</li>
+    <li><strong>1966</strong> · B. L. Ho and R. E. Kalman,
+      <a href="https://doi.org/10.1524/auto.1966.14.112.545">Effective Construction of Linear State-Variable Models from Input/Output Functions</a>.</li>
+    <li><strong>1968</strong> · R. E. Kalman,
+      <a href="https://ntrs.nasa.gov/citations/19700032148">Lectures on Controllability and Observability</a>. NASA report of the summer school lectures.</li>
+    <li><strong>1972</strong> · Y. Rouchaleau, B. F. Wyman and R. E. Kalman,
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC389780/">Algebraic Structure of Linear Dynamical Systems. III. Realization Theory Over a Commutative Ring</a>.</li>
+    <li><strong>1985</strong> · R. E. Kalman,
+      <a href="https://doi.org/10.1070/RM1985v040n04ABEH003609">Identification of Noisy Systems</a>. See pp. 25–26 and §4 in the English translation.</li>
+    <li><strong>1997</strong> · S. Pincus and R. E. Kalman,
+      <a href="https://pubmed.ncbi.nlm.nih.gov/11038612/">Not All (Possibly) “Random” Sequences Are Created Equal</a>.</li>
+    <li><strong>2010</strong> · R. Kalman,
+      <a href="https://doi.org/10.1007/978-3-540-93918-4_1">Old and New Directions of Research in System Theory</a>. Book chapter.</li>
+  </ol>
+
+  <h2>The Margin</h2>
+  <p>
+    The cart, doubling sequence and two instruments are our examples. The
+    cart’s error bound is a worst-case calculation. A covariance alone gives
+    no such bound. The Hankel example uses the entire exact response after
+    the input impulse. A short, noisy record leaves the continuation open.
+  </p>
+  <p>
+    For a history that follows the drafts and letters, the next place to look
+    is <a href="https://library.stanford.edu/news/rudolf-e-kalman-papers-now-available-research-0">Stanford’s Rudolf E. Kálmán papers</a>.
+    The collection includes correspondence, technical reports and teaching
+    material spanning 1954–2016.
+  </p>
+</PersonLayout>

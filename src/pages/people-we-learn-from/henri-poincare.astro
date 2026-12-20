@@ -1,0 +1,148 @@
+---
+import PersonLayout from '../../layouts/PersonLayout.astro';
+---
+<PersonLayout
+  name="Henri Poincaré"
+  years="1854–1912"
+  description="A body crosses a line in the sky for the second time. What else would you have to see before you could say its orbit repeats?"
+>
+  <h2>What counts as coming back?</h2>
+  <p>
+    Imagine placing a gate across an orbit. Each time a body passes through in the chosen
+    direction, record where it crossed and how fast it was moving in each direction.
+    A body can pass the same landmark twice with different velocities. The second time
+    it might be on its way out of the solar system.
+  </p>
+  <p>
+    Poincaré’s trick was to put the gate in the space of <em>states</em>. Choose a
+    surface that the motion cuts across. From each crossing, follow the motion to
+    its next crossing in the same direction, if there is one. This rule is a
+    <strong>return map</strong>. For a deterministic system with time-independent
+    equations and unique solutions, an exact return to the same full state after
+    a positive time forces the motion to repeat. On the map, a whole periodic
+    orbit may be represented by a single fixed point.
+  </p>
+
+  <h2>1881–82 · A curve can answer a question</h2>
+  <p>
+    In the opening pages of his 1881 memoir, Poincaré explains the difficulty.
+    If mechanics had to wait for a formula in familiar functions, most of its
+    problems would remain out of reach. He takes a cue from algebra. Mathematicians
+    had learned to study algebraic functions directly when expressions in radicals
+    proved elusive. Could they do the same for curves defined by differential equations?
+  </p>
+  <p>
+    Take a pencil and draw a circle. Now draw a spiral that approaches it from
+    outside, getting closer with every revolution. The circle closes. The spiral
+    never does. In the 1882 memoir, closed curves that other trajectories approach
+    appear as <em lang="fr">cycles limites</em>. The distinction is easy to lose
+    once the gap is narrower than the pencil line.
+  </p>
+
+  <h2>1889–99 · The crossing that changed the proof</h2>
+  <p>
+    In a memoir that won King Oscar II’s prize, Poincaré studied a restricted
+    three-body problem. Two massive bodies move under their mutual attraction.
+    A third body feels their pull and has negligible influence on them.
+    How much can we say about its motion near an unstable periodic orbit?
+  </p>
+  <p>
+    On a section through the orbit, draw one curve of states approaching the orbit
+    in forward time and another approaching it in backward time. Poincaré had
+    expected the branches to join up. In the revised memoir he credits
+    Lars Edvard Phragmén, who was reading the proofs, with asking the question
+    that brought an error to light.
+  </p>
+  <p>
+    The <a href="https://henripoincarepapers.univ-nantes.fr/chp/text/mittag-leffler90.html">letter postmarked
+    1 December 1889</a> preserves the change of mind. The branches could cross.
+    Poincaré had thought <em>all</em> the departing trajectories under discussion
+    would come back asymptotically to the same orbit. He now reported that
+    <em>infinitely many</em> did. Those claims are a long way apart.
+  </p>
+  <p>
+    Here is why one crossing matters. A crossing away from the fixed point has both
+    histories. It approaches the same periodic orbit in the distant past and the
+    distant future. Follow that point to the next crossing of the section. It still
+    has both properties. Each successive return supplies another intersection.
+    In 1899 Poincaré described the intricate mesh the two curves could weave.
+    The trajectory through such a point is called <em>homoclinic</em>.
+    It can approach the periodic orbit at both ends of time without ever repeating.
+  </p>
+
+  <h2>1911–12 · Publishing a question</h2>
+  <p>
+    Which periodic solutions would survive as the masses increased beyond the
+    small values his earlier arguments could handle? Poincaré says this question
+    led him to a problem about a ring-shaped region, an annulus.
+  </p>
+  <p>
+    Imagine cutting the annulus open and unrolling it so you can track turns
+    continuously. A continuous map with a continuous inverse takes the annulus onto
+    itself, preserving area and keeping each rim on itself. Every point of one
+    rim moves clockwise and every point of the other moves counterclockwise,
+    with turns measured consistently across the ring. Poincaré proposed that
+    <strong>at least two distinct interior points must stay fixed</strong>.
+  </p>
+  <p>
+    After two years he had many special cases and no general proof. In a
+    <a href="https://henripoincarepapers.univ-nantes.fr/chp/hp-pdf/hp1913rp.pdf">letter to Giovanni Battista Guccia
+    postmarked 9 December 1911 (French, PDF)</a>, he wondered whether the journal
+    would take an unfinished paper. He wanted to give the problem time to mature
+    and worried that he might never get back to it. The paper appeared in June
+    1912. Poincaré died in July.
+  </p>
+
+  <h2>Try taking away one assumption</h2>
+  <p>
+    Give each point a coordinate <var>s</var> running from 0 on the inner rim
+    to 1 on the outer rim. Choose it so that the region up to <var>s</var>
+    occupies that fraction of the annulus’s area. Turn each point by
+    <strong>(2<var>s</var> − 1) quarter-turns</strong>. The two rims turn in
+    opposite directions. Halfway through the area, a whole circle stays fixed.
+  </p>
+  <p>
+    Now keep the same turn, then move the point to the new radial coordinate
+    <strong><var>s</var> / (2 − <var>s</var>)</strong>. Both rims still do exactly
+    what they did before. Where are the fixed points?
+  </p>
+  <details>
+    <summary>Check the interior, then check the area</summary>
+    <p>
+      There are none. At every interior point the denominator exceeds 1, so
+      the point moves inward. Both rims rotate by a quarter-turn. The new
+      rule is still continuous and invertible, but the inner half of the
+      annulus now fills only the inner third. Area preservation is gone.
+    </p>
+    <p>
+      This is a modern example. It shows why observing both boundaries
+      is insufficient to certify what happens inside.
+    </p>
+  </details>
+
+  <h2>Selected works in chronological order</h2>
+  <p>All five works are by Henri Poincaré. The links open French texts.</p>
+  <ol>
+    <li><strong>1881.</strong> <a lang="fr" href="https://www.numdam.org/item/JMPA_1881_3_7__375_0/">Mémoire sur les courbes définies par une équation différentielle</a>. Read pp. 375–376 for the argument for qualitative study.</li>
+    <li><strong>1882.</strong> <a lang="fr" href="https://www.numdam.org/item/JMPA_1882_3_8__251_0/">Mémoire sur les courbes définies par une équation différentielle</a>. The continuation develops the geometry of limiting motion.</li>
+    <li><strong>1890.</strong> <a lang="fr" href="https://henripoincarepapers.univ-nantes.fr/chp/hp-pdf/hp1890am.pdf">Sur le problème des trois corps et les équations de la dynamique</a> (PDF). The revised prize memoir opens with Phragmén’s contribution.</li>
+    <li><strong>1899.</strong> <a lang="fr" href="https://fr.wikisource.org/wiki/Page%3AHenri_Poincar%C3%A9_-_Les_m%C3%A9thodes_nouvelles_de_la_m%C3%A9canique_c%C3%A9leste%2C_Tome_3%2C_1899.djvu/401">Les méthodes nouvelles de la mécanique céleste</a>, book III, §397. The account of the intersecting curves.</li>
+    <li><strong>1912.</strong> <a lang="fr" href="https://henripoincarepapers.univ-nantes.fr/chp/hp-pdf/hp1912rp.pdf">Sur un théorème de géométrie</a> (PDF). Pages 375–376 give the motivation, the limits of the argument and the exact hypotheses.</li>
+  </ol>
+
+  <h2>The Margin</h2>
+  <p>
+    The archive heading for the 1889 letter reverses the direction suggested by
+    the signature. The text is signed Poincaré. The editorial notes compare the
+    first printing with the correction. For the prize context, see
+    <a href="https://physicstoday.aip.org/features/the-tangled-tale-of-phase-space">The tangled tale of phase space</a>.
+  </p>
+  <p>
+    George David Birkhoff published
+    <a href="https://www.jstor.org/stable/1988766">Proof of Poincaré’s Geometric Theorem</a>
+    in 1913. Why insist on <em>distinct</em> points? A counting argument can leave
+    open the possibility of one multiple fixed point. Birkhoff tackles that case
+    explicitly in <a href="https://link.springer.com/article/10.1007/BF02559515">An extension of Poincaré’s last geometric theorem</a>
+    (<a href="https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/5362-11511_2007_Article_BF02559515.pdf">printed in 1925, PDF</a>, journal volume dated 1926).
+  </p>
+</PersonLayout>

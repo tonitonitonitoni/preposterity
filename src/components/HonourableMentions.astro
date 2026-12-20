@@ -1,0 +1,30 @@
+---
+const sources = [
+  [2012, 2, 'Ewen Denney, Ganesh Pai and Josef Pohl', 'AdvoCATE: An Assurance Case Automation Toolset', 'https://www.faa.gov/sites/faa.gov/files/redac-sas-201503-Advocate.pdf',
+    'When a tool inserts a piece of an argument, which assumptions must travel with it? Follow a generated fragment into the larger safety case.'],
+  [2014, 3, 'Robin Bloomfield and Kateryna Netkachova', 'Building Blocks for Assurance Cases', 'https://doi.org/10.1109/ISSREW.2014.72',
+    'A claim about a whole system splits into several smaller claims. Write down the argument that makes the split legitimate. Would all the parts passing be enough?'],
+  [2015, 3, 'John Rushby', 'Understanding and Evaluating Assurance Cases', 'https://ntrs.nasa.gov/citations/20160000772',
+    'Start with the worked cases in section 5. Then turn to section 6 and ask what would justify confidence in each argument. A check on the evidence and a check on the inference answer different questions.'],
+  [2023, 2, 'Mario Gleirscher, Jaco van de Pol and Jim Woodcock', 'A manifesto for applicable formal methods', 'https://doi.org/10.1007/s10270-023-01124-2',
+    'Try their criteria for applicability on a method you know. What would another engineer need to use it on a fresh problem?'],
+  [2025, 3, 'Dustin Bryant, Jonathan Julian Huerta y Munive and Simon Foster', 'Verifying Numerical Methods with Isabelle/HOL', 'https://arxiv.org/abs/2511.20550',
+    'Compare bisection with fixed-point iteration. What stays true through each loop, and what guarantees that the loop can stop?'],
+  [2026, 2, 'A. Tahat, D. Hardin, I. Amundson, J. Babar, T. A. Barclay, J. Liu, K. Hoech and D. Cofer', 'Bridging Natural Language to Verified Implementation: A Neuro-Symbolic High-Assurance MBSE Pipeline in SysML v2', 'https://loonwerks.com/publications/tahat2026dasc.html',
+    'Follow the incubator example from a written requirement to a machine check. Which results depend on this particular toolchain? What would establish that a repaired contract still captures the original intent?'],
+  [2026, 3, 'Zili Wang, Alec E. Rosentrater, Alexis Aurandt, Christopher Johannsen and Kristin Yvonne Rozier', 'An Integrated Ecosystem for Mission-Time LTL Specification Elicitation and Validation', 'https://doi.org/10.1007/978-3-032-40124-3_8',
+    'Take the sounding rocket example. Try a trace in which an event occurs exactly at the deadline. Does the formula agree with what the engineer meant? First published online in October 2026, in a volume dated 2027.'],
+] as const;
+---
+<h2>Honourable mentions</h2>
+<p>Our assurance and formal verification shelf, in publication order. Each entry follows one work from authors whose wider research we have yet to cover here.</p>
+<ol>
+  {sources.map(([year, stars, authors, title, url, note]) => (
+    <li>
+      <strong>{year}</strong> · {authors}<br />
+      <a href={url}>{title}</a>{' '}
+      <span role="img" aria-label={stars + ' out of 3 stars'}>{'★'.repeat(stars)}</span>
+      <p>{note}</p>
+    </li>
+  ))}
+</ol>

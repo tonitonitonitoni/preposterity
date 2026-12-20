@@ -1,0 +1,135 @@
+---
+import PersonLayout from '../../layouts/PersonLayout.astro';
+---
+
+<PersonLayout
+  name="John von Neumann"
+  years="1903–1957"
+  description="A coin, a game and three fallible switches. What must we know about the way errors occur before we can trust a majority?"
+>
+  <h2>1928 · Who sees the coin?</h2>
+  <p>
+    You and I each hide a coin under a hand. If the faces match, you win a dollar from me.
+    If they differ, I win a dollar from you. You can protect yourself against any guess
+    of mine by choosing heads or tails with equal probability. I can do the same.
+    The value of the game is zero, although someone loses a dollar every time.
+  </p>
+  <p>
+    Von Neumann’s minimax theorem explains why the two calculations agree. In a finite
+    two-player zero-sum game, the best expected payoff you can guarantee equals the lowest
+    ceiling I can impose on it when we can each randomize. Now lift your hand before I choose.
+    You can keep the very same coin and lose every round. The order in which we learn things
+    belongs in the mathematics.
+  </p>
+
+  <h2>1932–45 · The same calculation without the players</h2>
+  <p>
+    Grain grows next year’s grain. A factory can use steel to make the machines that make steel.
+    At a Princeton seminar in the winter of 1932, von Neumann asked when an economy of such
+    interlocking processes could expand while keeping their proportions fixed.
+    Counting equations leaves a question unanswered. Which processes will actually run?
+  </p>
+  <p>
+    In section 5 of his paper, he values the outputs of a production plan at a set of prices
+    and divides by the value of its inputs. Hold prices fixed and seek the plan that makes
+    the ratio largest. Hold the plan fixed and seek prices that make it smallest.
+    A plan and prices that meet both tests form a <em>saddle point</em>.
+    Under his assumptions, the ratio there gives both the expansion factor and the interest factor.
+    Von Neumann himself drew the connection to games.
+  </p>
+  <p>
+    With economist Oskar Morgenstern, he went on to study games with several players in
+    their 1944 book. A third player can join forces with either of the others.
+    Now we have to ask what a coalition can secure and how its members might divide it.
+  </p>
+
+  <h2>1947–51 · Where do the random choices come from?</h2>
+  <p>
+    In March 1947 von Neumann wrote to Robert Richtmyer at Los Alamos about a proposal
+    he credited to Stanisław Ulam. An electronic computer could sample individual histories
+    to estimate how a population of neutrons would behave. His letter includes a tentative
+    computing sheet for the calculation. A practical question follows for anyone running
+    such a simulation. What supplies the random digits?
+  </p>
+  <p>
+    In a 1951 paper summarized by George Forsythe, von Neumann separates two properties of a coin.
+    It can be biased and still give independent tosses. Suppose every toss has the same
+    probability <em>p</em> of heads, strictly between zero and one. Toss twice. Keep heads–tails
+    as zero and tails–heads as one. Discard matching pairs and try again.
+  </p>
+  <p>
+    With independent tosses, each retained pattern has probability
+    <em>p</em> times (1 − <em>p</em>) per attempt. So the next retained digit is fair.
+    A badly biased coin costs us time. A coin that simply repeats its first toss forever
+    costs us every digit, even if that first toss was perfectly fair.
+  </p>
+
+  <h2>1952–56 · The voter can fail too</h2>
+  <p>
+    At Caltech in January 1952, von Neumann considered how to build a reliable machine
+    from unreliable parts. The published lectures, based on R. S. Pierce’s notes, make
+    the majority voter itself a fallible part of the machine.
+  </p>
+  <p>
+    Suppose three wires should carry the same bit. Each gives the wrong answer one time in ten.
+    If their errors are independent, exactly two wires are wrong in 27 cases per thousand
+    on average. All three are wrong in one more. An ideal voter therefore errs 2.8% of the time.
+  </p>
+  <details>
+    <summary>Try it. How unreliable can the voter be before we lose the advantage?</summary>
+    <p>
+      Suppose the voter independently flips the majority decision with probability <em>q</em>.
+      It spoils a correct decision 0.972<em>q</em> of the time and rescues an incorrect one
+      0.028<em>q</em> of the time. The total error probability is
+      0.028 + 0.944<em>q</em>. To beat a single wire, this must be below 0.1.
+      The flip probability must be below 9/118, about 7.63%.
+    </p>
+    <p>
+      Now let all three wires copy one faulty signal. Each wire still passes the original
+      one-in-ten test. Even a perfect voter now fails one time in ten.
+      Which measurement in your test programme would distinguish these two machines?
+    </p>
+  </details>
+
+  <h2>Selected works in chronological order</h2>
+  <ol>
+    <li>
+      <strong>1928.</strong> <a href="https://cs.uwaterloo.ca/~y328yu/classics/vonNeumann.pdf">On the Theory of Games of Strategy</a>.
+      <em>Mathematische Annalen</em> 100, 295–320. English translation by Sonya Bargmann.
+    </li>
+    <li>
+      <strong>1937.</strong> <a href="https://www.erlinger.name/Tekster/VonNeumann1945.pdf">A Model of General Economic Equilibrium</a>.
+      See sections 5–6 in the 1945 English translation, <em>Review of Economic Studies</em> 13, 1–9.
+    </li>
+    <li>
+      <strong>1944.</strong> John von Neumann and Oskar Morgenstern,
+      <a href="https://press.princeton.edu/books/paperback/9780691130613/theory-of-games-and-economic-behavior">Theory of Games and Economic Behavior</a>.
+      Princeton University Press. Link to the anniversary edition.
+    </li>
+    <li>
+      <strong>1947.</strong> <a href="https://www.cs.fsu.edu/~lacher/courses/CIS4930/notes/MonteCarlo.pdf#page=2">Letter to Robert Richtmyer, 11 March</a>.
+      Reproduced in <em>Los Alamos Science</em>, 1987 special issue, figure 1.
+    </li>
+    <li>
+      <strong>1951.</strong> <a href="https://www.cs.cmu.edu/~fsaad/assets/VonNeumann-ams12p36-38.pdf">Various Techniques Used in Connection With Random Digits</a>.
+      <a href="https://books.google.com/books?id=EgHHvO1xu44C&amp;pg=PA36">Proceedings of the 1949 Los Angeles symposium on the Monte Carlo method</a>, <em>Applied Mathematics Series</em> 12, 36–38.
+    </li>
+    <li>
+      <strong>1956.</strong> <a href="https://fab.cba.mit.edu/classes/862.22/notes/computation/vonNeumann-1956.pdf">Probabilistic Logics and the Synthesis of Reliable Organisms From Unreliable Components</a>.
+      In <a href="https://doi.org/10.1515/9781400882618-003"><em>Automata Studies</em></a>, edited by Claude Shannon and John McCarthy, 43–98.
+      See section VIII B for the majority calculation.
+    </li>
+  </ol>
+
+  <h2>The Margin</h2>
+  <p>
+    The economic paper has three dates worth keeping. Von Neumann dates the talk to 1932.
+    We follow historian <a href="https://web.math.ucsb.edu/~crandall/math201b/vnminimax.pdf#page=16">Tinne Hoff Kjeldsen</a>
+    in dating the German publication to 1937. The opening footnote of the English translation gives 1938.
+  </p>
+  <p>
+    The path from the hidden coin to the faulty voter is our reading of selected works.
+    The numerical example concerns one vote. A machine that repeats the operation has
+    another question to answer. Can one error feed several inputs of the next vote?
+  </p>
+</PersonLayout>

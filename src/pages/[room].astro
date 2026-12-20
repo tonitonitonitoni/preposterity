@@ -23,7 +23,7 @@ const pieces = (await getCollection('pieces', ({ data }) => data.room === room))
     <section aria-labelledby="room-topics">
       <h2 id="room-topics">On the menu</h2>
       <ul class="topic-list">
-        {topics.map((topic) => <li>{topic}</li>)}
+        {topics.map((topic) => <li>{topic === 'People We Learn From' ? <a href={sitePath('people-we-learn-from')}>{topic}</a> : topic}</li>)}
       </ul>
     </section>
     <section aria-labelledby="room-publications">

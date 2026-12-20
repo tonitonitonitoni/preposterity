@@ -1,0 +1,32 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import { sitePath } from '../site';
+import { people } from '../data/people';
+interface Props {name: string; years: string; description: string}
+const {name, years, description} = Astro.props;
+const section = sitePath('people-we-learn-from');
+---
+<SiteLayout title={name + ' · People We Learn From'} description={description} active="reading-room">
+  <article class="piece profile">
+    <header class="piece-heading">
+      <a class="back-link" href={section}><span aria-hidden="true">←</span> People We Learn From</a>
+      <p class="eyebrow">{years}</p>
+      <h1>{name}</h1>
+      <p class="piece-description">{description}</p>
+    </header>
+    <div class="prose"><slot /></div>
+    <nav class="more" aria-label="More from People We Learn From">
+      <a href={section}>People We Learn From</a>
+      {people.filter(([slug]) => Astro.url.pathname !== section + slug + '/').map(([slug, label]) =>
+        <a href={section + slug + '/'}>{label}</a>)}
+      <a href="#main">Back to top ↑</a>
+    </nav>
+  </article>
+</SiteLayout>
+<style>
+  .profile { overflow-wrap: anywhere; }
+  .prose :global(li + li) { margin-block-start: .65em; }
+  .prose :global(:is(h2,h3,li,div)[id]) { scroll-margin-block-start: 1.5rem; }
+  .more { display:flex; flex-wrap:wrap; gap:.75rem 1.4rem; margin-block-start:3rem; padding-block:1.4rem; border-top:1px solid var(--rule); }
+  .more a:first-child { flex-basis:100%; font-weight:bold; }
+</style>

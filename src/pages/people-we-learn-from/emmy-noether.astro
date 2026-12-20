@@ -1,0 +1,397 @@
+---
+import PersonLayout from '../../layouts/PersonLayout.astro';
+
+const edition = 'https://openmaths.org/editions/emmy-noether/2026-11-15-r2/';
+const page = (n: number) => edition + 'de/01-noether-de-base.pdf#page=' + n;
+const macTutor = 'https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/';
+const sauer = 'https://doi.org/10.1007/s44007-025-00166-w';
+
+// Bibliography order. The second number is the opening page in the German PDF.
+const works = [
+  [1907, 1, "The system of forms of a ternary quartic · dissertation abstract"],
+  [1908, 3, "The system of forms of a ternary quartic · full study"],
+  [1910, 44, "Invariant theory of forms in n variables · preliminary report"],
+  [1911, 46, "Invariant theory of forms in n variables"],
+  [1913, 68, "Rational Function Fields"],
+  [1915, 70, "Fields and Systems of Rational Functions"],
+  [1916, 92, "The Finiteness Theorem for the Invariants of Finite Groups"],
+  [1916, 94, "Polynomial representation of invariants of arbitrarily many basic forms"],
+  [1916, 100, "The Most General Domains from Integral Transcendental Numbers"],
+  [1916, 114, "The Functional Equations of the Isomorphic Mapping"],
+  [1918, 120, "Equations with Prescribed Group"],
+  [1918, 126, "Invariants of Arbitrary Differential Expressions"],
+  [1918, 131, "Invariant Variational Problems"],
+  [1919, 143, "Algebraic functions of one variable and their relation to number fields"],
+  [1919, 154, "Finiteness of Integral Invariants of Binary Forms"],
+  [1920, 165, "On Series Expansion in Form Theory"],
+  [1920, 169, "Modules in noncommutative domains, including differential and difference expressions · with Werner Schmeidler"],
+  [1921, 190, "Kurt Hentzelt’s work on elimination theory"],
+  [1921, 191, "Ideal Theory in Ring Domains"],
+  [1922, 216, "An Algebraic Criterion for Absolute Irreducibility"],
+  [1922, 221, "Formal Calculus of Variations and Differential Invariants"],
+  [1923, 224, "Polynomial ideals and resultants · by Kurt Hentzelt, edited by Emmy Noether"],
+  [1923, 240, "Algebraic and Differential Invariants"],
+  [1923, 245, "Elimination Theory and General Ideal Theory"],
+  [1924, 262, "Elimination Theory and Ideal Theory"],
+  [1924, 265, "Abstract Construction of Ideal Theory in the Algebraic Number Field"],
+  [1925, 266, "Hilbert Numbers in Ideal Theory"],
+  [1925, 267, "Group Characters and Ideal Theory"],
+  [1926, 268, "Finiteness for Finite Linear Groups of Characteristic p"],
+  [1927, 272, "Abstract ideal theory in algebraic number and function fields"],
+  [1927, 291, "The discriminant theorem for orders in algebraic number or function fields"],
+  [1927, 305, "Minimal splitting fields of irreducible representations · with Richard Brauer"],
+  [1928, 310, "Hypercomplex Quantities and Representation Theory in Arithmetic Conception"],
+  [1929, 312, "Hypercomplex quantities and representation theory · based on lectures written up by B. L. van der Waerden"],
+  [1929, 344, "On Maximal Domains of Integral Functions"],
+  [1930, 350, "Ideal differentiation and the different · meeting report"],
+  [1932, 351, "Normal Basis in Fields without Higher Ramification"],
+  [1932, 356, "Proof of a principal theorem in the theory of algebras · with Richard Brauer and Helmut Hasse"],
+  [1932, 361, "Hypercomplex Systems, Commutative Algebra, and Number Theory"],
+  [1933, 365, "Noncommutative Algebra"],
+  [1933, 381, "The Principal Genus Theorem for Relative Galois Number Fields"],
+  [1934, 386, "Split Crossed Products and Their Maximal Orders"],
+  [1950, 391, "Ideal differentiation and the different · posthumous manuscript"],
+] as const;
+
+const chronology = [
+  {
+    event: "1904–07", thread: "Institutions", evidence: "Biography", sourceYear: "modern biography",
+    title: "Access to the classroom",
+    account: "After a change in admissions rules, Noether matriculated at Erlangen in October 1904. She completed her doctorate with Paul Gordan in 1907.",
+    question: "Which opportunities changed when women could enrol? What would we need to establish a change in mathematical outlook?",
+    locator: "MacTutor · Erlangen", url: macTutor,
+  },
+  {
+    event: "1907–08", thread: "Methods", evidence: "Author", sourceYear: 1907,
+    title: "An explicit system of forms",
+    account: "Paul Gordan had worked out a special ternary quartic, a homogeneous polynomial of degree four in three variables. In her 1907 abstract Noether tackles the general case. She counts 331 expressions at one stage of the construction, carefully specifying the sense in which her system is complete.",
+    question: "Can we separate the value of the construction from the cost of finding it?",
+    locator: "Works 1–2 · abstract, p. 1", url: page(1),
+  },
+  {
+    event: "1914 · October", thread: "Hentzelt", evidence: "Retrospective", sourceYear: 1921,
+    title: "A dissertation left behind",
+    account: "Noether later records that Kurt Hentzelt had been missing near Dixmuiden since October 1914. Her account treats him as dead. The date marks his disappearance in the First World War. It does not date her discovery of his work.",
+    question: "Which exchanges can we actually date?",
+    locator: "Work 18 · opening · p. 190", url: page(190),
+  },
+  {
+    event: "1915", thread: "Hentzelt", evidence: "Author", sourceYear: 1915,
+    title: "An indirect proof prompts a definition",
+    account: "Noether explicitly credits Hentzelt. He used Hilbert’s module basis to extend a rational basis result to arbitrary systems. She says this prompted her to introduce the smallest field containing a system, giving a simpler route. She credits another observation of his with extending an argument about integral bases.",
+    question: "Which intermediate object made the detour unnecessary?",
+    locator: "Work 6 · introduction · p. 71", url: page(71),
+  },
+  {
+    event: "1915–18", thread: "Institutions", evidence: "Archival study", sourceYear: 2025,
+    title: "Göttingen and the energy question",
+    account: "Tilman Sauer reconstructs exchanges with Hilbert and Klein about relativity and energy using Klein’s papers. A manuscript dated 3 August 1916 anticipates work on differential invariants. Keep that manuscript distinct from the later variational paper.",
+    question: "Whose notes survive? Which claims about the discussions rest on Klein’s account?",
+    locator: "Sauer · manuscript 22A, 56", url: sauer,
+  },
+  {
+    event: "1918 · July", thread: "Methods", evidence: "Author", sourceYear: 1918,
+    title: "Two kinds of invariance",
+    account: "Noether describes a reciprocal influence between her paper and Klein’s second note. With finitely many continuous symmetry parameters she obtains divergence relations that give conservation laws along solutions. With arbitrary functions as symmetry parameters she obtains differential identities among the Euler–Lagrange expressions, valid even before imposing the equations of motion.",
+    question: "What would a reviewer miss by asking only for a conserved quantity?",
+    locator: "Work 13 · opening and §1 · p. 131", url: page(131),
+  },
+  {
+    event: "1919–22", thread: "Institutions", evidence: "Archival study", sourceYear: 2025,
+    title: "Permission to teach and pay diverge",
+    account: "A Prussian decree had excluded women from habilitation. Noether succeeded on her third attempt in 1919. Neither that appointment nor the 1922 promotion itself carried a salary.",
+    question: "What did formal recognition change, and what resources were still absent?",
+    locator: "Sauer · institutional background", url: sauer,
+  },
+  {
+    event: "1921", thread: "Hentzelt", evidence: "Author", sourceYear: 1921,
+    title: "An announced editorial undertaking",
+    account: "Noether proposes to recast the central parts of Hentzelt’s dissertation. She regards the reasoning as complete but the exposition as exceptionally difficult to follow.",
+    question: "What does the editor undertake to change?",
+    locator: "Work 18 · p. 190", url: page(190),
+  },
+  {
+    event: "1921", thread: "Assumptions", evidence: "Author", sourceYear: 1921,
+    title: "How far does decomposition travel?",
+    account: "Noether studies decomposition of ideals in a commutative ring in which each ideal has a finite set of generators. One way to use this hypothesis is to take the union of an ascending chain of ideals. The union is an ideal. Its finitely many generators must all occur by some single stage, so the chain stabilizes there.",
+    question: "For each step of §4, which ring operations and existence assumptions does it require?",
+    locator: "Work 19 · introduction and §§1–4 · p. 191", url: page(191),
+  },
+  {
+    event: "1923", thread: "Hentzelt", evidence: "Editorial note", sourceYear: 1923,
+    title: "Hentzelt’s ideas, Noether’s exposition",
+    account: "The byline names Hentzelt as author and Noether as editor. She describes chains of lemmas and four- and five-index formulas with scarcely any prose. Her conceptual rewrite aims to make the beauty of his arguments visible. She reserves finite-step construction for separate publication.",
+    question: "Did that promised treatment appear? The present record leaves this open.",
+    locator: "Work 22 · first footnote · p. 224", url: page(224),
+  },
+  {
+    event: "1923", thread: "Hentzelt", evidence: "Author", sourceYear: 1923,
+    title: "From an edition to a new question",
+    account: "In her own paper Noether explicitly places the arithmetic account she gave of Hentzelt’s elimination theory inside general ideal theory. She relates chains of prime ideals to the geometry of surfaces, curves and points. Her citation dates the edition 1922, while the collected bibliography gives 1923.",
+    question: "How much of the method survives outside polynomial rings? Check issue and circulation dates separately.",
+    locator: "Work 24 · opening and n. 1 · p. 245", url: page(245),
+  },
+  {
+    event: "1925 · 13 August", thread: "Assumptions", evidence: "Journal record", sourceYear: 1927,
+    title: "Receipt before print",
+    account: "The journal received the paper on abstract ideal theory on 13 August 1925. The printed text appeared in 1927. The receipt date cannot date each sentence of the published argument.",
+    question: "Can correspondence narrow down when the repair was known?",
+    locator: "Work 30 · closing line · p. 290", url: page(290),
+  },
+  {
+    event: "1927", thread: "Assumptions", evidence: "Author", sourceYear: 1927,
+    title: "The proof used an undeclared identity",
+    account: "Noether revisits the decomposition proof. Urysohn spotted the missing assumption. She had a more cumbersome repair and prints Artin’s version. She credits Krull for another simplification. The defect concerns a proof step. It does not by itself refute the statement.",
+    question: "Can the proof be repaired while leaving the class of rings unchanged?",
+    locator: "Work 30 · introduction n. 2 and §6 · p. 272", url: page(272),
+  },
+  {
+    event: "1927–28 · winter", thread: "Methods", evidence: "Author", sourceYear: 1929,
+    title: "A lecture becomes a joint revision",
+    account: "B. L. van der Waerden wrote up Noether’s winter lectures. In the published paper she credits him with critical remarks and explains that they prepared the text for print together.",
+    question: "Can lecture notes and the printed text identify individual changes?",
+    locator: "Work 34 · title note · p. 312", url: page(312),
+  },
+  {
+    event: "1927–28 · winter", thread: "Manuscript", evidence: "Editor’s account", sourceYear: 1950,
+    title: "A manuscript in progress",
+    account: "The editor dates the manuscript on ideal differentiation to this winter. The same date as the lectures on representation theory is insufficient evidence that they were the same project.",
+    question: "Which pages can be assigned to this stage?",
+    locator: "Work 43 · editor’s note · p. 391", url: page(391),
+  },
+  {
+    event: "1928 · summer", thread: "Methods", evidence: "Retrospective", sourceYear: 1933,
+    title: "The longer route",
+    account: "In a later account Noether dates her first course on these questions to summer 1928. She identifies an argument using intersections of difference ideals. Köthe wrote up the first course.",
+    question: "What range of systems could this argument handle?",
+    locator: "Work 40 · introduction · pp. 365–366", url: page(365),
+  },
+  {
+    event: "1929 · Prague", thread: "Manuscript", evidence: "Editor’s account", sourceYear: 1950,
+    title: "A talk and its later record",
+    account: "The editor connects the manuscript to a talk in Prague. A short record appears in the 1930 annual report. We cannot assume that the talk reproduced every argument in the manuscript.",
+    question: "What was communicated publicly at each stage?",
+    locator: "Work 43 · editor’s note · p. 391", url: page(391),
+  },
+  {
+    event: "1929–30 · winter", thread: "Methods", evidence: "Retrospective", sourceYear: 1933,
+    title: "The second course changes the proof",
+    account: "Noether recalls adopting some simplifications from van der Waerden in this course and others later. She dates the transfer of a noncommutative proof method to the commutative case to this course, written up by Deuring.",
+    question: "Which changes simplify exposition and which extend the theorem?",
+    locator: "Work 40 · introduction · p. 366", url: page(366),
+  },
+  {
+    event: "1932 · Zürich", thread: "Methods", evidence: "Author", sourceYear: 1932,
+    title: "Change the setting to find the invariant",
+    account: "Noether explains why she uses noncommutative algebra on commutative questions. In her examples, a structural formulation makes a result transferable beyond its original setting.",
+    question: "What information did the new formulation preserve?",
+    locator: "Work 39 · §1 · p. 361", url: page(361),
+  },
+  {
+    event: "1933", thread: "Methods", evidence: "Author", sourceYear: 1933,
+    title: "Why keep a superseded argument?",
+    account: "Van der Waerden observed that two-sided ideals belong to the invariant modules. This lets Noether use a simpler direct-sum decomposition. She records the exact cost in footnote 5. The argument breaks down at infinite rank and in the integral case. The older method of intersecting difference ideals still applies, and she points readers to Köthe for it.",
+    question: "Which future problem would make the older proof preferable?",
+    locator: "Work 40 · introduction n. 5 · p. 366", url: page(366),
+  },
+  {
+    event: "1933 · October", thread: "Institutions", evidence: "Biography", sourceYear: "modern biography",
+    title: "Forced displacement",
+    account: "Nazi persecution ended Noether’s teaching at Göttingen. She sailed to the United States in October for a visiting position at Bryn Mawr. Work 40 already bears a June 1932 receipt date. Its publication year alone cannot tie its proof choices to exile.",
+    question: "Which questions can we place in America through dated lecture notes or letters?",
+    locator: "MacTutor · 1933", url: macTutor,
+  },
+  {
+    event: "1934–35", thread: "Institutions", evidence: "Biography", sourceYear: "modern biography",
+    title: "A new circle of conversations",
+    account: "Alongside Bryn Mawr, Noether lectured in Princeton and discussed mathematics with Weyl, Veblen and Brauer. She died in April 1935. Subsequent editorial events belong to the history of transmission.",
+    question: "What survives in students’ notes and letters? A meeting alone cannot establish influence.",
+    locator: "MacTutor · final years", url: macTutor,
+  },
+  {
+    event: "1949 · 25 October", thread: "Manuscript", evidence: "Journal record", sourceYear: 1950,
+    title: "A journal receives the manuscript",
+    account: "The journal records receipt of the ideal differentiation paper. The editor credits H. Grell with making the manuscript available.",
+    question: "What changed in custody between 1935 and 1949?",
+    locator: "Work 43 · receipt · p. 407 and opening note", url: page(407),
+  },
+  {
+    event: "1950", thread: "Manuscript", evidence: "Editor’s account", sourceYear: 1950,
+    title: "Publication with a warning",
+    account: "The editor flags §6, part 3 onward as apparently awaiting revision. Much of the sketch remains in print. Readers can examine the mathematical analogy behind the paper even as they check the later proof steps.",
+    question: "Which steps are actually incomplete, and which are merely terse?",
+    locator: "Work 43 · opening note · p. 391", url: page(391),
+  },
+] as const;
+const threads = [...new Set(chronology.map((event) => event.thread))];
+---
+<PersonLayout
+  name="Emmy Noether"
+  years="1882–1935"
+  description="When is a shorter proof a worse tool? Noether kept track of the assumptions each argument needed, even after she had found a simpler way."
+>
+  <p>
+    In <a href={page(366)}>footnote 5 of her 1933 paper on noncommutative algebra</a>,
+    Noether tells us where to find an argument she has just replaced. The new proof is easier.
+    The old one still works in two settings where the new one fails. If all we kept were the
+    latest proof, how would we know where to look when the problem changed?
+  </p>
+  <p class="links">
+    <a href="#timeline">Explore the chronology</a>
+    <a href="#exercise">Try the rover exercise</a>
+    <a href="#publications">Browse 43 works</a>
+  </p>
+  <h2>What a hidden assumption costs</h2>
+  <p>
+    In <a href={page(191)}>1921</a>, Noether investigated how to break an ideal into simpler
+    pieces. An ideal is a nonempty collection of ring elements closed under addition, subtraction
+    and multiplication by any element of the ring. Her proof quietly used a multiplicative
+    identity, an element that leaves everything unchanged when you multiply by it.
+    She had allowed rings that needn’t have one.
+  </p>
+  <p>
+    Here is our own small test for that assumption. Use the even integers as the ring,
+    with ordinary addition and multiplication. Take the ideal consisting of the whole ring.
+    Can we recover every member of the ideal as a sum of products of a ring element and an ideal element?
+  </p>
+  <details>
+    <summary>Try to recover the number 2</summary>
+    <p>
+      Every product of two even integers is divisible by four. So is every sum of such
+      products. The number 2 belongs to the ideal, yet no such sum gives 2.
+      With a multiplicative identity, we could simply write each element as itself times one.
+    </p>
+    <p>
+      This tests a familiar move that a proof might take for granted. Noether’s
+      <a href={page(272)}>1927 correction</a> credits Urysohn with detecting the gap in
+      her earlier proof and Artin with the repair she prints. She could keep the broader theorem.
+    </p>
+  </details>
+
+  <h2 id="timeline">The life of an argument</h2>
+  <p>
+    Follow <strong>Hentzelt</strong> to see a colleague’s suggestion become a definition,
+    then a dissertation become a new research question. Choose <strong>Methods</strong> to
+    compare the two courses behind the 1933 footnote.
+  </p>
+  <p>
+    Entries follow events. The source date tells you when the account appeared.
+    The questions in italics are ours.
+    Page numbers refer to the <a href={page(1)}>German edition (PDF)</a>.
+  </p>
+  <div id="noether-tools" hidden>
+    <label>Thread
+      <select id="noether-thread">
+        <option value="">All threads</option>
+        {threads.map((name) => <option>{name}</option>)}
+      </select>
+    </label>
+    <label>Name, date or idea
+      <input type="search" id="noether-search" />
+    </label>
+    <button type="button" id="noether-clear">Reset</button>
+    <output id="noether-count" aria-live="polite"></output>
+  </div>
+  <div id="noether-entries">
+    {chronology.map((entry) => (
+      <section data-thread={entry.thread}>
+        <p><strong>{entry.event}</strong> · {entry.thread}</p>
+        <h3>{entry.title}</h3>
+        <p>{entry.account}</p>
+        <p><em>{entry.question}</em></p>
+        <p class="source">
+          {entry.evidence} · {entry.sourceYear} · <a href={entry.url}>{entry.locator}</a>
+          {entry.event === '1933 · October' && <> · <a href={page(380)}>Receipt date, p. 380</a></>}
+        </p>
+      </section>
+    ))}
+  </div>
+
+  <h2 id="exercise">Can we retire the slower check?</h2>
+  <p>
+    Our rover has to choose one action for all the histories its sensors cannot tell apart.
+    For each history we know which actions are safe for the next step. Every list is nonempty.
+    The old test looks for an action common to every list. A shortcut asks whether each pair
+    of lists has an action in common.
+  </p>
+  <p>
+    The two tests agree when the rover has at most two possible histories.
+    A sensor fails and now three histories look alike. Should we keep the shortcut?
+  </p>
+  <details>
+    <summary>Compare three possible histories</summary>
+    <ul>
+      <li>In the first, the rover can stop or turn left.</li>
+      <li>In the second, it can turn left or right.</li>
+      <li>In the third, it can turn right or stop.</li>
+    </ul>
+    <p>
+      The first two share left, the last two share right, and the first and last share stop.
+      Every pair passes. Each action fails somewhere, so the rover has no common safe choice.
+    </p>
+    <p>
+      Keep the shortcut while the group has at most two histories. Recheck that bound if the
+      sensors change. For larger groups, use the full intersection. Even success guarantees
+      only one step. This is our example of a change in the scope of a test.
+    </p>
+  </details>
+
+  <h2 id="publications">Works in publication order</h2>
+  <p>
+    These are the 43 numbered entries in the <a href={page(454)}>collected bibliography</a>.
+    Each English reading title links to the start of the German text in the PDF.
+    The list includes joint work, short reports and Hentzelt’s paper.
+    The last item appeared fifteen years after Noether’s death.
+  </p>
+  <ol class="works">
+    {works.map(([year, start, title], index) => (
+      <li id={'work-' + (index + 1)}><strong>{year}</strong> · <a href={page(start)}>{title}</a></li>
+    ))}
+  </ol>
+  <h2>The Margin</h2>
+  <p>
+    <a href="https://openmaths.org/editions/emmy-noether/">Open Maths</a> used AI to
+    prepare the German transcription and the
+    <a href={edition + 'en/01-noether-en-base.pdf'}>English working translation</a>.
+    Check disputed readings against the original printings. For historical context, see
+    <a href={sauer}>Tilman Sauer’s archival study</a> and the <a href={macTutor}>MacTutor biography</a>.
+  </p>
+</PersonLayout>
+
+<style>
+  .links, #noether-tools:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem 1.2rem; }
+  #noether-tools label { display: grid; min-width: 0; }
+  #noether-tools :is(input, select, button) { color: inherit; font: inherit; background: transparent; border: 1px solid currentColor; min-width: 0; padding: .35rem .55rem; }
+  #noether-tools button { cursor: pointer; }
+  #noether-count { flex-basis: 100%; }
+  #noether-entries section { border-top: 1px solid var(--rule); padding-block: 1.2rem; }
+  #noether-entries h3, #noether-entries p + p, #noether-entries h3 + p { margin-top: .5rem; }
+  .source, #noether-count { font-size: .93em; }
+  .works li { margin-bottom: .6rem; }
+</style>
+
+<script>
+  const controls = document.querySelector<HTMLElement>('#noether-tools')!;
+  const thread = controls.querySelector('select')!;
+  const query = controls.querySelector('input')!;
+  const count = controls.querySelector('output')!;
+  const entries = document.querySelectorAll<HTMLElement>('#noether-entries section');
+  function filterEntries() {
+    let visible = 0;
+    const term = query.value.trim().toLowerCase();
+    for (const entry of entries) {
+      entry.hidden = (thread.value !== '' && thread.value !== entry.dataset.thread)
+        || !(entry.textContent ?? '').toLowerCase().includes(term);
+      if (!entry.hidden) visible++;
+    }
+    count.value = visible + ' of ' + entries.length + ' entries';
+  }
+  controls.querySelector('button')!.addEventListener('click', () => {
+    thread.value = query.value = '';
+    filterEntries();
+  });
+  thread.addEventListener('change', filterEntries);
+  query.addEventListener('input', filterEntries);
+  filterEntries();
+  controls.hidden = false;
+</script>

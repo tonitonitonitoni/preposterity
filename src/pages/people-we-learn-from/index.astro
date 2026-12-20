@@ -1,0 +1,37 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sitePath, piecePath } from '../../site';
+import { people } from '../../data/people';
+const directory = sitePath('people-we-learn-from');
+const title = 'People We Learn From';
+const description = 'Five mathematical histories and a guide to reading about proof, control and assurance.';
+---
+<SiteLayout {title} {description} active="reading-room">
+  <article class="piece">
+    <header class="piece-heading">
+      <a class="back-link" href={sitePath('reading-room')}><span aria-hidden="true">←</span> The Reading Room</a>
+      <p class="eyebrow">Mathematical histories</p>
+      <h1>{title}</h1>
+      <p class="piece-description">Start with a question. Follow it through a lecture, a collaborator’s objection, a correction or a proof that found a second use.</p>
+    </header>
+    <nav aria-label="Histories and reading guide">
+      <ul class="pieces">
+        {people.map(([slug, name, years, question]) => <li>
+          <a class="listed-piece" href={directory + slug + '/'}>
+            <span class="eyebrow">{years}</span>
+            <strong>{name}</strong>
+            <span>{question}</span>
+          </a>
+        </li>)}
+      </ul>
+    </nav>
+    <div class="prose">
+      <h2>Two ways to read across the collection</h2>
+      <p><strong>Follow a hypothesis.</strong> Start with <a href={directory + 'emmy-noether/#work-19'}>Noether on ideals</a>. Then look for the word “Noetherian” in <a href={directory + 'rudolf-kalman/'}>Kálmán’s work with Rouchaleau and Wyman</a>. What does an algebraic finiteness condition buy a systems engineer?</p>
+      <p><strong>Test an assurance argument.</strong> Read the <a href={directory + 'team-carbon/#honourable-mentions'}>honourable mentions</a> alongside <a href={piecePath('assurance-by-composition')}>our three-component example</a>. Which assumption could change while every component still passed its test?</p>
+      <h2>The Margin</h2>
+      <p>The <a href={piecePath('the-not-so-silent-majority')}>Bistromaths panel</a> is fictional. Here we follow published work and distinguish contemporary accounts from later recollections. Dates in the reading lists refer to the editions cited. A lecture, a manuscript and its publication can be decades apart.</p>
+    </div>
+  </article>
+</SiteLayout>
+<style>nav { margin-block: 2rem; }</style>
