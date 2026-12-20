@@ -660,3 +660,41 @@ a { color: inherit; }
 
 /* Use the entire site frame for article text, including the introduction. */
 .piece, .piece .piece-description, .piece .prose { max-width: none; }
+
+/* Turtle Florilegium • decorative artwork stays outside the reading order. */
+.piece:has(.turtle-edition) {
+  position: relative;
+  max-width: 48rem;
+  overflow-wrap: anywhere;
+}
+.turtle-edition { display: none; }
+.piece:has(.turtle-edition) .piece-heading::before {
+  content: "";
+  display: block;
+  height: clamp(2rem, 5vw, 3rem);
+  margin-block-end: 1rem;
+  background: url('/preposterity/art/turtle-rule.svg') left center / contain no-repeat;
+}
+.piece:has(.turtle-edition) pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--light-paper);
+  border-inline-start: .2rem solid #b3783e;
+  padding: .75rem 1rem;
+}
+.piece:has(.turtle-edition) .katex-display { font-size: 1em; }
+@media (min-width: 72rem) and (forced-colors: none) {
+  .piece:has(.turtle-edition)::before {
+    content: "";
+    position: absolute;
+    top: 4rem;
+    right: calc(100% + 1.5rem);
+    width: 8rem;
+    aspect-ratio: 160 / 792;
+    background: url('/preposterity/art/turtle-margin.svg') top / contain no-repeat;
+    pointer-events: none;
+  }
+}
+@media (forced-colors: active) {
+  .piece:has(.turtle-edition) .piece-heading::before { display: none; }
+}

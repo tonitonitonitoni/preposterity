@@ -1,0 +1,11 @@
+{
+  "profile": "ctrllib",
+  "toolchain": "v4.36.0",
+  "status": "compiler_ok",
+  "exit_code": 0,
+  "outputs": [
+    "'ProofReuse.three_channel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProofReuse.budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProofReuse.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

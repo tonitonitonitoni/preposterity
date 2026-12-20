@@ -1,0 +1,3 @@
+0 {'traces': 1, 'failed_unadjusted_euclidean': 0, 'nonzero_factor_three_equalities': 0}
+1 {'traces': 125, 'failed_unadjusted_euclidean': 112, 'nonzero_factor_three_equalities': 16}
+2 {'traces': 15625, 'failed_unadjusted_euclidean': 15456, 'nonzero_factor_three_equalities': 288}
