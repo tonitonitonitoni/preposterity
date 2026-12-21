@@ -17,7 +17,7 @@ A rover loses radio contact behind a ridge. The mission plan instructs the rover
 
 Readers can give *until* either interpretation. Each admits a precise mathematical statement. A proof assistant can establish one statement and supply a counterexample to the other under the same assumptions.
 
-**Oogway** is a Preposterity research project on the conditions under which a mathematical claim retains its meaning across different systems of logic. A proof assistant such as PVS, Lean or Agda lets a researcher define mathematical objects and check deductions about them. The first task in Oogway is to identify the objects and assumptions that a second system must represent to express the same claim.
+This review follows a requirement from the words an author chooses to the mathematical statement a proof assistant checks. Two traditions in functional programming help locate a decision that can otherwise pass unnoticed. A grammar can give several expressions a common structure. A calculation can turn one precise specification into an efficient program. At what point did someone decide that the rover had to succeed?
 
 A **formal specification** defines the behaviour a system must exhibit or may permit. A convenient form for a radio requirement is a predicate on a *trace*, a sequence of observations and actions. The predicate assigns a precise condition to each possible history of the link. The same approach applies to a mathematical problem once the author identifies its domain and states the relation that its solutions must satisfy.
 
@@ -59,9 +59,47 @@ An engineer still has to define the event that counts as a return of service. A 
 
 For the rover, a single hypothetical history distinguishes the two readings. The controller continues to retry and the link remains down indefinitely. The mission designer can decide whether the controller has fulfilled its obligation without reading a temporal formula.
 
+## From grammatical structure to program calculation
+
+### One specification in several languages
+
+In [Grammatical Framework][38] (2004), Aarne Ranta describes a functional language for writing grammars. An *abstract syntax tree* records how the parts of an expression fit together. A *concrete syntax* tells us how to express that tree in a particular language. A grammar can parse a sentence into candidate trees and render each tree in another notation. Types constrain which parts can fit together.
+
+[Kristofer Johannisson][39] describes a practical use in the KeY software verification project. Its editor let authors work on a contract in the Object Constraint Language (OCL) and in natural language in parallel. It could generate English and German descriptions of OCL specifications. This gave a customer a way to inspect a condition that a programmer had written in a formal language.
+
+For the radio instruction, imagine an editor that offers two expansions of “keep trying until contact returns”.
+
+- At every scheduled opportunity while contact remains absent, issue a retry command.
+- At every scheduled opportunity while contact remains absent, issue a retry command. Contact must eventually return.
+
+The second sentence adds an obligation. An editor that always generates the second reading can translate it back into the same formula perfectly. That round trip tells the reviewer how consistently the editor handles the formula. The permanent outage tells the mission planner what accepting it would mean.
+
+Ranta also tried the approach on [a passage of homotopy type theory][40] in 2014. His experimental grammar translated a closely structured English text into type-theoretic notation. He described the grammar as brittle. The example illustrates how much a translation can draw on the mathematical structure already present in the prose.
+
+### Squiggol and the choice of a domain
+
+An earlier tradition in functional programming begins once the author has chosen a mathematical meaning. Richard Bird, Lambert Meertens and colleagues developed the Bird–Meertens formalism, known as *Squiggol*. [Jeremy Gibbons’s history][41] traces their work on deriving programs by equational reasoning. Each equation licenses a change in how the program computes its answer.
+
+Consider the maximum segment sum problem discussed by [Bird][42]. Given a finite list of integers, find the greatest sum of any contiguous segment. The word *any* leaves a small but consequential question. Does a segment have to contain an element?
+
+For the list $[-5,-3,-8]$, the distinction is easy to see.
+
+- If the empty segment is available, its sum is zero. Every nonempty segment has a negative sum, so zero wins.
+- If a segment must contain at least one element, the single entry $-3$ gives the greatest sum.
+
+The choice appears in the calculation itself. Allow empty segments and start with a best suffix sum of zero. A suffix ends at the current position. On reading the next integer $x$, either extend the previous best suffix, whose sum was $s$, or choose the empty suffix. The new best sum is $\max(0,s+x)$. Keeping the largest value seen, including the initial zero, gives the answer in one pass.
+
+For nonempty segments of a nonempty list, initialize both sums with the first entry. At each later entry the new best suffix sum is $\max(x,s+x)$, since a new segment must include that entry. The change from zero to $x$ records a decision about the meaning of one word in the instruction.
+
+### A specification can leave a choice open
+
+Suppose the author asks for the segment itself. In $[2,-5,2]$, either occurrence of $2$ gives a maximum. A requirement to return the first occurrence would settle the tie. An author who needs only a maximizing segment can leave the tie unresolved.
+
+[Mu, Ko and Jansson][43] developed a library for relational program derivation in Agda. A relation can associate an input with several acceptable outputs. A refinement can narrow those choices. For the segment problem, a reviewer would check that the implementation returns a segment for every admitted input and that every segment it returns attains the maximum. Returning the first maximum is then an implementation choice. Writing “first” into the original requirement would impose that choice on every future implementation.
+
 ## Formal specifications in proof assistants
 
-A specification becomes a proposition in a proof assistant once the author supplies the types of its variables and the definitions of its operations. The author can then ask whether the system model satisfies the proposition. A second, distinct theorem can establish that a translation procedure preserves a specified meaning.
+A proof assistant such as PVS, Lean or Agda checks deductions from stated assumptions. A specification becomes a proposition once the author supplies the types of its variables and the definitions of its operations. The author can then ask whether the system model satisfies the proposition. A second, distinct theorem can establish that a translation procedure preserves a specified meaning.
 
 **PVS.** [Dutertre and Stavridou][25] formalized avionics software requirements in the Prototype Verification System (PVS) and checked safety properties in a real-time control case study. Their §4 illustrates the first use. [Conrad and colleagues][10] illustrate the second. They proved agreement between the semantics of a FRETish fragment and its past-time metric temporal logic translation over finite traces. The radio example below uses unbounded time.
 
@@ -179,7 +217,7 @@ The authors translate the structured case into answer set programming (ASP) and 
 
 Section 5.4 examines consistency, adequacy, completeness and compatibility between theories. In the ArduCopter example, the authors specify what a complete assessment must include and ask the solver for a way that condition can fail. Figure 12 identifies a missing process-completeness property for the security assessment. The result locates a gap in the case. Its reach depends on what the reviewer put in the completeness rule.
 
-A further distinction matters for Oogway. Default negation asks whether a claim fails under the rules of a program. Explicit negation allows a reviewer to state a contrary claim directly. In [s(CASP)][35], constructive negation can return conditions on variables under which a negated goal succeeds. A [Dunn–Belnap][36] review could separately record support for a claim, support against it, both or neither. Connecting those records to the solver would require a precise account of which conclusions count as evidence in each direction.
+**Oogway** is a Preposterity research project on the conditions under which a mathematical claim retains its meaning across different systems of logic. A distinction between forms of negation illustrates the problem. Default negation asks whether a claim fails under the rules of a program. Explicit negation allows a reviewer to state a contrary claim directly. In [s(CASP)][35], constructive negation can return conditions on variables under which a negated goal succeeds. A [Dunn–Belnap][36] review could separately record support for a claim, support against it, both or neither. Connecting those records to the solver would require a precise account of which conclusions count as evidence in each direction.
 
 ## A proposed review process
 
@@ -188,7 +226,7 @@ A further distinction matters for Oogway. Default negation asks whether a claim 
 [Full-size diagram](/preposterity/evidence/intent/review.svg) · [Mermaid source](/preposterity/evidence/intent/review.mmd)
 
 1. **Record the instruction.** Preserve the original words. Use EARS, Attempto or FRETish to constrain the wording, and PROMISE or the space mission patterns to identify domain terms. An object, property and environment give the author a first reading to inspect.
-2. **Separate the readings.** Write candidate specifications and look for an execution on which they disagree. The interactive methods reviewed above give the author a way to choose. Record the choice in the system contract.
+2. **Separate the readings.** Render each candidate specification in words, as in the KeY editor. Look for an execution on which the candidates disagree. The interactive methods reviewed above give the author a way to choose. Record the choice in the system contract.
 3. **Work in both directions.** Use a quotient to seek missing obligations. Independently compose the available contracts to derive their joint guarantee. Compare that guarantee with the requested one, checking the assumptions at each interface as in [AGREE][37], [CoCoSpec][17] and the [rover study][16].
 4. **Review the argument.** Bring the requirement, open obligations and derived guarantees into the assurance case. Use domain rules to test for omissions and record objections alongside the evidence they challenge.
 5. **Check the mathematics independently.** State the obligations in a proof assistant such as PVS, Lean or Agda. When moving between logics, specify which assumptions and conclusions survive the translation. This last question is the subject of Oogway.
@@ -197,7 +235,7 @@ The diagram combines methods from the literature into a proposal. The Agda examp
 
 ### How much structure does a guarantee need?
 
-Our working hypothesis, *A Spoonful of Sugar*, is that the intended conclusion should determine how much detail to formalize. The same radio log can answer one question and leave another undecided.
+The segment example turns on whether the author needs a sum, a segment or a particular segment. A similar question arises when a reviewer decides what to record about the rover. The same radio log can answer one question and leave another undecided.
 
 - **Did the rover keep trying?** Compare the scheduled opportunities during the outage with the retry commands.
 - **Did contact return within 30 seconds?** Identify the start of the outage and the first confirmed contact. Relating ticks to seconds requires a clock model.
@@ -236,6 +274,12 @@ This narrative review covers selected work from 1979 to 2026 on requirements eng
 - Cosler et al. nl2spec · [Interactively Translating Unstructured Natural Language to Temporal Logics with Large Language Models][11]
 - Gavran, Darulova and Majumdar · LTLTalk · [Interactive Synthesis of Temporal Specifications from Examples and Natural Language][12]
 - Mendoza et al. ARTEMIS §7 Fig. 8 · [Automating Requirements Formalization, §7.3, figure 8][13]
+- Ranta (2004) · [Grammatical Framework][38]
+- Johannisson · [Natural Language Specifications, chapter 7 of Verification of Object-Oriented Software][39]
+- Ranta (2014) · [Translating Homotopy Type Theory in Grammatical Framework][40]
+- Gibbons · [The School of Squiggol, a history of the Bird–Meertens formalism][41]
+- Bird (1989) · [Algebraic Identities for Program Calculation][42]
+- Mu, Ko and Jansson (2009) · [Algebra of programming in Agda, dependent types for relational program derivation][43]
 - Dutertre and Stavridou, §4 · [Requirements Analysis of Real-Time Control Systems using PVS][25]
 - Conrad et al. 2022 · [A Compositional Proof Framework for FRETish Requirements][10]
 - Azerbayev et al. ProofNet · [Autoformalizing and Formally Proving Undergraduate-Level Mathematics][28]
@@ -286,3 +330,9 @@ This narrative review covers selected work from 1979 to 2026 on requirements eng
 [35]: https://arxiv.org/pdf/2009.10238#page=3
 [36]: https://plato.stanford.edu/entries/logic-relevance/
 [37]: https://loonwerks.com/AGREE-Updates/
+[38]: https://doi.org/10.1017/S0956796803004738
+[39]: https://doi.org/10.1007/978-3-540-69061-0_7
+[40]: https://www.grammaticalframework.org/~aarne/gf-hott/
+[41]: https://www.cs.ox.ac.uk/people/jeremy.gibbons/publications/squiggol-history.pdf
+[42]: https://doi.org/10.1093/comjnl/32.2.122
+[43]: https://doi.org/10.1017/S0956796809007345
