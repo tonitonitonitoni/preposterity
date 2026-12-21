@@ -177,3 +177,49 @@ extension k = record { pending = always ; retry = always ; online = after k }
 
 extensionOK : ∀ k → compile mustRecover (extension k)
 extensionOK k = upgrade (extension k) (λ n b → refl) (λ n p → refl) (suc k , event k)
+
+-- A command at each offline tick, including any new outage after recovery.
+EveryOutage : Run → Set
+EveryOutage r = (n : Nat) → online r n ≡ false → retry r n ≡ true
+
+-- Offline at ticks 0 and 2 only. The old detector stops after tick 0.
+twoLosses firstOnly bothLosses : Signal
+twoLosses zero = false
+twoLosses (suc zero) = true
+twoLosses (suc (suc zero)) = false
+twoLosses (suc (suc (suc _))) = true
+firstOnly zero = true
+firstOnly (suc _) = false
+bothLosses zero = true
+bothLosses (suc zero) = false
+bothLosses (suc (suc zero)) = true
+bothLosses (suc (suc (suc _))) = false
+
+secondOutage : Run
+secondOutage = record { pending = firstOnly ; retry = firstOnly ; online = twoLosses }
+
+-- Tick 1 witnesses contact for every later prefix.
+firstDetector : Detect secondOutage
+firstDetector zero _ = refl
+firstDetector (suc n) b with clash (b (suc zero) (s z))
+... | ()
+
+firstController : Act secondOutage
+firstController n p = p
+
+episodePasses : meaning mustRecover secondOutage
+episodePasses = backward mustRecover secondOutage
+  (upgrade secondOutage firstDetector firstController (suc zero , refl))
+
+repeatedFails : EveryOutage secondOutage → Empty
+repeatedFails duty = different (duty (suc (suc zero)) refl) refl
+
+-- Positive control with the identical contact history and a second retry.
+rearmed : Run
+rearmed = record { pending = bothLosses ; retry = bothLosses ; online = twoLosses }
+
+repeatedPasses : EveryOutage rearmed
+repeatedPasses zero _ = refl
+repeatedPasses (suc zero) ()
+repeatedPasses (suc (suc zero)) _ = refl
+repeatedPasses (suc (suc (suc n))) ()

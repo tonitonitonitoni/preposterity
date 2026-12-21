@@ -13,7 +13,7 @@ published: "2026-12-20"
 
 *Research, drafting and Agda example with G.P. Timothy Bourbaki VI (Astra, ChatGPT), an AI contributor.*
 
-A rover loses radio contact behind a ridge. The mission plan instructs the rover to keep trying until the link returns. One reading requires an attempt at every scheduled opportunity. A second requires the attempts to succeed eventually. A guarantee of successful contact requires additional evidence about the radio link.
+A rover loses radio contact behind a ridge. The mission plan instructs the rover to keep trying until the link returns. One reading requires the controller to issue a retry command at every scheduled opportunity while the link is down. A second also requires contact to return eventually. To guarantee success, the designer needs evidence about the radio link.
 
 Readers can give *until* either interpretation. Each admits a precise mathematical statement. A proof assistant can establish one statement and supply a counterexample to the other under the same assumptions.
 
@@ -27,9 +27,11 @@ Three kinds of decisions recur in the literature. The author selects a vocabular
 
 ### Controlled languages and requirements templates
 
+In 1977, [Robert Balzer, Neil Goldman and David Wile][45] described a prototype that used context to fill gaps in a specification. A plausible completion could give an instruction a meaning its author never intended. The researchers therefore called for ways to show users the inferred assumptions and let them test those assumptions. Their next example concerned several subscribers sharing a satellite communications channel.
+
 [James Ray Comer][1] described an experimental processor in 1979 that generated algebraic data type specifications from English. A data type gives the writer a restricted set of objects and operations. For a queue, for example, the author can specify the effect of removing an item immediately after inserting it into an empty queue. Extending the rule to a nonempty queue requires a choice of service order.
 
-[Attempto Controlled English][2] restricts the grammar of English and assigns logical interpretations to accepted sentences. Its rules for resolving references allow an author to inspect the object denoted by a pronoun. In a sentence about a rover and its transmitter, the choice of referent determines which object must restart.
+[Attempto Controlled English][2] restricts the grammar of English and assigns logical interpretations to accepted sentences. In 1996, [Schwitter and Fuchs][48] described how their system translated controlled English into a logical representation and then into Prolog. An author could question the resulting knowledge base in English and run the specification to see how it behaved. [Section 2.11 of the later account][2] explains how the language resolves pronouns. In a sentence about a rover and its transmitter, the choice of referent determines which object must restart.
 
 [Mavin and colleagues][3] developed the Easy Approach to Requirements Syntax (EARS) to give recurring requirements a consistent sentence structure. An event clause identifies a trigger. A response clause assigns an action to a component. The sentence “When the link fails, the controller shall retry” leaves the time of the first attempt open. An engineer who accepts a one-tick delay permits a behaviour that an immediate response rule excludes.
 
@@ -55,13 +57,17 @@ An engineer still has to define the event that counts as a return of service. A 
 
 [Chen and colleagues][26] fine-tuned T5 language models on pairs of sentences and temporal formulas. They first replaced specific propositions with symbols. This step allows commands about two different instruments to share a temporal structure. For a specific application, the authors describe two options. One uses a model to recognize the atomic propositions. The other fine-tunes the translator on domain-specific examples.
 
-[Cosler and colleagues’ nl2spec][11] links a part of a formula to the phrase that produced it. A reviewer can correct the interpretation of “until” while preserving the definition of “online”. [LTLTalk][12] uses examples to distinguish candidate specifications. [Mendoza and colleagues’ ARTEMIS][13] selects traces that separate groups of candidates. In their candidate-generation experiment (§7.3, figure 8), Gemini produced no plausible reading within 1,000 candidates for 14.22% of requirements. A reviewer needs the option to reject the entire set.
+[Cosler and colleagues’ nl2spec][11] links a part of a formula to the phrase that produced it. A reviewer can correct the interpretation of “until” while preserving the definition of “online”. [LTLTalk][12] uses examples to distinguish candidate specifications. [Mendoza and colleagues’ ARTEMIS][13] selects traces that separate groups of candidates. In their candidate-generation experiment (§7.3, figure 8), Gemini 2.5 Flash failed to produce a match within 1,000 candidates for 14.22% of the tested requirements. A match meant equivalence in linear temporal logic to an accepted reference. An author could still disagree with that reference. A reviewer needs the option to reject the entire set.
+
+An earlier system used examples in the opposite direction. [Kelly and Nonnenmann’s WATSON][47] (1987) took accounts of typical system operation, inferred rules for how the system should respond and used domain axioms to constrain the result. Those scenarios supplied material for a specification. In the interactive methods above, a reviewer can start with competing specifications and ask for a scenario that separates them.
 
 For the rover, a single hypothetical history distinguishes the two readings. The controller continues to retry and the link remains down indefinitely. The mission designer can decide whether the controller has fulfilled its obligation without reading a temporal formula.
 
 ## From grammatical structure to program calculation
 
 ### One specification in several languages
+
+[Richard Montague][44] gave a formal account of quantification in a fragment of English in 1973. Consider a rover mission with arbitrarily many outages. “For each outage there is a finite bound on its duration” allows a different bound each time. “There is a finite bound on the duration of every outage” requires one bound that works throughout. A sequence of outages lasting one second, two seconds, three seconds and so on satisfies only the first sentence. The order of the quantifiers determines which histories the author permits.
 
 In [Grammatical Framework][38] (2004), Aarne Ranta describes a functional language for writing grammars. An *abstract syntax tree* records how the parts of an expression fit together. A *concrete syntax* tells us how to express that tree in a particular language. A grammar can parse a sentence into candidate trees and render each tree in another notation. Types constrain which parts can fit together.
 
@@ -74,15 +80,17 @@ For the radio instruction, imagine an editor that offers two expansions of “ke
 
 The second sentence adds an obligation. An editor that always generates the second reading can translate it back into the same formula perfectly. That round trip tells the reviewer how consistently the editor handles the formula. The permanent outage tells the mission planner what accepting it would mean.
 
+Mathematicians have also used controlled prose to write proofs. In 2009, [Kühlwein, Cramer, Koepke and Schröder][49] described the Naproche prototype. Authors could interleave formulas with sentences in a restricted mathematical language. The system translated the text into a structure from which it could generate proof obligations. This gave the reader a second question to ask of a translation. Do the preceding sentences justify the next step?
+
 Ranta also tried the approach on [a passage of homotopy type theory][40] in 2014. His experimental grammar translated a closely structured English text into type-theoretic notation. He described the grammar as brittle. The example illustrates how much a translation can draw on the mathematical structure already present in the prose.
 
 ### Squiggol and the choice of a domain
 
 An earlier tradition in functional programming begins once the author has chosen a mathematical meaning. Richard Bird, Lambert Meertens and colleagues developed the Bird–Meertens formalism, known as *Squiggol*. [Jeremy Gibbons’s history][41] traces their work on deriving programs by equational reasoning. Each equation licenses a change in how the program computes its answer.
 
-Consider the maximum segment sum problem discussed by [Bird][42]. Given a finite list of integers, find the greatest sum of any contiguous segment. The word *any* leaves a small but consequential question. Does a segment have to contain an element?
+Consider the maximum segment sum problem discussed by [Bird][42]. Given a finite list of integers, find the greatest sum of any contiguous segment. Does the word *segment* include the empty segment?
 
-For the list $[-5,-3,-8]$, the distinction is easy to see.
+Our example uses the list $[-5,-3,-8]$.
 
 - If the empty segment is available, its sum is zero. Every nonempty segment has a negative sum, so zero wins.
 - If a segment must contain at least one element, the single entry $-3$ gives the greatest sum.
@@ -93,7 +101,7 @@ For nonempty segments of a nonempty list, initialize both sums with the first en
 
 ### A specification can leave a choice open
 
-Suppose the author asks for the segment itself. In $[2,-5,2]$, either occurrence of $2$ gives a maximum. A requirement to return the first occurrence would settle the tie. An author who needs only a maximizing segment can leave the tie unresolved.
+Suppose the author asks for the start and end positions of a maximizing segment. In $[2,-5,2]$, the first and last entries each give a maximum. The two segments have identical contents and different positions. A requirement to return the first occurrence would settle the tie. An author who needs only a maximizing segment can leave the tie unresolved.
 
 [Mu, Ko and Jansson][43] developed a library for relational program derivation in Agda. A relation can associate an input with several acceptable outputs. A refinement can narrow those choices. For the segment problem, a reviewer would check that the implementation returns a segment for every admitted input and that every segment it returns attains the maximum. Returning the first maximum is then an implementation choice. Writing “first” into the original requirement would impose that choice on every future implementation.
 
@@ -101,7 +109,7 @@ Suppose the author asks for the segment itself. In $[2,-5,2]$, either occurrence
 
 A proof assistant such as PVS, Lean or Agda checks deductions from stated assumptions. A specification becomes a proposition once the author supplies the types of its variables and the definitions of its operations. The author can then ask whether the system model satisfies the proposition. A second, distinct theorem can establish that a translation procedure preserves a specified meaning.
 
-**PVS.** [Dutertre and Stavridou][25] formalized avionics software requirements in the Prototype Verification System (PVS) and checked safety properties in a real-time control case study. Their §4 illustrates the first use. [Conrad and colleagues][10] illustrate the second. They proved agreement between the semantics of a FRETish fragment and its past-time metric temporal logic translation over finite traces. The radio example below uses unbounded time.
+**PVS.** [Dutertre and Stavridou][25] formalized avionics software requirements in the Prototype Verification System (PVS) and checked safety properties in a real-time control case study. Their §4 illustrates the first use. Their initial safety proofs failed. [The authors describe][51] how systems engineers and documents including the pilot’s manual helped them clarify the safety requirements and recover the assumptions needed to prove them. [Theorem 6.6 of Conrad and colleagues][10] illustrates the second use. They proved agreement between the semantics of a FRETish fragment and its past-time metric temporal logic translation over finite traces. The radio example below uses unbounded time.
 
 **Lean.** [ProofNet][28] pairs natural-language mathematics with Lean 3 theorem statements and informal proofs. [Murphy and colleagues’ LeanEuclid][22] supplies a theory of plane geometry for the interpretation of texts and diagrams. A point that appears to lie between two others in a drawing needs a corresponding relation in the model before a proof may depend on that order. [Poiroux and colleagues][23] compare automated assessments of statement fidelity with human judgments.
 
@@ -115,7 +123,7 @@ A proof assistant such as PVS, Lean or Agda checks deductions from stated assump
 
 ### Model and assumptions
 
-One episode begins at detected loss. A tick is a scheduled opportunity to retry. The tick index $n$ ranges over the natural numbers starting at zero. At each tick, $C(n)$ records confirmed contact, $P(n)$ records the detector’s pending flag and $A(n)$ records a retry attempt. Each observation has a Boolean value. The first confirmed contact ends the obligation. The model assigns no deadline for recovery. A missing observation would require an additional convention. Here the instrument supplies a Boolean reading at every tick.
+Detection of a loss starts one episode. Contact may already have returned by the first sample. A tick is a scheduled opportunity to retry. The tick index $n$ ranges over the natural numbers starting at zero. At each tick, $C(n)$ records confirmed contact, $P(n)$ records the detector’s pending flag and $A(n)$ records whether the controller issued a retry command. A command alone gives no evidence of packet delivery. Each observation has a Boolean value. The first confirmed contact ends the obligation. The model assigns no deadline for recovery. A missing observation would require an additional convention. Here the instrument supplies a Boolean reading at every tick.
 
 Write $D(n)$ for the condition that contact has remained absent through tick $n$, including the current tick.
 
@@ -131,7 +139,7 @@ $$
 
 ### The two readings of “until”
 
-The weak reading $W$ requires continued attempts. The strong reading $S$ also requires a tick with confirmed contact.
+The weak reading $W$ requires a retry command at every offline tick before the first confirmed contact. The strong reading $S$ also requires a tick with confirmed contact.
 
 $$
 W = \forall n, (D(n) \Rightarrow A(n)).
@@ -149,9 +157,34 @@ If $S$ holds, its second conjunct supplies a tick with confirmed contact. Conver
 
 For a counterexample to the stronger guarantee, set contact to false and both the flag and the retry command to true at every tick. Both components satisfy their contracts. No tick witnesses contact, so $S$ fails.
 
+### A second outage as a negative control
+
+[Etumi, Taylor and Farrell’s RECONNECT pattern][6] applies whenever a required connection is down. Our two readings cover one episode. The difference becomes visible as soon as the radio fails again.
+
+Consider one link. Take a retry command as the action required at each offline tick. The repeated requirement is
+
+$$
+\forall n,\quad \neg C(n) \Rightarrow A(n).
+$$
+
+The table shows whether the receiver confirms the link, the detector raises its flag and the controller issues a retry command. The last row applies to every tick from 3 onwards.
+
+| Tick | Link | Flag | Retry |
+| --- | --- | --- | --- |
+| 0 | No | Yes | Yes |
+| 1 | Yes | No | No |
+| 2 | No | No | No |
+| 3+ | Yes | No | No |
+
+At tick 1 the receiver confirms contact. From that tick onwards, $D(n)$ is false because the history contains a confirmed contact. The detector can therefore leave the flag down at tick 2 and still satisfy its contract. Both component contracts hold. The trace satisfies both $W$ and $S$, yet the controller misses the second outage.
+
+For a positive control, keep the same contact history and raise the flag and issue a retry command at tick 2. The repeated requirement now holds. An engineer who wants to reuse the one-episode proof must also show that each new loss starts a fresh episode.
+
 ### The limit of a finite radio log
 
-For each last observed tick $k$ of that outage, keep every observation through $k$ and let contact return at tick $k+1$. Keep the flag and retry command true. The resulting trace satisfies both contracts and the strong requirement. The original trace fails the strong requirement. Their identical finite records prevent a reviewer from distinguishing them by that record alone.
+Return to the permanent outage in which the controller retries at every tick. For each last observed tick $k$, keep every observation through $k$ and let contact return at tick $k+1$. Keep the flag and retry command true. The resulting trace satisfies both contracts and the strong requirement. The original trace fails the strong requirement. Their identical finite records prevent a reviewer from distinguishing them by that record alone.
+
+[Alpern and Schneider][46] distinguish *safety* from *liveness*. On unrestricted Boolean histories, $W$ is a safety property. A missed command before the first recovery leaves a finite record that no continuation can repair. Eventual contact is a liveness property. Every finite history can still be followed by contact. The conjunction $S$ is neither pure safety nor pure liveness. An endless sequence of retries without contact defeats it without a finite witness, while a missed command can defeat it in one tick. Once we assume both component contracts, $W$ follows and only the question of eventual contact remains.
 
 A deadline changes the evidence available to the reviewer. If contact is required by tick 30, a record with no contact at any tick from 0 through 30 refutes the requirement. A loss of contact at tick 30 alone tells us nothing about success at tick 29. The engineer who introduces that deadline has changed the mission requirement.
 
@@ -159,7 +192,9 @@ A deadline changes the evidence available to the reviewer. If contact is require
 
 The [Agda development](/preposterity/evidence/intent/Retry.agda) defines the two readings in `meaning`. The proofs `forward` and `backward` connect those readings to `compile`, which excludes a missed retry and, for the strong reading, requires a witness to contact. The reverse implication uses the Boolean type of the observations. The proofs `compose`, `upgrade` and `necessary` establish the theorem. The definitions `outage` and `extension` give the two histories. The proofs `agrees` and `extensionOK` cover every finite observation interval starting at tick zero. The file also checks failure of the detector and failure of the controller separately.
 
-Agda 2.9.0 checked the file with `agda --safe --without-K Retry.agda` in the directory containing the source. The model assumes a synchronous handoff within a single tick. Applying it to an event-driven robot requires a separate argument about message delivery and scheduling. A controller with a one-tick delay requires a different timing contract. The example defines two exact word sequences by convention. Its mathematical result concerns the specified behaviour of the components.
+For the second outage, `episodePasses` proves the strong one-episode reading and `repeatedFails` refutes `EveryOutage` at tick 2. The proof `repeatedPasses` checks the positive control. These results concern our single-link model. The parser recognizes two fixed sequences of words and assumes that the input has already been split into words.
+
+Agda 2.9.0 checked the file with `agda --safe --without-K Retry.agda` in the directory containing the source. The model assumes a synchronous handoff within a single tick. Applying it to an event-driven robot requires a separate argument about message delivery and scheduling. A controller with a one-tick delay requires a different timing contract. Its mathematical result concerns the specified behaviour of the components.
 
 ## Errors in the original instruction
 
@@ -178,7 +213,7 @@ The radio proof leaves us with a question. What would the rest of the system hav
 [Incer and colleagues][32] implement four operations on assume–guarantee contracts in [Pacti][33]. The initial implementation represents assumptions and guarantees by systems of linear inequalities.
 
 - **Composition** gives a contract for components operating together.
-- **Refinement** checks whether one contract can replace another while honouring its commitments to the environments it admits.
+- **Refinement** tests whether one contract can replace another. The replacement must admit every environment the original allowed. Every implementation of the replacement must satisfy the original contract.
 - **Strong merging** combines specifications that apply simultaneously to the same component.
 - **Quotient** works backwards from a system contract and a partial design to specify the missing component.
 
@@ -211,13 +246,13 @@ Consider a proposed entry for JANUS, our rover scenario.
 - **Property.** It commands a retry at every scheduled opportunity.
 - **Environment.** Contact remains absent and the energy reserve exceeds a specified threshold.
 
-The energy condition introduce a decision. Imagine that contact never returns, the reserve falls below the threshold and the controller stops trying. The entry permits this history if the controller tried at every earlier opportunity. The original Agda requirement $W$ rejects it. Adding a plausible energy safeguard has weakened the duty to retry. The mission planner needs to decide which duty applies.
+The energy condition introduces a decision. The experts consulted by [Etumi and colleagues][6] discussed entering a power-saving mode and trying again later. Compare the two requirements for one episode before imposing the component contracts. Suppose contact never returns. The rover retries while its reserve exceeds the threshold, then stops when the reserve falls below it and stays there. The guarded rule permits this history. The original $W$ rejects it. The original component contracts would still force the controller to retry. A decision to permit a pause therefore requires a review of those contracts too.
 
 The authors translate the structured case into answer set programming (ASP) and use the goal-directed solver s(CASP). In [Table 1][34], the top claim becomes a query, subclaims become predicates, arguments become rules and evidence becomes facts. A defeater becomes a negated goal. A binding supplies a substitution for a variable.
 
 Section 5.4 examines consistency, adequacy, completeness and compatibility between theories. In the ArduCopter example, the authors specify what a complete assessment must include and ask the solver for a way that condition can fail. Figure 12 identifies a missing process-completeness property for the security assessment. The result locates a gap in the case. Its reach depends on what the reviewer put in the completeness rule.
 
-**Oogway** is a Preposterity research project on the conditions under which a mathematical claim retains its meaning across different systems of logic. A distinction between forms of negation illustrates the problem. Default negation asks whether a claim fails under the rules of a program. Explicit negation allows a reviewer to state a contrary claim directly. In [s(CASP)][35], constructive negation can return conditions on variables under which a negated goal succeeds. A [Dunn–Belnap][36] review could separately record support for a claim, support against it, both or neither. Connecting those records to the solver would require a precise account of which conclusions count as evidence in each direction.
+**Oogway** is a Preposterity research project on the conditions under which a mathematical claim retains its meaning across different systems of logic. A distinction between forms of negation illustrates the problem. For a ground atom $p$ (a statement with no variables), default negation holds when $p$ is absent from the stable model under consideration. Explicit negation lets an author assert the contrary directly. A solver timeout establishes neither conclusion. In [s(CASP)][35], constructive negation can return conditions on variables under which a negated goal succeeds. A [Dunn–Belnap][36] review using [Belnap’s four evidence states][50] could separately record support for a claim, support against it, both or neither. Connecting those records to the solver would require a precise account of which conclusions count as evidence in each direction.
 
 ## A proposed review process
 
@@ -242,7 +277,7 @@ The segment example turns on whether the author needs a sum, a segment or a part
 - **Did the rover recover without depleting its reserve?** Track energy use through recovery and define the minimum acceptable reserve.
 - **Did the rover finish the mission despite the outage?** Identify which tasks depend on contact and which alternative plans count as success. A rover could finish autonomously without ever reconnecting.
 
-For a precise test, fix the admissible histories and the claim. The retained observations suffice to decide the claim exactly when every pair of admissible histories with identical observations agrees on its truth. To challenge a proposed simplification, remove one observation and look for two histories that now look alike but give different answers. A single such pair explains why that distinction matters. Different sets of observations may each suffice.
+For a precise test, fix the admissible histories and the claim. The retained observations suffice to decide the claim exactly when every pair of admissible histories with identical observations agrees on its truth. To challenge a proposed simplification, remove one observation and look for two histories that now look alike but give different answers. A single such pair explains why that distinction matters. Different sets of observations may each suffice. This test establishes that the answer is well defined on the observed values. Finding an executable decision procedure or a least-cost set of observations takes further work.
 
 ## Training a model to identify missing decisions
 
@@ -256,9 +291,12 @@ The evaluation should count missed ambiguities, unnecessary questions and unauth
 
 ## Sources and scope of the review
 
-This narrative review covers selected work from 1979 to 2026 on requirements engineering and mathematical formalization. The sources include published studies, software documentation and preprints. The Agda example is an original adaptation of the communication pattern in Etumi and colleagues. The proposed training comparison remains an experiment to conduct.
+This narrative review covers selected work from 1973 to 2026 on requirements engineering and mathematical formalization. The sources include published studies, software documentation and preprints. The Agda example is an original adaptation of the communication pattern in Etumi and colleagues. The proposed training comparison remains an experiment to conduct.
 
+- Montague (1973) · [The Proper Treatment of Quantification in Ordinary English][44]
+- Balzer, Goldman and Wile (1977) · [Informality in Program Specifications][45], p. 393
 - Comer 1979 · [An experimental natural-language processor for generating data type specifications][1]
+- Schwitter and Fuchs (1996) · [Attempto, From Specifications in Controlled Natural Language towards Executable Specifications][48]
 - Fuchs et al. Attempto · [Attempto Controlled English for Knowledge Representation][2]
 - Mavin et al. EARS · [Easy Approach to Requirements Syntax][3]
 - Dwyer et al. 1998–99 · [Property specification patterns, 1998 and 1999][4]
@@ -268,6 +306,8 @@ This narrative review covers selected work from 1979 to 2026 on requirements eng
 - Spacepatterns · [Space mission patterns and requirements][7]
 - NASA FRET · [Formal Requirements Elicitation Tool][8]
 - Giannakopoulou et al. 2021 · [Automated formalization of structured natural language requirements][9]
+- Alpern and Schneider (1985) · [Defining Liveness][46]
+- Kelly and Nonnenmann (1987) · [Inferring Formal Software Specifications from Episodic Descriptions][47]
 - Liu et al. Lang2LTL · [Grounding Complex Natural Language Commands for Temporal Tasks in Unseen Environments][27]
 - English et al. VLTL-Bench · [Verifiable Natural Language to Linear Temporal Logic Translation][14]
 - Chen et al. NL2TL · [Transforming Natural Languages to Temporal Logics using Large Language Models][26]
@@ -276,6 +316,7 @@ This narrative review covers selected work from 1979 to 2026 on requirements eng
 - Mendoza et al. ARTEMIS §7 Fig. 8 · [Automating Requirements Formalization, §7.3, figure 8][13]
 - Ranta (2004) · [Grammatical Framework][38]
 - Johannisson · [Natural Language Specifications, chapter 7 of Verification of Object-Oriented Software][39]
+- Kühlwein, Cramer, Koepke and Schröder (2009) · [The Naproche System][49]
 - Ranta (2014) · [Translating Homotopy Type Theory in Grammatical Framework][40]
 - Gibbons · [The School of Squiggol, a history of the Bird–Meertens formalism][41]
 - Bird (1989) · [Algebraic Identities for Program Calculation][42]
@@ -291,7 +332,8 @@ This narrative review covers selected work from 1979 to 2026 on requirements eng
 - Incer et al. 2023 · [Pacti, Scaling Assume-Guarantee Reasoning for System Analysis and Design][32]
 - Incer et al. 2025 · [Pacti, Assume-Guarantee Contracts for Efficient Compositional Analysis and Design][33]
 - Murugesan et al. 2025 · [Automating Semantic Analysis of System Assurance Cases Using Goal-Directed ASP][34], §§5.1–5.4, Table 1 and Figure 12
-- Arias et al. · [Constructive negation in s(CASP)][35]
+- Arias et al. · [Justifications for Goal-Directed Constraint Answer Set Programming][35], §2
+- Belnap (1977) · [A Useful Four-Valued Logic][50]
 - Stanford Encyclopedia of Philosophy · [Relevance Logic][36]
 - Loonwerks · [Assume Guarantee Reasoning Environment (AGREE)][37]
 - Hu et al. LoRA · [Low-Rank Adaptation of Large Language Models][29]
@@ -336,3 +378,11 @@ This narrative review covers selected work from 1979 to 2026 on requirements eng
 [41]: https://www.cs.ox.ac.uk/people/jeremy.gibbons/publications/squiggol-history.pdf
 [42]: https://doi.org/10.1093/comjnl/32.2.122
 [43]: https://doi.org/10.1017/S0956796809007345
+[44]: https://static1.squarespace.com/static/592b5bbfd482e9898c67fd98/t/5f25ad9726a28453d03d64ab/1596304792754/montague73.pdf
+[45]: https://ijcai.org/proceedings/1977/0091.pdf#page=5
+[46]: https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf
+[47]: https://cdn.aaai.org/AAAI/1987/AAAI87-023.pdf
+[48]: https://arxiv.org/abs/cmp-lg/9603004
+[49]: https://naproche-net.github.io/downloads/2009-emergingsystems.pdf
+[50]: https://doi.org/10.1007/978-94-010-1161-7_2
+[51]: https://ntrs.nasa.gov/api/citations/19970029195/downloads/19970029195.pdf#page=78
