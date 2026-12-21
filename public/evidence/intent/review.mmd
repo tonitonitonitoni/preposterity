@@ -1,0 +1,16 @@
+flowchart TD
+    A["Human instruction"] --> B["Controlled vocabulary"]
+    B --> C["Candidate specifications"]
+    C --> D["Distinguishing executions"]
+    D --> E["Agreed interpretation"]
+    E --> F["System contract"]
+    F --> G["Contract quotient"]
+    H["Component contracts"] --> G
+    H --> I["Contract composition"]
+    G --> J["Missing obligations"]
+    I --> K["Derived guarantees"]
+    F --> L["Assurance case"]
+    J --> L
+    K --> L
+    L --> M["Semantic checks and objections"]
+    M --> N["Independent mathematical checks"]

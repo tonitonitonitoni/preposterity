@@ -131,6 +131,81 @@ Even a precise instruction can be wrong. Suppose the author explicitly requires 
 
 Asking the same author to approve a polished paraphrase supplies little independent evidence. A predicted outage from a separately maintained terrain model gives the author a concrete reason to reconsider the instruction.
 
+## Two ways to find a missing requirement
+
+The radio proof leaves us with a question. What would the rest of the system have to supply for the stronger claim to hold? An engineer can work backwards from the desired result. A reviewer can also examine the argument for the result and ask which obligations the author overlooked. The two investigations need different evidence.
+
+### Pacti and the missing component
+
+[Incer and colleagues][32] implement four operations on assume–guarantee contracts in [Pacti][33]. The initial implementation represents assumptions and guarantees by systems of linear inequalities.
+
+- **Composition** gives a contract for components operating together.
+- **Refinement** checks whether one contract can replace another while honouring its commitments to the environments it admits.
+- **Strong merging** combines specifications that apply simultaneously to the same component.
+- **Quotient** works backwards from a system contract and a partial design to specify the missing component.
+
+Let $C$ be the required system contract and $A$ the contract for the existing components. We seek a contract $B$ such that
+
+$$
+A \parallel B \preceq C.
+$$
+
+In words, the composition of $A$ and $B$ must refine $C$. Where the quotient exists, $C/A$ is the most permissive solution for the given interfaces. The procedure ContractQuotient in [Algorithm 1, §4 of the preprint][32] can return a stricter contract. Meeting that contract suffices. A component that misses it may still meet the system objective.
+
+Consider our own example. A mission planner writes, *The rover must stop within two metres.* Before allocating a single millisecond, the engineer asks where the two metres begin. The planner chooses the instant a hazard enters the rover’s path.
+
+- **Requested.** From that instant to rest, the rover may travel at most two metres.
+- **Given for this example.** The rover travels at 1.5 metres per second until braking begins. The brake contract allows at most 1.4 metres of travel thereafter.
+- **Derived.** The remaining 0.6 metres allow 0.4 seconds for detection, communication and actuation together. For a delay $\tau$ measured in seconds, the allocation is $\tau \leq (2-1.4)/1.5 = 0.4$.
+- **Unresolved.** Can the installed equipment meet the budget under the conditions in which the brake contract holds?
+
+Suppose the controller starts its clock when it receives the alert. Detection and delivery take 0.1 seconds. The controller then takes its full 0.4 seconds to initiate braking. At the permitted braking distance, the rover travels $1.5(0.1+0.4)+1.4=2.15$ metres. The controller passes its local timing test. The system can still fail.
+
+This hand calculation illustrates the contract question. We have assumed the braking bound for the example. Establishing it on a rover would require separate evidence.
+
+### CLARISSA and the missing premise
+
+[Murugesan and colleagues][34] extend Assurance 2.0 in the CLARISSA research programme. They keep the author’s sentence alongside three fields that a reviewer can inspect. Section 5.1 describes manual entry and an experimental use of open-source language models to suggest entries in the Assurance and Safety Case Environment (ASCE). The authors report limitations in the extraction.
+
+Consider a proposed entry for JANUS, our rover scenario.
+
+- **Object.** The communications controller.
+- **Property.** It commands a retry at every scheduled opportunity.
+- **Environment.** Contact remains absent and the energy reserve exceeds a specified threshold.
+
+The energy condition introduce a decision. Imagine that contact never returns, the reserve falls below the threshold and the controller stops trying. The entry permits this history if the controller tried at every earlier opportunity. The original Agda requirement $W$ rejects it. Adding a plausible energy safeguard has weakened the duty to retry. The mission planner needs to decide which duty applies.
+
+The authors translate the structured case into answer set programming (ASP) and use the goal-directed solver s(CASP). In [Table 1][34], the top claim becomes a query, subclaims become predicates, arguments become rules and evidence becomes facts. A defeater becomes a negated goal. A binding supplies a substitution for a variable.
+
+Section 5.4 examines consistency, adequacy, completeness and compatibility between theories. In the ArduCopter example, the authors specify what a complete assessment must include and ask the solver for a way that condition can fail. Figure 12 identifies a missing process-completeness property for the security assessment. The result locates a gap in the case. Its reach depends on what the reviewer put in the completeness rule.
+
+A further distinction matters for Oogway. Default negation asks whether a claim fails under the rules of a program. Explicit negation allows a reviewer to state a contrary claim directly. In [s(CASP)][35], constructive negation can return conditions on variables under which a negated goal succeeds. A [Dunn–Belnap][36] review could separately record support for a claim, support against it, both or neither. Connecting those records to the solver would require a precise account of which conclusions count as evidence in each direction.
+
+## A proposed review process
+
+![A review follows the instruction to a system contract, compares missing obligations with derived guarantees, then checks the argument. The numbered steps below describe both branches.](/preposterity/evidence/intent/review.svg)
+
+[Full-size diagram](/preposterity/evidence/intent/review.svg) · [Mermaid source](/preposterity/evidence/intent/review.mmd)
+
+1. **Record the instruction.** Preserve the original words. Use EARS, Attempto or FRETish to constrain the wording, and PROMISE or the space mission patterns to identify domain terms. An object, property and environment give the author a first reading to inspect.
+2. **Separate the readings.** Write candidate specifications and look for an execution on which they disagree. The interactive methods reviewed above give the author a way to choose. Record the choice in the system contract.
+3. **Work in both directions.** Use a quotient to seek missing obligations. Independently compose the available contracts to derive their joint guarantee. Compare that guarantee with the requested one, checking the assumptions at each interface as in [AGREE][37], [CoCoSpec][17] and the [rover study][16].
+4. **Review the argument.** Bring the requirement, open obligations and derived guarantees into the assurance case. Use domain rules to test for omissions and record objections alongside the evidence they challenge.
+5. **Check the mathematics independently.** State the obligations in a proof assistant such as PVS, Lean or Agda. When moving between logics, specify which assumptions and conclusions survive the translation. This last question is the subject of Oogway.
+
+The diagram combines methods from the literature into a proposal. The Agda example above checks the radio argument alone.
+
+### How much structure does a guarantee need?
+
+Our working hypothesis, *A Spoonful of Sugar*, is that the intended conclusion should determine how much detail to formalize. The same radio log can answer one question and leave another undecided.
+
+- **Did the rover keep trying?** Compare the scheduled opportunities during the outage with the retry commands.
+- **Did contact return within 30 seconds?** Identify the start of the outage and the first confirmed contact. Relating ticks to seconds requires a clock model.
+- **Did the rover recover without depleting its reserve?** Track energy use through recovery and define the minimum acceptable reserve.
+- **Did the rover finish the mission despite the outage?** Identify which tasks depend on contact and which alternative plans count as success. A rover could finish autonomously without ever reconnecting.
+
+For a precise test, fix the admissible histories and the claim. The retained observations suffice to decide the claim exactly when every pair of admissible histories with identical observations agrees on its truth. To challenge a proposed simplification, remove one observation and look for two histories that now look alike but give different answers. A single such pair explains why that distinction matters. Different sets of observations may each suffice.
+
 ## Training a model to identify missing decisions
 
 One possible training example pairs the radio instruction with two candidate formulas and a history on which they disagree. A second example explicitly requires eventual contact. In the first case the model should request a decision about permanent outage. In the second it should retain the success requirement and identify the missing environmental premise.
@@ -169,6 +244,12 @@ This narrative review covers selected work from 1979 to 2026 on requirements eng
 - Zave and Jackson · [Four Dark Corners of Requirements Engineering][19]
 - Luckcuck et al. §2.1 · [A Compositional Approach to Verifying Modular Robotic Systems][16]
 - Champion et al. CoCoSpec · [A Mode-aware Contract Language for Reactive Systems][17]
+- Incer et al. 2023 · [Pacti, Scaling Assume-Guarantee Reasoning for System Analysis and Design][32]
+- Incer et al. 2025 · [Pacti, Assume-Guarantee Contracts for Efficient Compositional Analysis and Design][33]
+- Murugesan et al. 2025 · [Automating Semantic Analysis of System Assurance Cases Using Goal-Directed ASP][34], §§5.1–5.4, Table 1 and Figure 12
+- Arias et al. · [Constructive negation in s(CASP)][35]
+- Stanford Encyclopedia of Philosophy · [Relevance Logic][36]
+- Loonwerks · [Assume Guarantee Reasoning Environment (AGREE)][37]
 - Hu et al. LoRA · [Low-Rank Adaptation of Large Language Models][29]
 - He et al. clarification · [A Small Model Asks Better][30]
 
@@ -199,3 +280,9 @@ This narrative review covers selected work from 1979 to 2026 on requirements eng
 [30]: https://arxiv.org/abs/2610.28686
 
 [31]: https://doi.org/10.1145/3357766.3359535
+[32]: https://arxiv.org/abs/2303.17751
+[33]: https://doi.org/10.1145/3704736
+[34]: https://doi.org/10.1017/S1471068424000425
+[35]: https://arxiv.org/pdf/2009.10238#page=3
+[36]: https://plato.stanford.edu/entries/logic-relevance/
+[37]: https://loonwerks.com/AGREE-Updates/
