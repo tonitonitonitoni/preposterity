@@ -1,0 +1,13 @@
+flowchart TD
+    A["1 · Source claim and vocabulary"] --> B["2 · Candidate formal statements"]
+    B --> C["3 · Distinguishing cases"]
+    C --> D["4 · Agreed theorem"]
+    D --> E["5 · Required premises"]
+    F["6 · Available lemmas"] --> G["7 · Derived guarantee"]
+    E --> H["8 · Compare obligations and evidence"]
+    G --> H
+    D --> H
+    H --> I["9 · Assurance case and objections"]
+    I --> J["10 · Independent review"]
+    J -. "Meaning disputed" .-> C
+    J -. "Missing premise" .-> E
