@@ -47,9 +47,9 @@ A standard reduces the number of decisions an author must make afresh. Once a ca
 
 ### Temporal logic and observation rules
 
-Temporal logic expresses relations between events over time. NASA’s [Formal Requirements Elicitation Tool (FRET)][8] supports a structured language called FRETish. [Giannakopoulou and colleagues][9] describe the translation of these requirements into formulas that refer to past or future events. The tool lets an author examine the behaviour of a proposed requirement through simulation.
+Does “online” mean that the receiver has seen a packet, or that it can reach the sender now? [Giannakopoulou and colleagues][9] describe how requirements written in FRETish, the structured language of [NASA’s Formal Requirements Elicitation Tool][8], become temporal formulas that refer to past or future events.
 
-An engineer still has to define the event that counts as a return of service. A delayed packet can arrive during a new outage. A receiver that accepts any packet will report recovery. A receiver that requires a reply to a challenge issued during the current outage will continue to retry. Both receivers can implement the same temporal rule with different definitions of *online*.
+A delayed packet can arrive during a new outage. A receiver that accepts any packet will report recovery. A receiver that requires a reply to a challenge issued during the current outage will continue to retry. Both receivers can implement the same temporal rule with different definitions of *online*.
 
 [Liu and colleagues’ Lang2LTL][27] connects navigation instructions to locations in a particular environment. [English and colleagues’ VLTL-Bench][14] evaluates the association between logical propositions and the states that make them true. This association, called *grounding*, belongs in the specification whenever the result depends on an instrument or a map.
 
@@ -57,7 +57,9 @@ An engineer still has to define the event that counts as a return of service. A 
 
 [Chen and colleagues][26] fine-tuned T5 language models on pairs of sentences and temporal formulas. They first replaced specific propositions with symbols. This step allows commands about two different instruments to share a temporal structure. For a specific application, the authors describe two options. One uses a model to recognize the atomic propositions. The other fine-tunes the translator on domain-specific examples.
 
-[Cosler and colleagues’ nl2spec][11] links a part of a formula to the phrase that produced it. A reviewer can correct the interpretation of “until” while preserving the definition of “online”. [LTLTalk][12] uses examples to distinguish candidate specifications. [Mendoza and colleagues’ ARTEMIS][13] selects traces that separate groups of candidates. In their candidate-generation experiment (§7.3, figure 8), Gemini 2.5 Flash failed to produce a match within 1,000 candidates for 14.22% of the tested requirements. A match meant equivalence in linear temporal logic to an accepted reference. An author could still disagree with that reference. A reviewer needs the option to reject the entire set.
+A reviewer can intervene at two different points. In [Cosler and colleagues’ nl2spec][11], the author can correct the interpretation of “until” while preserving the definition of “online”. In [LTLTalk][12] and [Mendoza and colleagues’ ARTEMIS][13], the author can judge an example of what a proposed rule would permit.
+
+The ARTEMIS authors also examined what happens when the intended reading is missing from the candidates. In their candidate-generation experiment (§7.3, figure 8), Gemini 2.5 Flash failed to produce a match within 1,000 candidates for 14.22% of the tested requirements. A match meant equivalence in linear temporal logic to an accepted reference. An author could still disagree with that reference. A reviewer needs the option to reject the entire set.
 
 An earlier system used examples in the opposite direction. [Kelly and Nonnenmann’s WATSON][47] (1987) took accounts of typical system operation, inferred rules for how the system should respond and used domain axioms to constrain the result. Those scenarios supplied material for a specification. In the interactive methods above, a reviewer can start with competing specifications and ask for a scenario that separates them.
 
@@ -210,12 +212,7 @@ The radio proof leaves us with a question. What would the rest of the system hav
 
 ### Pacti and the missing component
 
-[Incer and colleagues][32] implement four operations on assume–guarantee contracts in [Pacti][33]. The initial implementation represents assumptions and guarantees by systems of linear inequalities.
-
-- **Composition** gives a contract for components operating together.
-- **Refinement** tests whether one contract can replace another. The replacement must admit every environment the original allowed. Every implementation of the replacement must satisfy the original contract.
-- **Strong merging** combines specifications that apply simultaneously to the same component.
-- **Quotient** works backwards from a system contract and a partial design to specify the missing component.
+[Incer and colleagues][32] show how to work backwards from a system requirement to a contract for a missing component. The operation is called a *quotient*. For a comparison with composition, refinement and strong merging in [Pacti][33], see [New Birds, Old Watchers](/preposterity/read/new-birds-old-watchers/#calculating-a-missing-contract).
 
 Let $C$ be the required system contract and $A$ the contract for the existing components. We seek a contract $B$ such that
 
@@ -287,7 +284,11 @@ One possible training example pairs the radio instruction with two candidate for
 
 The evaluation should count missed ambiguities, unnecessary questions and unauthorized changes to explicit requirements separately. A model earns credit for preserving an explicit guarantee even when the available components cannot deliver it. The gap between the requested guarantee and the available evidence is a useful result for the engineer.
 
-[Companion article · Assurance for formal proofs in higher mathematics](/preposterity/read/assurance-for-formal-proofs/)
+## Related reading
+
+- [New Birds, Old Watchers](/preposterity/read/new-birds-old-watchers/) groups engineering languages and tools by task, from drafting a requirement to monitoring a flight.
+- [Formal specification in law and policy](/preposterity/read/law-and-policy/) follows an exception through a rule, a decision and a possible appeal.
+- [Assurance for formal proofs in higher mathematics](/preposterity/read/assurance-for-formal-proofs/) examines the evidence needed to trust a mathematical argument.
 
 ## Sources and scope of the review
 
