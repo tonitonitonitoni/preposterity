@@ -158,6 +158,7 @@ Return to the flight controller. A monitor subscribed to the outgoing command st
 - [**Resolute**](https://loonwerks.com/tools/resolute.html) — Loonwerks. Generate architectural assurance arguments from design models and logical rules.
 - [**AdvoCATE**](https://www.nasa.gov/wp-content/uploads/2022/07/tool_support_for_assurance_case_development.pdf) — NASA Ames research on constructing, querying and maintaining structured assurance arguments.
 - [**CLARISSA and s(CASP)**](https://doi.org/10.1017/S1471068424000425) · Murugesan and colleagues describe how to query a structured assurance case for missing support. Record the rule that makes each item of evidence necessary.
+- [**Formal Assurance Case Semantics**](https://arxiv.org/abs/2612.30883) · Alessandro Pinto (2026 preprint). Can the evidence rule out a claim, or does it leave the question open? Sections 3–4 show how a binary support check loses this distinction. Try the [three-channel dashboard](/preposterity/read/assurance-by-composition/#what-can-the-reviewer-conclude) with two readings that share the same maximum.
 
 <span id="standards-are-not-software"></span>
 

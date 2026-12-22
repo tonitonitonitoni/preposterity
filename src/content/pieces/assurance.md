@@ -32,6 +32,19 @@ Take one reading of 1 on each channel. Each team spends 1. The combined budget i
 
 That is a small **claim–argument–evidence** case. A reader can challenge the claim, the reasoning, the evidence or the connection to the intended use. [Bloomfield and Netkachova](https://openaccess.city.ac.uk/id/eprint/5121/) describe reusable patterns for constructing these arguments. [Whitman and colleagues](https://ntrs.nasa.gov/citations/20200001646) describe how NASA’s independent verification and validation team organized assurance for Artemis II around claims important to the mission.
 
+## What can the reviewer conclude?
+
+Suppose the log retains only the largest error at one instant, **1**. Can the reviewer certify that the fourth power of the Euclidean distance at that instant was at most **3**?
+
+| Channel readings | Largest error | Fourth power of the distance | Within 3? |
+| --- | --- | --- | --- |
+| 1, 0, 0 | 1 | 1 | Yes |
+| 1, 1, 1 | 1 | 9 | No |
+
+Both rows fit the log. The second row defeats the general promise that the limit always holds. We still need more evidence to say whether this particular reading exceeded it. Recovering the sum of the three squared readings would settle that question.
+
+[Alessandro Pinto’s *Formal Assurance Case Semantics*](https://arxiv.org/abs/2612.30883) (2026 preprint, §§3–4) gives this distinction a precise test. First check that the assumptions admit at least one model. Then ask whether the claim holds in every model, fails in every model, or varies between models. Here the two rows witness the third outcome for the individual reading.
+
 ## Why the factor is exactly three
 
 The difference between the proposed bound and the Euclidean quantity at one sample is a sum of squares. Write $u=a^2$, $v=b^2$ and $w=c^2$. Then
