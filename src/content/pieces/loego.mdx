@@ -1,23 +1,28 @@
 ---
 title: "LÖGO"
-description: "Little robots, big questions. Build a modular banana picker, check its pose, and find out what entitles it to act."
+description: "Little robots, big questions. Drive a rover, swap its controller or build a banana picker."
 room: playground
 type: exhibit
 published: 2026-12-15
 slug: loego
 ---
 
+import RoverYard from '../../components/RoverYard.astro';
 import LoegoGame from '../../components/LoegoGame.astro';
 
 Welcome to LÖGO, a little workshop for robots and children of all ages. The Ö has two eyes and a rather splendid turtle shell.
 
 The idea is to assemble things whose parts have understandable contracts, and then ask what those contracts actually tell us about the assembled robot. No expensive cloud machinery required.
 
+[Drive the rover](#rover) · [Build a banana picker](#loego-challenge)
+
+<RoverYard />
+
 <LoegoGame />
 
 ## The working
 
-Our first robot has two rigid links in a plane, 40 cm and either 30 cm or 5 cm long. Its base is at the origin and the banana is at (50, 0) cm. By the triangle inequality, the short arm cannot reach it.
+The banana picker has two rigid links in a plane, 40 cm and either 30 cm or 5 cm long. Its base is at the origin and the banana is at (50, 0) cm. By the triangle inequality, the short arm cannot reach it.
 
 The two long-arm poses put the elbow at (32, ±24) cm and the tip at (50, 0) cm. The shoulder angle is ±arctan(3/4) and the elbow angle is ∓90°. Both satisfy the chosen joint limits. The pot, centred at (32, −24) cm, has radius 5 cm; the link capsules have radius 2 cm. The lower elbow intersects the pot. Every point of the upper link centrelines has nonnegative vertical coordinate, so the upper pose has at least 17 cm of clearance from the pot in this model.
 

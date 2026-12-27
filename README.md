@@ -25,3 +25,11 @@ Run `npm run build` to render the static site locally. The Pages source is GitHu
 | Persistence | Store the chosen typeface in the current browser. |
 | Non-interference | Respect browser sizing, zoom, user styles and accessibility settings. |
 | Discoverability | Keep the control in the footer on every page. |
+
+## LÖGO rover yard
+
+Open `/preposterity/read/loego/#rover` in the local preview. Run `node tests/rover.mjs` to replay the two controllers against the actual MuJoCo WASM model. The banana picker and garden have separate checks in `tests/loego.mjs` and `tests/assurance-garden.mjs`.
+
+The browser samples pose once per 20 ms of simulation. `src/lib/rover/controller.mjs` maps that observation and a target or manual input to left and right wheel velocity commands in [-1, 1]. Positive is forward and one unit requests 12 rad/s. `dynamics.mjs` holds that pair over ten 2 ms physics ticks. The axle starts at (0, 0), +x is forward and positive yaw turns left towards +y. Position is in metres and angles are in radians. Rendering reads the resulting pose independently of the physics clock.
+
+For another controller, keep that input/output contract and add a case to the replay. If changing the chassis, revisit wheel radius, track, limits, collisions and the rendered model together. Only the two built-in controllers and manual inputs are connected. There is no upload, ROS transport or hardware path.

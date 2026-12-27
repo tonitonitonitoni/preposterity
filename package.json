@@ -18,7 +18,8 @@
     "astro": "^7.4.14",
     "katex": "^0.19.1",
     "rehype-katex": "^7.0.1",
-    "remark-math": "^6.0.0"
+    "remark-math": "^6.0.0",
+    "three": "0.188.0"
   },
   "overrides": {
     "katex": "$katex"

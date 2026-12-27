@@ -87,6 +87,7 @@ import AssuranceGarden from './AssuranceGarden.astro';
 <script>
   import { measure, dependencies, transpose } from '../lib/loego.mjs';
   import { setupGarden } from '../lib/garden-view.mjs';
+  import { loadPhysics } from '../lib/mujoco.mjs';
   import type loadMujoco from '@mujoco/mujoco';
 
   function setup(root: HTMLElement) {
@@ -153,10 +154,7 @@ import AssuranceGarden from './AssuranceGarden.astro';
       try {
         if (!mj) {
           status.textContent = 'Loading MuJoCo…';
-          const [{ default: load }, { default: wasm }] = await Promise.all([
-            import('@mujoco/mujoco'), import('@mujoco/mujoco/mujoco.wasm?url'),
-          ]);
-          mj = await load({ locateFile: () => wasm });
+          mj = await loadPhysics();
         }
         if (ticket !== revision) return;
         last = measure(mj, selection[0], selection[2], selection[1]);
